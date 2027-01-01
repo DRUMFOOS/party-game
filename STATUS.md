@@ -71,3 +71,16 @@ blanks per letter with ONE letter revealed in its actual position
 guessers/TV before reveal. Unlimited guesses, private wrong/close
 feedback, speed points 200-1000, drawer +250/correct guesser, reveal +
 scoreboard each round, late joiners spectate current round.
+
+## Host rejoin fix 2027-01-01
+Kevin couldn't rejoin as host from a different browser context (no saved
+token/session there; auto-rejoin needs same-browser storage, and a gone
+room silently auto-created a new lobby). Fix: explicit "Rejoin as host"
+button on join screen — room code reclaims the disconnected host seat
+(score/game preserved, typed name wins, no token needed), refused with a
+clear message while host is connected. One-tap "Rejoin room XXXX" banner
+for saved rooms (host/guest/TV); session/token/name/code persisted in
+localStorage + cookie. Room gone (restart/redeploy) now says so plainly
+and never silently creates a replacement lobby. Tests: host-rejoin.js
+extended (code reclaim no-token/different-name, steal refused, guest
+rejoin, room-gone no auto-create) ALL PASSED; simulate ALL PASSED.

@@ -639,64 +639,107 @@ io.on("connection", (socket) => {
     socket.join(room.code); broadcast(room);
     socket.emit("hostToken", { hostToken: room.hostToken });
   });
-  function doJoin(name, code, isTV, hostToken) {
+  // Returns true on join, false if the room doesn't exist, or the string
+  // "host-connected" if a host reclaim was refused (host still in).
+  function doJoin(name, code, isTV, hostToken, claimHost, rename) {
     const r = rooms.get((code || "").trim().toUpperCase());
     if (!r) return false;
+    const token = cleanToken(hostToken);
+    const tokenMatch = !!(token && r.hostToken && token === r.hostToken);
+    // Explicit "Rejoin as host" (room code is the credential — family game).
+    // Works from a brand-new browser/phone with no saved token or session,
+    // which is exactly where auto-rejoin fails (iOS in-app browser vs
+    // Safari have separate storage). But never steal from a connected host.
+    if (claimHost && !isTV && !tokenMatch) {
+      const h = r.players.get(r.hostId);
+      if (h && h.connected && h.id !== socket.id) return "host-connected";
+    }
     if (room && room !== r) { room.players.delete(socket.id); room.tvs.delete(socket.id); socket.leave(room.code); }
     room = r;
     if (isTV) { room.tvs.add(socket.id); socket.join(room.code); broadcast(room); return true; }
-    const token = cleanToken(hostToken);
     // 1) Persistent host token: reclaim the host seat regardless of name,
     //    even if the old socket still looks connected (zombie).
-    // 2) Name match fallback: take over that seat (host or guest).
+    // 2) Explicit host claim by room code: take the (disconnected) host
+    //    seat, whatever name was typed; the typed name wins.
+    // 3) Name match fallback: take over that seat (host or guest).
     let existing = null;
-    if (token && room.hostToken && token === room.hostToken) existing = room.players.get(room.hostId) || null;
+    if (tokenMatch || claimHost) existing = room.players.get(room.hostId) || null;
     if (!existing && name && name.trim())
       existing = [...room.players.values()].find(p => p.id !== socket.id && p.name.toLowerCase() === name.trim().toLowerCase()) || null;
     if (existing && existing.id !== socket.id) {
       const oldId = existing.id;
       room.players.delete(oldId); existing.id = socket.id; existing.connected = true;
+      if (rename && name && name.trim()) existing.name = name.trim().slice(0, 20);
       room.players.set(socket.id, existing);
       remapPlayerId(room, oldId, socket.id);
       if (socket.id === room.hostId && token) room.hostToken = token;
       const oldSock = io.sockets.sockets.get(oldId);
       if (oldSock) oldSock.disconnect(true);
     } else if (!room.players.has(socket.id)) {
-      // Host token matches but host seat is gone (host had left): recreate
-      // the reserved host seat. Guests/TV/game were never kicked.
-      const reclaimHost = token && room.hostToken && token === room.hostToken;
+      // Host seat is gone (host had left) but token matches or host was
+      // claimed by code: recreate the reserved host seat. Guests/TV/game
+      // were never kicked.
+      const reclaimHost = tokenMatch || claimHost;
       room.players.set(socket.id, { id: socket.id, name: (name || "Host").trim().slice(0, 20), score: 0, connected: true });
-      if (reclaimHost) room.hostId = socket.id;
+      if (reclaimHost) { room.hostId = socket.id; if (token) room.hostToken = token; }
       if (room.game && room.game.playerState && !room.game.playerState[socket.id])
         room.game.playerState[socket.id] = { health: 4, effects: [], correct: 0 };
     } else {
       room.players.get(socket.id).connected = true;
     }
     socket.join(room.code);
-    if (socket.id === room.hostId) resumeTimer(room);
+    if (socket.id === room.hostId) {
+      resumeTimer(room);
+      // Hand the (possibly new) host token back so this browser can
+      // auto-rejoin as host next time too.
+      socket.emit("hostToken", { hostToken: room.hostToken });
+    }
     broadcast(room);
     return true;
   }
-  socket.on("joinRoom", ({ name, code, hostToken }) => {
+  const joinFailed = (res, code) => {
+    if (res === "host-connected")
+      return err("The host is already connected in room " + (code || "").trim().toUpperCase() + " — the host seat can't be reclaimed while they're in. Join as a player instead.");
+    return err("Room " + ((code || "").trim().toUpperCase() || "that code") + " doesn't exist. It may have ended when the server restarted. Check the code, or create a new room.");
+  };
+  socket.on("joinRoom", ({ name, code, hostToken, claimHost }) => {
     if (!name || !name.trim()) return err("Enter your name first.");
-    if (!doJoin(name, code, false, hostToken)) return err("That room doesn't exist yet. Check the code.");
+    const res = doJoin(name, code, false, hostToken, !!claimHost, !!claimHost);
+    if (res !== true) return joinFailed(res, code);
+  });
+  // Explicit host reclaim by room code — no saved token/session needed.
+  socket.on("reclaimHost", ({ name, code, hostToken }) => {
+    if (!name || !name.trim()) return err("Enter your name first.");
+    const res = doJoin(name, code, false, hostToken, true, true);
+    if (res !== true) return joinFailed(res, code);
   });
   socket.on("joinTV", ({ code }) => {
-    if (!doJoin("", code, true)) return err("That room doesn't exist yet. Check the code.");
+    const res = doJoin("", code, true);
+    if (res !== true) return joinFailed(res, code);
+  });
+  // Lets the join screen check a saved room before offering one-tap rejoin.
+  socket.on("checkRoom", ({ code }) => {
+    const r = rooms.get((code || "").trim().toUpperCase());
+    socket.emit("roomStatus", r
+      ? { code: r.code, exists: true, hostConnected: !hostAway(r), players: alivePlayers(r).length }
+      : { code: (code || "").trim().toUpperCase(), exists: false });
   });
   // Auto-rejoin after reconnect/refresh. If the room is gone (server
-  // restarted/redeployed), tell the client instead of silently ignoring taps.
+  // restarted/redeployed wiped in-memory rooms), say so clearly — never
+  // silently create a replacement lobby for the host.
   socket.on("rejoin", ({ name, code, isTV, wasHost, hostToken }) => {
-    if (code && doJoin(name || "", code, !!isTV, hostToken)) return;
-    if (wasHost && name && name.trim()) {
-      if (room) { room.players.delete(socket.id); room.tvs.delete(socket.id); socket.leave(room.code); }
-      room = newRoom(socket, name.trim().slice(0, 20), hostToken);
-      socket.join(room.code); broadcast(room);
-      socket.emit("hostToken", { hostToken: room.hostToken });
-      socket.emit("roomRecreated", { code: room.code });
-      return;
+    const res = code ? doJoin(name || "", code, !!isTV, hostToken, !!wasHost) : false;
+    if (res === true) return;
+    if (res === "host-connected") {
+      // Likely our own zombie socket from before a refresh; give it a
+      // moment to drop, then reclaim. Still connected after that means
+      // the host really is in — say so instead of claiming the room died.
+      return setTimeout(() => {
+        if (doJoin(name || "", code, !!isTV, hostToken, !!wasHost) !== true)
+          err("The host is already connected in room " + (code || "").trim().toUpperCase() + " — the host seat can't be reclaimed while they're in.");
+      }, 1500);
     }
-    socket.emit("roomGone", { code: code || "" });
+    socket.emit("roomGone", { code: (code || "").trim().toUpperCase() });
   });
   socket.on("leaveRoom", () => {
     if (!room) return;

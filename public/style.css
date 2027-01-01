@@ -87,3 +87,6 @@ body.tv .dg-blank{min-width:64px;height:88px;font-size:3.4rem}
 .dg-feedback{text-align:center;font-weight:900;font-size:1.25rem;min-height:1.6em;margin:8px 0}
 .dg-feedback.correct{color:#3ddc84}.dg-feedback.close{color:#ffffff}.dg-feedback.wrong{color:#ff6b81}
 .dg-choice{font-size:1.5rem;text-align:center}
+.rejoin-card{border:3px solid #ffffff}
+.notice-card{border:3px solid #b00020;font-weight:700}
+.small-btn{width:auto;padding:8px 14px;font-size:.95rem;opacity:.85}

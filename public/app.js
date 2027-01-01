@@ -2,9 +2,28 @@ const socket = io({ reconnection: true, reconnectionAttempts: Infinity, reconnec
 const app = document.getElementById("app");
 let S = null; // server state
 let local = { ranking: [], submitted: {}, drawing: null, dgStrokes: [], dgRound: 0, dgColor: "#111111", dgWidth: 6, guessDraft: "", guessFocus: false };
-const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+// Session/token/name are stored redundantly: localStorage AND a cookie.
+// iOS evicts localStorage for in-app browsers and unused sites, and each
+// browser context (Safari vs in-app) has separate storage — the cookie
+// copy gives auto-rejoin a second chance in the same browser. A totally
+// different browser still has neither, which is why the join screen also
+// has an explicit "Rejoin as host" by room code.
+const COOKIE_KEYS = { pg_session: 1, pg_host_token: 1, pg_name: 1, pg_code: 1 };
+const cookieGet = (k) => {
+  try {
+    const m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : null;
+  } catch (e) { return null; }
+};
+const cookieSet = (k, v) => { try { document.cookie = k + "=" + encodeURIComponent(v) + "; path=/; max-age=" + 30 * 24 * 3600 + "; SameSite=Lax"; } catch (e) {} };
+const cookieDel = (k) => { try { document.cookie = k + "=; path=/; max-age=0; SameSite=Lax"; } catch (e) {} };
+const lsGet = (k) => {
+  try { const v = localStorage.getItem(k); if (v != null) return v; } catch (e) {}
+  return COOKIE_KEYS[k] ? cookieGet(k) : null;
+};
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} if (COOKIE_KEYS[k]) cookieSet(k, v); };
+const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} if (COOKIE_KEYS[k]) cookieDel(k); };
+let homeNotice = ""; // persistent message on the join screen (room gone, etc.)
 let muted = lsGet("pg_muted") === "1";
 // Persistent host token: proves this phone is the host on rejoin,
 // even if the name changed. Stored only on this device.
@@ -21,7 +40,11 @@ socket.on("hostToken", ({ hostToken: t }) => { if (t) lsSet("pg_host_token", t);
 // Session survives refresh/reconnect/redeploy so we can rejoin automatically.
 function saveSession() {
   if (!S) return;
-  lsSet("pg_session", JSON.stringify({ code: S.code, name: lsGet("pg_name") || "", isHost: !!S.isHost, isTV: !!S.isTV }));
+  const me = (S.players || []).find(p => p.id === S.myId);
+  const name = (me && me.name) || lsGet("pg_name") || "";
+  if (name) lsSet("pg_name", name);
+  lsSet("pg_code", S.code);
+  lsSet("pg_session", JSON.stringify({ code: S.code, name, isHost: !!S.isHost, isTV: !!S.isTV }));
 }
 function loadSession() { try { return JSON.parse(lsGet("pg_session") || "null"); } catch (e) { return null; } }
 function connBanner(msg) {
@@ -45,14 +68,10 @@ socket.on("connect", () => {
 socket.on("disconnect", () => connBanner("⚠️ Connection lost — reconnecting…"));
 socket.on("connect_error", () => connBanner("⚠️ Can't reach the game server — retrying…"));
 socket.io.on("reconnect_attempt", () => connBanner("⚠️ Reconnecting…"));
-socket.on("roomGone", () => {
+socket.on("roomGone", ({ code } = {}) => {
   lsDel("pg_session"); S = null; document.body.classList.remove("tv"); connBanner(null);
+  homeNotice = "Room " + (code || "you were in") + " no longer exists — it ended when the server restarted or redeployed, so it can't be rejoined. Create a new room below and share the new code with everyone.";
   renderHome();
-  toast("That room ended (the server restarted). Host: create a new room and share the new code.");
-});
-socket.on("roomRecreated", ({ code }) => {
-  connBanner(null);
-  toast("Old room ended when the server restarted. New room code: " + code + " — share it with everyone!");
 });
 
 const HOW = {
@@ -80,7 +99,10 @@ const act = (type, value) => {
   socket.emit("action", { type, value });
 };
 function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => t.style.display = "none", 4000); }
-socket.on("errorMsg", toast);
+socket.on("errorMsg", (msg) => {
+  toast(msg);
+  if (!S) { homeNotice = msg; renderHome(); } // re-enable buttons, keep the message visible
+});
 socket.on("leftRoom", () => { lsDel("pg_session"); S = null; document.body.classList.remove("tv"); connBanner(null); renderHome(); });
 socket.on("state", (state) => {
   const prevPhase = S && S.phase, prevRound = S && S.game && S.game.round;
@@ -131,24 +153,50 @@ function dgHintHtml(g) {
 }
 function renderHome() {
   const savedName = lsGet("pg_name") || "";
+  const sess = loadSession();
+  const savedCode = (sess && sess.code) || lsGet("pg_code") || "";
+  // One-tap rejoin for a saved room (host, guest, or TV). Auto-rejoin on
+  // connect usually beats you here; this covers a dropped connection,
+  // a failed auto-rejoin, or coming back to this screen.
+  const rejoinCard = sess && sess.code ? `<div class="card rejoin-card">
+    <h2>↩ Back to your room</h2>
+    <p class="muted">You were in room <strong>${esc(sess.code)}</strong>${sess.isTV ? " as the TV display" : sess.isHost ? " as host 👑" : ""}${sess.name ? " (" + esc(sess.name) + ")" : ""}. Your seat and score are saved.</p>
+    <button class="primary" id="rejoinSaved">Rejoin room ${esc(sess.code)}${sess.isHost ? " as host" : ""}</button>
+    <button id="forgetSaved" class="small-btn">Forget this room</button></div>` : "";
   app.innerHTML = `<h1>🎉 Party Game</h1>
+  ${homeNotice ? `<div class="card notice-card"><p>${esc(homeNotice)}</p></div>` : ""}
+  ${rejoinCard}
   <div class="card"><h2>Your name</h2>
     <input type="text" id="name" placeholder="Name" value="${esc(savedName)}" maxlength="20">
     <button class="primary" id="create">Create room (host)</button></div>
   <div class="card"><h2>Join a room</h2>
-    <input type="text" id="code" class="code" placeholder="CODE" maxlength="4">
+    <input type="text" id="code" class="code" placeholder="CODE" maxlength="4" value="${esc(savedCode)}">
     <button id="join">Join game</button>
+    <button id="reclaim">👑 Rejoin as host</button>
+    <p class="muted">Host got disconnected, refreshed, or switched phones/browsers? Enter the room code and tap <strong>Rejoin as host</strong> — you'll get your host seat, score, and game back. Nobody gets kicked.</p>
     <button id="tv">📺 TV display</button></div>`;
-  const name = () => { const n = document.getElementById("name").value.trim(); lsSet("pg_name", n); return n; };
+  const name = () => { const n = document.getElementById("name").value.trim(); if (n) lsSet("pg_name", n); return n; };
+  const code = () => { const c = document.getElementById("code").value.trim().toUpperCase(); if (c) lsSet("pg_code", c); return c; };
   const guard = (btn, label) => {
     if (!socket.connected) { toast("Connecting to the game server… try again in a second."); connBanner("⚠️ Connecting…"); return false; }
+    homeNotice = "";
     btn.textContent = label; btn.disabled = true;
     setTimeout(() => { if (!S) renderHome(); }, 4000);
     return true;
   };
+  const codeInput = document.getElementById("code");
+  codeInput.oninput = () => lsSet("pg_code", codeInput.value.trim().toUpperCase());
   document.getElementById("create").onclick = (e) => { if (guard(e.target, "Creating room…")) socket.emit("createRoom", { name: name(), hostToken: hostToken() }); };
-  document.getElementById("join").onclick = (e) => { if (guard(e.target, "Joining…")) socket.emit("joinRoom", { name: name(), code: document.getElementById("code").value, hostToken: hostToken() }); };
-  document.getElementById("tv").onclick = (e) => { if (guard(e.target, "Connecting TV…")) socket.emit("joinTV", { code: document.getElementById("code").value }); };
+  document.getElementById("join").onclick = (e) => { if (guard(e.target, "Joining…")) socket.emit("joinRoom", { name: name(), code: code(), hostToken: hostToken() }); };
+  document.getElementById("reclaim").onclick = (e) => { if (guard(e.target, "Reclaiming host seat…")) socket.emit("reclaimHost", { name: name(), code: code(), hostToken: hostToken() }); };
+  document.getElementById("tv").onclick = (e) => { if (guard(e.target, "Connecting TV…")) socket.emit("joinTV", { code: code() }); };
+  const rj = document.getElementById("rejoinSaved");
+  if (rj) rj.onclick = (e) => {
+    if (!guard(e.target, "Rejoining…")) return;
+    socket.emit("rejoin", { name: sess.name || name(), code: sess.code, isTV: sess.isTV, wasHost: sess.isHost, hostToken: hostToken() });
+  };
+  const fg = document.getElementById("forgetSaved");
+  if (fg) fg.onclick = () => { lsDel("pg_session"); homeNotice = ""; renderHome(); };
 }
 function playersHtml() {
   return `<div class="players">${S.players.map(p => `<span class="chip ${p.isHost ? "host" : ""} ${p.connected ? "" : "off"}">${p.isHost ? "👑 " : ""}${esc(p.name)}</span>`).join("")}</div>`;
