@@ -1,0 +1,609 @@
+// Kevin's Party Game — standalone server.
+// Express + Socket.IO, in-memory rooms, no database, no build step.
+const express = require("express");
+const http = require("http");
+const path = require("path");
+const { Server } = require("socket.io");
+
+const trivia = require("./content/trivia");
+const prompts = require("./content/prompts");
+const story = require("./content/story");
+const houses = require("./content/houses");
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+app.use(express.static(path.join(__dirname, "public")));
+app.get("/health", (req, res) => res.json({ ok: true, rooms: rooms.size }));
+
+const FAST = process.env.FAST === "1";
+const T = (sec) => (FAST ? Math.min(sec, 3) : sec) * 1000;
+
+const MODES = {
+  funniest: { name: "Funniest Answer", desc: "Write the funniest answer, vote for your favorite." },
+  trivia: { name: "Trivia Danger", desc: "General random trivia — wrong answers mean danger & ghosts." },
+  trivia_sw: { name: "Star Wars Trivia", desc: "All Star Wars. Wrong answers mean danger & ghosts." },
+  trivia_hp: { name: "Harry Potter Trivia", desc: "All Harry Potter. Wrong answers mean danger & ghosts." },
+  faker: { name: "Spot the Faker", desc: "One player is faking it. Find them." },
+  drawing: { name: "Drawing Battle", desc: "Draw it, caption it, battle for champion design." },
+  house: { name: "House Vote", desc: "Rank four real houses best to worst. Best taste wins." },
+  mostlikely: { name: "Most Likely", desc: "Vote for the player most likely to…" },
+  restaurant: { name: "Restaurant Vote", desc: "Rank four rival restaurants best to worst." },
+  wyr: { name: "Would You Rather", desc: "Two awful options. Pick one. Majority scores." },
+  story: { name: "Story Survival", desc: "Survive the story. Choices wound, curse, or kill." },
+};
+
+const rooms = new Map();
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const sample = (a, n) => shuffle(a).slice(0, n);
+function makeCode() {
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ";
+  let c; do { c = Array.from({ length: 4 }, () => pick(chars.split(""))).join(""); } while (rooms.has(c));
+  return c;
+}
+
+function newRoom(hostSocket, name) {
+  const room = {
+    code: makeCode(), hostId: hostSocket.id, players: new Map(), tvs: new Set(),
+    mode: "funniest", phase: "lobby", game: null, timer: null, deadline: null,
+    options: { rounds: 5, storyMode: "solo" },
+  };
+  room.players.set(hostSocket.id, { id: hostSocket.id, name, score: 0, connected: true });
+  rooms.set(room.code, room);
+  return room;
+}
+const playerList = (room) => [...room.players.values()].map(p => ({ id: p.id, name: p.name, score: p.score, connected: p.connected, isHost: p.id === room.hostId }));
+const alivePlayers = (room) => [...room.players.values()].filter(p => p.connected);
+
+function setTimer(room, ms, fn) {
+  clearTimeout(room.timer);
+  room.deadline = Date.now() + ms;
+  room.timer = setTimeout(() => { room.deadline = null; fn(); }, ms);
+}
+function clearTimer(room) { clearTimeout(room.timer); room.deadline = null; }
+
+function scoreboard(room) {
+  return playerList(room).sort((a, b) => b.score - a.score);
+}
+function addScore(room, id, pts, roundPts) {
+  const p = room.players.get(id); if (!p) return;
+  p.score += pts; if (roundPts) roundPts[id] = (roundPts[id] || 0) + pts;
+}
+
+// ---------- state broadcasting (personalized: secrets stay secret) ----------
+function publicGame(room, forId) {
+  const g = room.game; if (!g) return null;
+  const base = { mode: room.mode, phase: room.phase, round: g.round, totalRounds: g.totalRounds, deadline: room.deadline };
+  const me = forId;
+  switch (room.mode) {
+    case "funniest": return { ...base, prompt: g.prompt,
+      answers: room.phase === "vote" || room.phase === "reveal" ? g.shuffledAnswers.map(a => ({ id: a.id, text: a.text, author: room.phase === "reveal" ? nameOf(room, a.authorId) : null, votes: room.phase === "reveal" ? a.votes.length : undefined, mine: a.authorId === me })) : [],
+      answeredCount: Object.keys(g.answers).length, votedCount: Object.keys(g.votes).length, roundPts: g.roundPts };
+    case "trivia": case "trivia_sw": case "trivia_hp": return { ...base,
+      question: g.q ? g.q.q : null, choices: g.choices,
+      correctIndex: room.phase === "reveal" || room.phase === "danger" ? g.correctIndex : null,
+      myAnswer: g.answers[me] ? g.answers[me].choice : null,
+      answeredCount: Object.keys(g.answers).length,
+      ghosts: [...g.ghosts].map(id => nameOf(room, id)), amGhost: g.ghosts.has(me),
+      dangerFor: room.phase === "danger" ? [...g.danger].map(id => nameOf(room, id)) : [],
+      iAmInDanger: g.danger.has(me), roundPts: g.roundPts,
+      results: room.phase === "reveal" ? Object.entries(g.answers).map(([id, a]) => ({ name: nameOf(room, id), correct: a.choice === g.correctIndex, ghost: g.ghosts.has(id) })) : [] };
+    case "faker": return { ...base, category: g.item.category,
+      prompt: me === g.fakerId && room.phase !== "reveal" && room.phase !== "final" ? null : g.item.prompt,
+      amFaker: me === g.fakerId,
+      responses: ["accuse", "guess", "reveal"].includes(room.phase) ? Object.entries(g.responses).map(([id, text]) => ({ id, name: nameOf(room, id), text })) : [],
+      respondedCount: Object.keys(g.responses).length, accusedCount: Object.keys(g.accusations).length,
+      fakerName: ["guess", "reveal"].includes(room.phase) ? nameOf(room, g.fakerId) : null,
+      guessOptions: room.phase === "guess" && me === g.fakerId ? g.guessOptions : (room.phase === "guess" ? [] : null),
+      caught: g.caught, roundPts: g.roundPts };
+    case "drawing": return { ...base, prompt: g.prompt,
+      myDrawingTarget: null,
+      captionTarget: room.phase === "caption" && g.captionAssign[me] ? { drawingId: g.captionAssign[me], img: g.drawings[g.captionAssign[me]] ? g.drawings[g.captionAssign[me]].img : null } : null,
+      matchup: room.phase === "battle" && g.matchups[g.matchupIdx] ? matchupView(room, g.matchups[g.matchupIdx]) : null,
+      matchupIdx: g.matchupIdx, matchupTotal: g.matchups.length,
+      champion: room.phase === "reveal" && g.champion ? designView(room, g.champion) : null,
+      drawnCount: Object.keys(g.drawings).length, captionedCount: Object.keys(g.captions).length,
+      votedCount: Object.keys(g.battleVotes).length, roundPts: g.roundPts };
+    case "house": case "restaurant": return { ...base, items: g.items,
+      category: g.category || null, rankedCount: Object.keys(g.rankings).length,
+      consensus: room.phase === "reveal" ? g.consensus : null, roundPts: g.roundPts,
+      taste: room.phase === "final" ? g.taste : null };
+    case "mostlikely": return { ...base, prompt: g.prompt, votedCount: Object.keys(g.votes).length,
+      tally: room.phase === "reveal" ? Object.entries(g.tally).map(([id, n]) => ({ name: nameOf(room, id), votes: n })).sort((a, b) => b.votes - a.votes) : null,
+      roundPts: g.roundPts };
+    case "wyr": return { ...base, a: g.item.a, b: g.item.b, votedCount: Object.keys(g.votes).length,
+      split: room.phase === "reveal" ? g.split : null, roundPts: g.roundPts };
+    case "story": return { ...base, title: g.adventure.title, intro: g.round === 0 ? g.adventure.intro : null,
+      scenario: g.scenario ? g.scenario.text : null,
+      options: g.scenario ? g.scenario.options.map((o, i) => ({ text: o.text, locked: isLocked(room, me, o), requires: o.requires || null })) : [],
+      storyMode: g.storyMode, votedCount: Object.keys(g.picks).length,
+      outcome: room.phase === "reveal" ? g.outcome : null,
+      party: storyParty(room), winners: room.phase === "final" ? g.winners : null, roundPts: g.roundPts };
+  }
+  return base;
+}
+function nameOf(room, id) { const p = room.players.get(id); return p ? p.name : "???"; }
+function designView(room, d) { return { img: d.img, caption: d.caption, drawer: nameOf(room, d.drawerId), captioner: nameOf(room, d.captionerId) }; }
+function matchupView(room, m) { return { left: designView(room, m.left), right: designView(room, m.right) }; }
+function isLocked(room, playerId, opt) {
+  if (!opt.requires) return false;
+  const g = room.game;
+  const holder = g.storyMode === "team" ? g.partyState : g.playerState[playerId];
+  if (!holder) return false;
+  return !holder.effects.some(e => e.label === opt.requires);
+}
+function storyParty(room) {
+  const g = room.game;
+  if (g.storyMode === "team") return [{ name: "The Party", health: g.partyState.health, dead: g.partyState.health <= 0, effects: g.partyState.effects.map(e => e.label) }];
+  return alivePlayers(room).map(p => { const s = g.playerState[p.id] || { health: 4, effects: [] };
+    return { name: p.name, health: Math.max(0, s.health), dead: s.health <= 0, effects: s.effects.map(e => e.label) }; });
+}
+
+function broadcast(room) {
+  for (const p of room.players.values()) {
+    io.to(p.id).emit("state", {
+      code: room.code, isHost: p.id === room.hostId, myId: p.id, mode: room.mode,
+      phase: room.phase, players: playerList(room), modes: MODES, options: room.options,
+      game: publicGame(room, p.id), scoreboard: scoreboard(room),
+    });
+  }
+  for (const tvId of room.tvs) {
+    io.to(tvId).emit("state", {
+      code: room.code, isTV: true, mode: room.mode, phase: room.phase,
+      players: playerList(room), modes: MODES, options: room.options,
+      game: publicGame(room, null), scoreboard: scoreboard(room),
+    });
+  }
+}
+
+// ---------- game setup ----------
+function startGame(room) {
+  for (const p of room.players.values()) p.score = 0;
+  const rounds = room.options.rounds || 5;
+  const g = { round: 0, totalRounds: rounds, roundPts: {} };
+  room.game = g;
+  if (room.mode.startsWith("trivia")) {
+    g.ghosts = new Set(); g.danger = new Set();
+    let bank;
+    if (room.mode === "trivia_sw") bank = sample(trivia.starWars, rounds);
+    else if (room.mode === "trivia_hp") bank = sample(trivia.harryPotter, rounds);
+    else {
+      bank = sample(trivia.general, rounds);
+      // 1/100 themed sprinkle, capped at 1 per game
+      if (Math.random() < rounds / 100) bank[Math.floor(Math.random() * rounds)] = pick(Math.random() < 0.5 ? trivia.starWars : trivia.harryPotter);
+    }
+    g.bank = bank;
+  }
+  if (room.mode === "story") {
+    g.adventure = pick(story.adventures);
+    g.totalRounds = g.adventure.scenarios.length;
+    g.storyMode = room.options.storyMode || "solo";
+    g.partyState = { health: 4, effects: [], correct: 0 };
+    g.playerState = {};
+    for (const p of room.players.values()) g.playerState[p.id] = { health: 4, effects: [], correct: 0 };
+  }
+  if (room.mode === "house") { g.deck = shuffle(houses); g.tastePts = {}; }
+  if (room.mode === "restaurant") { g.deck = shuffle(prompts.restaurants); g.tastePts = {}; }
+  if (room.mode === "funniest") g.deck = shuffle(prompts.funniest);
+  if (room.mode === "mostlikely") g.deck = shuffle(prompts.mostLikely);
+  if (room.mode === "wyr") g.deck = shuffle(prompts.wouldYouRather);
+  if (room.mode === "faker") g.deck = shuffle(prompts.faker);
+  if (room.mode === "drawing") { g.deck = shuffle(prompts.funniest); g.totalRounds = Math.min(rounds, 3); }
+  nextRound(room);
+}
+
+function endGame(room) {
+  clearTimer(room);
+  room.phase = "final";
+  const g = room.game;
+  if ((room.mode === "house" || room.mode === "restaurant") && g.tastePts) {
+    g.taste = Object.entries(g.tastePts).map(([id, pts]) => ({ name: nameOf(room, id), pts })).sort((a, b) => b.pts - a.pts);
+  }
+  broadcast(room);
+}
+function toLobby(room) { clearTimer(room); room.phase = "lobby"; room.game = null; broadcast(room); }
+
+function nextRound(room) {
+  const g = room.game;
+  g.round++; g.roundPts = {};
+  if (g.round > g.totalRounds) return endGame(room);
+  const players = alivePlayers(room);
+  switch (room.mode) {
+    case "funniest":
+      g.prompt = g.deck[(g.round - 1) % g.deck.length]; g.answers = {}; g.votes = {}; g.shuffledAnswers = [];
+      room.phase = "answer"; setTimer(room, T(90), () => funniestVote(room)); break;
+    case "trivia": case "trivia_sw": case "trivia_hp": {
+      g.q = g.bank[g.round - 1]; g.answers = {}; g.danger = new Set();
+      const idx = shuffle([0, 1, 2, 3]);
+      g.choices = idx.map(i => g.q.a[i]); g.correctIndex = idx.indexOf(0);
+      g.qStart = Date.now();
+      room.phase = "answer"; setTimer(room, T(20), () => triviaReveal(room)); break; }
+    case "faker":
+      g.item = g.deck[(g.round - 1) % g.deck.length];
+      g.fakerId = pick(players).id; g.responses = {}; g.accusations = {}; g.caught = null;
+      room.phase = "answer"; setTimer(room, T(60), () => { room.phase = "accuse"; setTimer(room, T(45), () => fakerResolve(room)); broadcast(room); }); break;
+    case "drawing":
+      g.prompt = g.deck[(g.round - 1) % g.deck.length];
+      g.drawings = {}; g.captions = {}; g.captionAssign = {}; g.matchups = []; g.matchupIdx = 0; g.champion = null; g.battleVotes = {};
+      room.phase = "draw"; setTimer(room, T(90), () => drawingCaption(room)); break;
+    case "house": {
+      g.items = g.deck.splice(0, 4); if (g.items.length < 4) { g.deck = shuffle(houses); g.items = g.deck.splice(0, 4); }
+      g.rankings = {}; room.phase = "rank"; setTimer(room, T(60), () => rankingReveal(room)); break; }
+    case "restaurant": {
+      const set = g.deck[(g.round - 1) % g.deck.length];
+      g.category = set.category; g.items = set.items.map((it, i) => ({ id: "r" + i, style: it.name, blurb: it.blurb }));
+      g.rankings = {}; room.phase = "rank"; setTimer(room, T(60), () => rankingReveal(room)); break; }
+    case "mostlikely":
+      g.prompt = g.deck[(g.round - 1) % g.deck.length]; g.votes = {}; g.tally = {};
+      room.phase = "vote"; setTimer(room, T(30), () => mostLikelyReveal(room)); break;
+    case "wyr":
+      g.item = g.deck[(g.round - 1) % g.deck.length]; g.votes = {}; g.split = null;
+      room.phase = "vote"; setTimer(room, T(30), () => wyrReveal(room)); break;
+    case "story":
+      g.scenario = g.adventure.scenarios[g.round - 1]; g.picks = {}; g.outcome = null;
+      room.phase = "choose"; setTimer(room, T(60), () => storyResolve(room)); break;
+  }
+  broadcast(room);
+}
+function revealThenNext(room, ms = 8000) {
+  room.phase = "reveal"; broadcast(room);
+  setTimer(room, T(ms / 1000), () => nextRound(room));
+}
+const allAnswered = (room, obj) => alivePlayers(room).every(p => obj[p.id] !== undefined);
+
+// ---------- mode resolvers ----------
+function funniestVote(room) {
+  const g = room.game;
+  const entries = Object.entries(g.answers).filter(([, t]) => t && t.trim());
+  if (entries.length < 2) { // not enough answers; skip round
+    g.shuffledAnswers = entries.map(([authorId, text], i) => ({ id: i, authorId, text, votes: [] }));
+    return revealThenNext(room, 5000);
+  }
+  g.shuffledAnswers = shuffle(entries.map(([authorId, text], i) => ({ id: i, authorId, text, votes: [] })));
+  room.phase = "vote"; setTimer(room, T(45), () => funniestReveal(room)); broadcast(room);
+}
+function funniestReveal(room) {
+  const g = room.game; const mult = g.round === g.totalRounds ? 2 : 1;
+  for (const [voter, ansId] of Object.entries(g.votes)) {
+    const ans = g.shuffledAnswers.find(a => a.id === ansId);
+    if (ans) { ans.votes.push(voter); addScore(room, ans.authorId, 100 * mult, g.roundPts); }
+  }
+  revealThenNext(room);
+}
+function triviaReveal(room) {
+  const g = room.game;
+  for (const [id, a] of Object.entries(g.answers)) {
+    if (a.choice === g.correctIndex) {
+      const speed = Math.max(0, 1 - a.elapsed / 20000);
+      addScore(room, id, Math.round(500 + 500 * speed), g.roundPts);
+    } else if (!g.ghosts.has(id)) g.danger.add(id);
+  }
+  for (const p of alivePlayers(room)) if (!g.answers[p.id] && !g.ghosts.has(p.id)) g.danger.add(p.id);
+  if (g.danger.size > 0 && g.round < g.totalRounds) {
+    g.deadlyDoor = Math.floor(Math.random() * 3); g.doorPicks = {};
+    room.phase = "danger"; broadcast(room);
+    setTimer(room, T(20), () => triviaDangerResolve(room));
+  } else revealThenNext(room);
+}
+function triviaDangerResolve(room) {
+  const g = room.game;
+  for (const id of g.danger) {
+    const door = g.doorPicks[id];
+    if (door === undefined || door === g.deadlyDoor) g.ghosts.add(id);
+  }
+  g.danger = new Set();
+  revealThenNext(room);
+}
+function fakerResolve(room) {
+  const g = room.game;
+  const tally = {};
+  for (const target of Object.values(g.accusations)) tally[target] = (tally[target] || 0) + 1;
+  const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
+  g.caught = top && top[0] === g.fakerId;
+  if (g.caught) {
+    const decoys = sample(prompts.faker.filter(f => f.category === g.item.category && f.prompt !== g.item.prompt), 3);
+    while (decoys.length < 3) decoys.push(pick(prompts.faker));
+    g.guessOptions = shuffle([g.item.prompt, ...decoys.map(d => d.prompt)]);
+    room.phase = "guess"; broadcast(room);
+    setTimer(room, T(30), () => fakerReveal(room, false));
+  } else fakerReveal(room, false);
+}
+function fakerReveal(room, guessedRight) {
+  const g = room.game;
+  if (g.caught && !guessedRight) {
+    for (const [voter, target] of Object.entries(g.accusations)) if (target === g.fakerId) addScore(room, voter, 200, g.roundPts);
+  } else addScore(room, g.fakerId, 400, g.roundPts);
+  g.guessedRight = guessedRight;
+  revealThenNext(room);
+}
+function drawingCaption(room) {
+  const g = room.game;
+  const ids = Object.keys(g.drawings);
+  if (ids.length < 2) return revealThenNext(room, 5000);
+  const shuffled = shuffle(ids);
+  ids.forEach((id, i) => { let target = shuffled[i]; if (target === id) target = shuffled[(i + 1) % shuffled.length]; g.captionAssign[id] = target; });
+  room.phase = "caption"; setTimer(room, T(60), () => drawingBattle(room)); broadcast(room);
+}
+function drawingBattle(room) {
+  const g = room.game;
+  const designs = Object.entries(g.captions).map(([captionerId, caption]) => {
+    const drawingId = g.captionAssign[captionerId];
+    return { img: g.drawings[drawingId].img, caption, drawerId: drawingId, captionerId };
+  }).filter(d => d.img);
+  if (designs.length < 2) { g.champion = designs[0] || null; return revealThenNext(room); }
+  g.bracket = shuffle(designs); g.matchups = []; g.matchupIdx = 0;
+  pairUp(room);
+}
+function pairUp(room) {
+  const g = room.game;
+  if (g.bracket.length === 1) { g.champion = g.bracket[0];
+    addScore(room, g.champion.drawerId, 300, g.roundPts); addScore(room, g.champion.captionerId, 300, g.roundPts);
+    return revealThenNext(room); }
+  g.matchups = [];
+  for (let i = 0; i + 1 < g.bracket.length; i += 2) g.matchups.push({ left: g.bracket[i], right: g.bracket[i + 1] });
+  if (g.bracket.length % 2 === 1) g.bye = g.bracket[g.bracket.length - 1]; else g.bye = null;
+  g.matchupIdx = 0; g.winners = [];
+  battleVote(room);
+}
+function battleVote(room) {
+  const g = room.game; g.battleVotes = {};
+  room.phase = "battle"; broadcast(room);
+  setTimer(room, T(30), () => battleResolve(room));
+}
+function battleResolve(room) {
+  const g = room.game; const m = g.matchups[g.matchupIdx];
+  let l = 0, r = 0;
+  for (const v of Object.values(g.battleVotes)) v === "left" ? l++ : r++;
+  const winner = l >= r ? m.left : m.right;
+  addScore(room, winner.drawerId, 100, g.roundPts); addScore(room, winner.captionerId, 100, g.roundPts);
+  g.winners.push(winner); g.matchupIdx++;
+  if (g.matchupIdx < g.matchups.length) battleVote(room);
+  else { g.bracket = g.bye ? [...g.winners, g.bye] : g.winners; pairUp(room); }
+}
+function rankingReveal(room) {
+  const g = room.game;
+  const ids = g.items.map(i => i.id);
+  const avg = {}; ids.forEach(id => avg[id] = 0);
+  const entries = Object.entries(g.rankings);
+  for (const [, ranking] of entries) ranking.forEach((id, idx) => { avg[id] += idx + 1; });
+  if (entries.length) ids.forEach(id => avg[id] /= entries.length);
+  const consensusOrder = [...ids].sort((a, b) => avg[a] - avg[b]);
+  g.consensus = consensusOrder.map(id => ({ item: g.items.find(i => i.id === id), avgRank: Math.round(avg[id] * 10) / 10,
+    ranks: entries.map(([pid, r]) => ({ name: nameOf(room, pid), rank: r.indexOf(id) + 1 })) }));
+  for (const [pid, ranking] of entries) {
+    let dist = 0; ranking.forEach((id, idx) => { dist += Math.abs((idx + 1) - avg[id]); });
+    const pts = Math.max(0, Math.round(400 - dist * 60));
+    addScore(room, pid, pts, g.roundPts);
+    g.tastePts[pid] = (g.tastePts[pid] || 0) + pts;
+  }
+  revealThenNext(room, 10000);
+}
+function mostLikelyReveal(room) {
+  const g = room.game; g.tally = {};
+  for (const target of Object.values(g.votes)) g.tally[target] = (g.tally[target] || 0) + 1;
+  const top = Object.entries(g.tally).sort((a, b) => b[1] - a[1])[0];
+  if (top) {
+    addScore(room, top[0], 100 * top[1], g.roundPts);
+    for (const [voter, target] of Object.entries(g.votes)) if (target === top[0]) addScore(room, voter, 100, g.roundPts);
+  }
+  revealThenNext(room);
+}
+function wyrReveal(room) {
+  const g = room.game;
+  const aVoters = Object.entries(g.votes).filter(([, v]) => v === "a").map(([id]) => id);
+  const bVoters = Object.entries(g.votes).filter(([, v]) => v === "b").map(([id]) => id);
+  const total = aVoters.length + bVoters.length || 1;
+  g.split = { aPct: Math.round(aVoters.length / total * 100), bPct: Math.round(bVoters.length / total * 100),
+    aNames: aVoters.map(id => nameOf(room, id)), bNames: bVoters.map(id => nameOf(room, id)) };
+  const majority = aVoters.length === bVoters.length ? [...aVoters, ...bVoters]
+    : aVoters.length > bVoters.length ? aVoters : bVoters;
+  const minority = aVoters.length === bVoters.length ? [] : aVoters.length > bVoters.length ? bVoters : aVoters;
+  for (const id of majority) addScore(room, id, 100, g.roundPts);
+  if (minority.length === 1) addScore(room, minority[0], 300, g.roundPts); // lone wolf
+  if (minority.length === 0 && majority.length > 1) for (const id of majority) addScore(room, id, 50, g.roundPts); // unanimous bonus
+  revealThenNext(room);
+}
+function applyStoryOutcome(state, opt) {
+  if (opt.grade === 3) state.correct++;
+  else if (opt.grade === 2) state.health -= 1;
+  else if (opt.grade === 1) state.health -= 2;
+  else state.health = 0;
+  if (opt.effect && state.health > 0) {
+    const e = opt.effect;
+    if (e.type === "heal") state.health = Math.min(4, state.health + 1);
+    else if (!state.effects.some(x => x.label === e.label))
+      state.effects.push({ label: e.label, type: e.type, remaining: e.duration == null ? null : e.duration });
+  }
+  // tick temporary effects
+  state.effects = state.effects.filter(e => e.remaining == null || --e.remaining > 0);
+}
+function storyResolve(room) {
+  const g = room.game;
+  if (g.storyMode === "team") {
+    const tally = [0, 0, 0, 0];
+    for (const v of Object.values(g.picks)) tally[v]++;
+    const choice = tally.indexOf(Math.max(...tally));
+    const opt = g.scenario.options[choice];
+    const locked = opt.requires && !g.partyState.effects.some(e => e.label === opt.requires);
+    if (locked) { g.partyState.health = 0; g.outcome = { choice, grade: 0, result: "You tried without the " + opt.requires + ". It did not end well.", tally }; }
+    else { applyStoryOutcome(g.partyState, opt); g.outcome = { choice, grade: opt.grade, result: opt.result, tally }; }
+    for (const [id, v] of Object.entries(g.picks)) if (g.scenario.options[v].grade === 3) addScore(room, id, 100, g.roundPts);
+  } else {
+    g.outcome = { perPlayer: [] };
+    for (const p of alivePlayers(room)) {
+      const st = g.playerState[p.id] || (g.playerState[p.id] = { health: 4, effects: [], correct: 0 });
+      const choice = g.picks[p.id];
+      if (st.health <= 0) { // ghost pick: bragging points only
+        if (choice !== undefined && g.scenario.options[choice].grade === 3) addScore(room, p.id, 50, g.roundPts);
+        g.outcome.perPlayer.push({ name: p.name, ghost: true, grade: choice !== undefined ? g.scenario.options[choice].grade : null });
+        continue;
+      }
+      if (choice === undefined) { st.health -= 2; g.outcome.perPlayer.push({ name: p.name, grade: 1, result: "Froze up and got hurt." }); continue; }
+      const opt = g.scenario.options[choice];
+      const locked = opt.requires && !st.effects.some(e => e.label === opt.requires);
+      if (locked) { st.health = 0; g.outcome.perPlayer.push({ name: p.name, grade: 0, result: "Tried without the " + opt.requires + ". Fatal." }); continue; }
+      applyStoryOutcome(st, opt);
+      if (opt.grade === 3) addScore(room, p.id, 100, g.roundPts);
+      g.outcome.perPlayer.push({ name: p.name, grade: opt.grade, result: opt.result, health: Math.max(0, st.health) });
+    }
+  }
+  if (g.round >= g.totalRounds) {
+    // final: compute winners then reveal, then final screen
+    if (g.storyMode === "team") g.winners = g.partyState.health > 0 ? ["The whole party survived together!"] : ["The party did not make it."];
+    else {
+      const survivors = alivePlayers(room).filter(p => (g.playerState[p.id] || {}).health > 0)
+        .sort((a, b) => (g.playerState[b.id].health - g.playerState[a.id].health) || (g.playerState[b.id].correct - g.playerState[a.id].correct));
+      g.winners = survivors.length ? survivors.map(p => p.name + " (health " + g.playerState[p.id].health + ", " + g.playerState[p.id].correct + " perfect picks)")
+        : ["Nobody survived."];
+    }
+  }
+  revealThenNext(room, 10000);
+}
+
+// ---------- sockets ----------
+io.on("connection", (socket) => {
+  let room = null;
+  const err = (m) => socket.emit("errorMsg", m);
+
+  socket.on("createRoom", ({ name }) => {
+    if (!name || !name.trim()) return err("Enter your name first.");
+    room = newRoom(socket, name.trim().slice(0, 20));
+    socket.join(room.code); broadcast(room);
+  });
+  socket.on("joinRoom", ({ name, code }) => {
+    const r = rooms.get((code || "").trim().toUpperCase());
+    if (!r) return err("That room doesn't exist yet. Check the code.");
+    if (!name || !name.trim()) return err("Enter your name first.");
+    room = r;
+    // rejoin by name if disconnected player exists
+    let existing = [...room.players.values()].find(p => p.name.toLowerCase() === name.trim().toLowerCase() && !p.connected);
+    if (existing) {
+      const oldId = existing.id;
+      room.players.delete(oldId); existing.id = socket.id; existing.connected = true;
+      room.players.set(socket.id, existing);
+      if (room.hostId === oldId) room.hostId = socket.id;
+      if (room.game && room.game.playerState && room.game.playerState[oldId]) { room.game.playerState[socket.id] = room.game.playerState[oldId]; delete room.game.playerState[oldId]; }
+      if (room.game && room.game.ghosts && room.game.ghosts.has(oldId)) { room.game.ghosts.delete(oldId); room.game.ghosts.add(socket.id); }
+    } else {
+      room.players.set(socket.id, { id: socket.id, name: name.trim().slice(0, 20), score: 0, connected: true });
+      if (room.game && room.game.playerState) room.game.playerState[socket.id] = { health: 4, effects: [], correct: 0 };
+    }
+    socket.join(room.code); broadcast(room);
+  });
+  socket.on("joinTV", ({ code }) => {
+    const r = rooms.get((code || "").trim().toUpperCase());
+    if (!r) return err("That room doesn't exist yet. Check the code.");
+    room = r; room.tvs.add(socket.id); socket.join(room.code); broadcast(room);
+  });
+  socket.on("leaveRoom", () => {
+    if (!room) return;
+    room.players.delete(socket.id); room.tvs.delete(socket.id);
+    socket.leave(room.code); const r = room; room = null;
+    socket.emit("leftRoom"); broadcast(r);
+  });
+
+  const hostOnly = (fn) => (...args) => { if (room && socket.id === room.hostId) fn(...args); };
+  socket.on("setMode", hostOnly(({ mode }) => { if (MODES[mode]) { room.mode = mode; broadcast(room); } }));
+  socket.on("setOptions", hostOnly((opts) => { Object.assign(room.options, opts || {}); broadcast(room); }));
+  socket.on("startGame", hostOnly(() => { if (alivePlayers(room).length >= 1) startGame(room); }));
+  socket.on("backToLobby", hostOnly(() => toLobby(room)));
+  socket.on("advance", hostOnly(() => { // host skip: fire current timer now
+    if (!room.game) return;
+    clearTimeout(room.timer);
+    const phase = room.phase;
+    if (phase === "reveal") return nextRound(room);
+    if (room.mode === "funniest" && phase === "answer") return funniestVote(room);
+    if (room.mode === "funniest" && phase === "vote") return funniestReveal(room);
+    if (room.mode.startsWith("trivia") && phase === "answer") return triviaReveal(room);
+    if (room.mode.startsWith("trivia") && phase === "danger") return triviaDangerResolve(room);
+    if (room.mode === "faker" && phase === "answer") { room.phase = "accuse"; return broadcast(room); }
+    if (room.mode === "faker" && phase === "accuse") return fakerResolve(room);
+    if (room.mode === "faker" && phase === "guess") return fakerReveal(room, false);
+    if (room.mode === "drawing" && phase === "draw") return drawingCaption(room);
+    if (room.mode === "drawing" && phase === "caption") return drawingBattle(room);
+    if (room.mode === "drawing" && phase === "battle") return battleResolve(room);
+    if ((room.mode === "house" || room.mode === "restaurant") && phase === "rank") return rankingReveal(room);
+    if (room.mode === "mostlikely") return mostLikelyReveal(room);
+    if (room.mode === "wyr") return wyrReveal(room);
+    if (room.mode === "story") return storyResolve(room);
+  }));
+
+  // player actions
+  socket.on("action", ({ type, value }) => {
+    if (!room || !room.game || !room.players.has(socket.id)) return;
+    const g = room.game, id = socket.id;
+    const done = () => broadcast(room);
+    switch (type) {
+      case "answer": // funniest text / faker response
+        if (room.mode === "funniest" && room.phase === "answer") { g.answers[id] = String(value || "").slice(0, 140); if (allAnswered(room, g.answers)) { clearTimer(room); return funniestVote(room); } }
+        if (room.mode === "faker" && room.phase === "answer") { g.responses[id] = String(value || "").slice(0, 80); if (allAnswered(room, g.responses)) { room.phase = "accuse"; setTimer(room, T(45), () => fakerResolve(room)); } }
+        break;
+      case "voteAnswer":
+        if (room.mode === "funniest" && room.phase === "vote") {
+          const ans = g.shuffledAnswers.find(a => a.id === value);
+          if (ans && ans.authorId !== id) { g.votes[id] = value; if (allAnswered(room, g.votes)) { clearTimer(room); return funniestReveal(room); } }
+        } break;
+      case "triviaAnswer":
+        if (room.mode.startsWith("trivia") && room.phase === "answer" && !g.answers[id]) {
+          g.answers[id] = { choice: value, elapsed: Date.now() - g.qStart };
+          if (allAnswered(room, g.answers)) { clearTimer(room); return triviaReveal(room); }
+        } break;
+      case "door":
+        if (room.phase === "danger" && g.danger.has(id)) { g.doorPicks[id] = value;
+          if ([...g.danger].every(d => g.doorPicks[d] !== undefined)) { clearTimer(room); return triviaDangerResolve(room); } }
+        break;
+      case "accuse":
+        if (room.mode === "faker" && room.phase === "accuse" && value !== id) { g.accusations[id] = value;
+          if (allAnswered(room, g.accusations)) { clearTimer(room); return fakerResolve(room); } }
+        break;
+      case "fakerGuess":
+        if (room.mode === "faker" && room.phase === "guess" && id === g.fakerId) {
+          clearTimer(room); return fakerReveal(room, value === g.item.prompt); }
+        break;
+      case "drawing":
+        if (room.mode === "drawing" && room.phase === "draw" && typeof value === "string" && value.startsWith("data:image") && value.length < 600000) {
+          g.drawings[id] = { img: value }; if (allAnswered(room, g.drawings)) { clearTimer(room); return drawingCaption(room); } }
+        break;
+      case "caption":
+        if (room.mode === "drawing" && room.phase === "caption") { g.captions[id] = String(value || "").slice(0, 80);
+          if (allAnswered(room, g.captions)) { clearTimer(room); return drawingBattle(room); } }
+        break;
+      case "battleVote":
+        if (room.mode === "drawing" && room.phase === "battle") { g.battleVotes[id] = value;
+          if (allAnswered(room, g.battleVotes)) { clearTimer(room); return battleResolve(room); } }
+        break;
+      case "ranking":
+        if ((room.mode === "house" || room.mode === "restaurant") && room.phase === "rank" && Array.isArray(value) && value.length === 4) {
+          g.rankings[id] = value; if (allAnswered(room, g.rankings)) { clearTimer(room); return rankingReveal(room); } }
+        break;
+      case "votePlayer":
+        if (room.mode === "mostlikely" && room.phase === "vote") { g.votes[id] = value;
+          if (allAnswered(room, g.votes)) { clearTimer(room); return mostLikelyReveal(room); } }
+        break;
+      case "wyr":
+        if (room.mode === "wyr" && room.phase === "vote") { g.votes[id] = value;
+          if (allAnswered(room, g.votes)) { clearTimer(room); return wyrReveal(room); } }
+        break;
+      case "storyPick":
+        if (room.mode === "story" && room.phase === "choose") { g.picks[id] = value;
+          if (allAnswered(room, g.picks)) { clearTimer(room); return storyResolve(room); } }
+        break;
+    }
+    done();
+  });
+
+  socket.on("disconnect", () => {
+    if (!room) return;
+    const p = room.players.get(socket.id);
+    if (p) p.connected = false;
+    room.tvs.delete(socket.id);
+    // clean empty rooms after a grace period
+    const r = room;
+    setTimeout(() => { if (alivePlayers(r).length === 0 && r.tvs.size === 0) rooms.delete(r.code); }, 10 * 60 * 1000);
+    broadcast(room);
+  });
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => console.log("Party Game listening on port " + PORT));

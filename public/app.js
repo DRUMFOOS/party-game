@@ -1,0 +1,286 @@
+const socket = io();
+const app = document.getElementById("app");
+let S = null; // server state
+let local = { ranking: [], submitted: {}, drawing: null };
+let muted = localStorage.getItem("pg_muted") === "1";
+
+const HOW = {
+  funniest: "Funniest Answer. Everyone gets the same prompt. Write the funniest answer you can. Then vote for your favorite. You can't vote for your own. A hundred points per vote, double in the final round.",
+  trivia: "Trivia Danger. Answer fast, faster means more points. Get it wrong and you face the doors. Pick the wrong door and you become a ghost. Ghosts keep playing and can still win.",
+  trivia_sw: "Star Wars Trivia. All Star Wars questions. Answer fast for more points. Wrong answers face the doors, and the wrong door makes you a ghost. Ghosts keep playing and can still win.",
+  trivia_hp: "Harry Potter Trivia. All Harry Potter questions. Answer fast for more points. Wrong answers face the doors, and the wrong door makes you a ghost. Ghosts keep playing and can still win.",
+  faker: "Spot the Faker. Everyone gets a prompt except one faker, who only sees the category. Answer, then accuse who you think is faking. If caught, the faker can steal the win by guessing the real prompt.",
+  drawing: "Drawing Battle. Draw the prompt on your phone. Then caption somebody else's drawing. Designs battle head to head. Vote for the best shirt. Last design standing is champion.",
+  house: "House Vote. Four houses. Rank them first to fourth, best to worst, like you actually have to live there. Closest to the group consensus wins best taste.",
+  mostlikely: "Most Likely. Read the prompt and vote for the player it fits best. Yes, you can vote for yourself. The majority pick scores.",
+  restaurant: "Restaurant Vote. Four rival restaurants. Rank them first to fourth, best to worst. Closest to the group consensus wins best taste.",
+  wyr: "Would You Rather. Two options, both rough. Pick one. Majority scores, a lone wolf scores triple, unanimous gets a bonus.",
+  story: "Story Survival. Listen to the story and pick how to survive each scenario. The right answer is hidden in the clues. Wrong answers wound or kill you. More than one survivor means more than one winner.",
+};
+function speak(text) {
+  if (muted || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.rate = 1.02; speechSynthesis.speak(u);
+}
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const act = (type, value) => socket.emit("action", { type, value });
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => t.style.display = "none", 4000); }
+socket.on("errorMsg", toast);
+socket.on("leftRoom", () => { S = null; document.body.classList.remove("tv"); renderHome(); });
+socket.on("state", (state) => {
+  const prevPhase = S && S.phase, prevRound = S && S.game && S.game.round;
+  S = state;
+  if (S.isTV) document.body.classList.add("tv");
+  if (S.phase !== prevPhase || (S.game && S.game.round !== prevRound)) local.submitted = {}, local.ranking = [];
+  render();
+});
+setInterval(() => { const el = document.getElementById("timer"); if (el && S && S.game && S.game.deadline) { const s = Math.max(0, Math.round((S.game.deadline - Date.now()) / 1000)); el.textContent = s + "s"; } }, 500);
+
+function renderHome() {
+  const savedName = localStorage.getItem("pg_name") || "";
+  app.innerHTML = `<h1>🎉 Party Game</h1>
+  <div class="card"><h2>Your name</h2>
+    <input type="text" id="name" placeholder="Name" value="${esc(savedName)}" maxlength="20">
+    <button class="primary" id="create">Create room (host)</button></div>
+  <div class="card"><h2>Join a room</h2>
+    <input type="text" id="code" class="code" placeholder="CODE" maxlength="4">
+    <button id="join">Join game</button>
+    <button id="tv">📺 TV display</button></div>`;
+  const name = () => { const n = document.getElementById("name").value.trim(); localStorage.setItem("pg_name", n); return n; };
+  document.getElementById("create").onclick = () => socket.emit("createRoom", { name: name() });
+  document.getElementById("join").onclick = () => socket.emit("joinRoom", { name: name(), code: document.getElementById("code").value });
+  document.getElementById("tv").onclick = () => socket.emit("joinTV", { code: document.getElementById("code").value });
+}
+function playersHtml() {
+  return `<div class="players">${S.players.map(p => `<span class="chip ${p.isHost ? "host" : ""} ${p.connected ? "" : "off"}">${p.isHost ? "👑 " : ""}${esc(p.name)}</span>`).join("")}</div>`;
+}
+function scoreboardHtml(title) {
+  const rp = (S.game && S.game.roundPts) || {};
+  return `<div class="card"><h2>${title || "Scoreboard"}</h2><table class="scores">
+    ${S.scoreboard.map((p, i) => `<tr><td>${i + 1}. ${esc(p.name)}</td><td class="pts">${p.score}${rp[p.id] ? ` <span class="small">(+${rp[p.id]})</span>` : ""}</td></tr>`).join("")}
+  </table></div>`;
+}
+function hostControls() {
+  if (!S.isHost) return "";
+  let h = `<div class="row"><button id="advance">⏭ Skip / next</button><button id="lobby">Lobby</button></div>`;
+  return h;
+}
+function bindHost() {
+  const a = document.getElementById("advance"), l = document.getElementById("lobby");
+  if (a) a.onclick = () => socket.emit("advance");
+  if (l) l.onclick = () => socket.emit("backToLobby");
+}
+function header() {
+  const g = S.game;
+  return `<div class="row" style="align-items:center"><div class="chip">${S.code}</div>
+    <div class="timer" id="timer"></div>
+    <button id="mute" style="width:auto;padding:10px 16px">${muted ? "🔇" : "🔊"}</button>
+    ${S.isTV ? "" : `<button id="leave" style="width:auto;padding:10px 16px">Leave</button>`}</div>
+    ${g ? `<p class="muted">${esc(S.modes[S.mode].name)} · Round ${g.round}/${g.totalRounds}</p>` : ""}`;
+}
+function bindHeader() {
+  const m = document.getElementById("mute"), l = document.getElementById("leave");
+  if (m) m.onclick = () => { muted = !muted; localStorage.setItem("pg_muted", muted ? "1" : "0"); if (muted && window.speechSynthesis) speechSynthesis.cancel(); render(); };
+  if (l) l.onclick = () => socket.emit("leaveRoom");
+}
+function waiting(text) { return `<div class="card"><p class="prompt">${esc(text)}</p><p class="muted">Waiting for everyone…</p></div>`; }
+
+function render() {
+  if (!S) return renderHome();
+  if (S.phase === "lobby") return renderLobby();
+  if (S.phase === "final") return renderFinal();
+  const g = S.game; if (!g) return renderLobby();
+  let h = header();
+  const tv = S.isTV;
+  switch (S.mode) {
+    case "funniest":
+      h += `<div class="card"><p class="prompt">${esc(g.prompt)}</p></div>`;
+      if (S.phase === "answer") h += tv ? waiting(`${g.answeredCount} answered`) :
+        local.submitted.answer ? waiting("Answer locked in!") :
+        `<div class="card"><input type="text" id="ans" maxlength="140" placeholder="Your funniest answer"><button class="primary" id="submit">Submit</button></div>`;
+      if (S.phase === "vote") h += tv ? waiting("Vote on your phones!") :
+        local.submitted.vote ? waiting("Vote locked in!") :
+        g.answers.map(a => `<button class="choice" data-vote="${a.id}" ${a.mine ? "disabled" : ""}>${esc(a.text)}${a.mine ? " (yours)" : ""}</button>`).join("");
+      if (S.phase === "reveal") h += g.answers.map(a => `<div class="card"><p class="prompt">${esc(a.text)}</p><p class="muted">${esc(a.author)} · ${a.votes} vote${a.votes === 1 ? "" : "s"}</p></div>`).join("") + scoreboardHtml();
+      break;
+    case "trivia": case "trivia_sw": case "trivia_hp":
+      h += `<div class="card"><p class="prompt">${esc(g.question)}</p>
+        ${g.ghosts.length ? `<p class="muted">👻 Ghosts: ${g.ghosts.map(esc).join(", ")}</p>` : ""}</div>`;
+      if (S.phase === "answer") h += tv ? `<div class="card">${g.choices.map(c => `<p class="prompt">${esc(c)}</p>`).join("")}<p class="muted">${g.answeredCount} answered</p></div>` :
+        g.myAnswer !== null && g.myAnswer !== undefined ? waiting("Locked in!") :
+        g.choices.map((c, i) => `<button class="choice" data-trivia="${i}">${esc(c)}</button>`).join("");
+      if (S.phase === "danger") h += `<div class="card"><p class="prompt">💀 Danger! ${g.dangerFor.map(esc).join(", ")}</p><p class="muted">Pick a door. One is deadly.</p></div>` +
+        (tv || !g.iAmInDanger ? waiting("Choosing doors…") :
+          local.submitted.door ? waiting("Door chosen. Good luck.") :
+          `<div class="row">${[0, 1, 2].map(i => `<button data-door="${i}" style="font-size:3rem;padding:40px 0">🚪</button>`).join("")}</div>`);
+      if (S.phase === "reveal") h += `<div class="card">${g.choices.map((c, i) => `<p class="prompt" style="${i === g.correctIndex ? "color:#2ecc71" : "opacity:.5"}">${esc(c)}</p>`).join("")}
+        ${g.results.map(r => `<p class="muted">${r.correct ? "✅" : "❌"} ${esc(r.name)}${r.ghost ? " 👻" : ""}</p>`).join("")}</div>` + scoreboardHtml();
+      break;
+    case "faker":
+      h += `<div class="card"><p class="muted">Category: ${esc(g.category)}</p>
+        <p class="prompt">${g.amFaker && S.phase === "answer" ? "🤫 You're the FAKER. Blend in!" : esc(g.prompt || "")}</p></div>`;
+      if (S.phase === "answer") h += tv ? waiting(`${g.respondedCount} responded`) :
+        local.submitted.answer ? waiting("Response locked in!") :
+        `<div class="card"><input type="text" id="ans" maxlength="80" placeholder="Your response"><button class="primary" id="submit">Submit</button></div>`;
+      if (S.phase === "accuse" || S.phase === "guess" || S.phase === "reveal") {
+        h += g.responses.map(r => `<div class="card"><p class="prompt">${esc(r.text)}</p><p class="muted">${esc(r.name)}</p>
+          ${S.phase === "accuse" && !tv && r.id !== S.myId && !local.submitted.accuse ? `<button data-accuse="${r.id}">☝️ ${esc(r.name)} is the faker</button>` : ""}</div>`).join("");
+        if (S.phase === "accuse" && local.submitted.accuse) h += waiting("Accusation locked in!");
+        if (S.phase === "guess") h += `<div class="card"><p class="prompt">Caught! ${esc(g.fakerName)} can steal it by guessing the prompt:</p></div>` +
+          (!tv && g.amFaker ? g.guessOptions.map(o => `<button class="choice" data-guess="${esc(o)}">${esc(o)}</button>`).join("") : waiting("Faker is guessing…"));
+        if (S.phase === "reveal") h += `<div class="card"><p class="prompt">The faker was ${esc(g.fakerName)} — ${g.caught ? "caught!" : "got away with it!"}</p></div>` + scoreboardHtml();
+      }
+      break;
+    case "drawing":
+      h += `<div class="card"><p class="prompt">Draw: ${esc(g.prompt)}</p></div>`;
+      if (S.phase === "draw") h += tv ? waiting(`${g.drawnCount} drawn`) :
+        local.submitted.draw ? waiting("Drawing submitted!") :
+        `<div class="card"><canvas id="draw" width="600" height="450"></canvas>
+         <div class="row"><button id="clear">Clear</button><button class="primary" id="submitDraw">Submit drawing</button></div></div>`;
+      if (S.phase === "caption") h += tv ? waiting("Captioning…") :
+        local.submitted.caption ? waiting("Caption locked in!") :
+        g.captionTarget ? `<div class="card"><img class="design-img" src="${g.captionTarget.img}">
+          <input type="text" id="cap" maxlength="80" placeholder="Caption this masterpiece"><button class="primary" id="submitCap">Submit caption</button></div>` : waiting("No drawing assigned.");
+      if (S.phase === "battle" && g.matchup) h += `<p class="muted">Matchup ${g.matchupIdx + 1}/${g.matchupTotal} — vote for the best design</p>
+        <div class="battle-grid">${["left", "right"].map(side => `<div class="card"><img class="design-img" src="${g.matchup[side].img}">
+          <p class="caption">${esc(g.matchup[side].caption)}</p>
+          ${tv || local.submitted.battle ? "" : `<button data-battle="${side}">Vote this one</button>`}</div>`).join("")}</div>` +
+        (local.submitted.battle && !tv ? waiting("Vote locked in!") : "");
+      if (S.phase === "reveal") h += g.champion ? `<div class="card"><h2>🏆 Champion design</h2><img class="design-img" src="${g.champion.img}">
+        <p class="caption">${esc(g.champion.caption)}</p><p class="muted">Drawn by ${esc(g.champion.drawer)} · Captioned by ${esc(g.champion.captioner)}</p></div>` + scoreboardHtml() : scoreboardHtml();
+      break;
+    case "house": case "restaurant":
+      h += `<div class="card"><p class="prompt">${S.mode === "house" ? "Rank these houses best to worst" : esc(g.category) + " — rank best to worst"}</p>
+        <p class="muted">${tv ? g.rankedCount + " ranked" : "Tap in order: 1st pick first"}</p></div>`;
+      if (S.phase === "rank") {
+        h += `<div class="house-grid">${g.items.map(it => {
+          const rank = local.ranking.indexOf(it.id);
+          return `<button class="house-card ${rank >= 0 ? "ranked" : ""}" data-rank="${it.id}" ${tv ? "disabled" : ""}>
+            ${it.img ? `<img src="${it.img}" alt="">` : ""}
+            <div class="house-info">${rank >= 0 ? `<span class="rank-badge">#${rank + 1}</span>` : ""}
+            ${it.price ? `<div class="house-price">$${it.price.toLocaleString()}</div><div><b>${esc(it.style)}</b></div><div class="muted" style="text-align:left">${it.beds} bd · ${it.baths} ba · ${it.sqft.toLocaleString()} sq ft</div>`
+              : `<div class="house-price" style="font-size:1.3rem">${esc(it.style)}</div><div>${esc(it.blurb)}</div>`}
+            </div></button>`; }).join("")}</div>`;
+        if (!tv) h += local.submitted.rank ? waiting("Ranking locked in!") :
+          `<div class="row"><button id="clearRank">Clear</button><button class="primary" id="submitRank" ${local.ranking.length < 4 ? "disabled" : ""}>Lock in ranking (${local.ranking.length}/4)</button></div>`;
+      }
+      if (S.phase === "reveal" && g.consensus) h += g.consensus.map((c, i) => `<div class="card">
+        ${c.item.img ? `<img class="design-img" style="height:240px;object-fit:cover" src="${c.item.img}">` : ""}
+        <p class="prompt">#${i + 1} ${esc(c.item.style)}${c.item.price ? " · $" + c.item.price.toLocaleString() : ""}</p>
+        <p class="muted">Average rank ${c.avgRank} · ${c.ranks.map(r => esc(r.name) + ": #" + r.rank).join(" · ")}</p></div>`).join("") + scoreboardHtml();
+      break;
+    case "mostlikely":
+      h += `<div class="card"><p class="prompt">${esc(g.prompt)}</p></div>`;
+      if (S.phase === "vote") h += tv ? waiting(`${g.votedCount} voted`) :
+        local.submitted.vote ? waiting("Vote locked in!") :
+        S.players.filter(p => p.connected).map(p => `<button class="choice" data-player="${p.id}">${esc(p.name)}</button>`).join("");
+      if (S.phase === "reveal") h += `<div class="card">${(g.tally || []).map(t => `<p class="prompt">${esc(t.name)} — ${t.votes} vote${t.votes === 1 ? "" : "s"}</p>`).join("")}</div>` + scoreboardHtml();
+      break;
+    case "wyr":
+      if (S.phase === "vote") h += `<div class="wyr-grid">
+        <button class="wyr-a" data-wyr="a" ${tv || local.submitted.wyr ? "disabled" : ""}>${esc(g.a)}</button>
+        <button class="wyr-b" data-wyr="b" ${tv || local.submitted.wyr ? "disabled" : ""}>${esc(g.b)}</button></div>` +
+        (local.submitted.wyr && !tv ? waiting("Locked in!") : `<p class="muted">${g.votedCount} voted</p>`);
+      if (S.phase === "reveal" && g.split) h += `<div class="card"><p class="prompt">${esc(g.a)}</p><p class="muted">${g.split.aNames.map(esc).join(", ")}</p>
+        <div class="splitbar"><div class="a" style="width:${g.split.aPct}%">${g.split.aPct}%</div><div class="b" style="width:${g.split.bPct}%">${g.split.bPct}%</div></div>
+        <p class="prompt">${esc(g.b)}</p><p class="muted">${g.split.bNames.map(esc).join(", ")}</p></div>` + scoreboardHtml();
+      break;
+    case "story":
+      h += `<div class="card"><h2>${esc(g.title)}</h2>
+        ${g.intro ? `<p>${esc(g.intro)}</p>` : ""}
+        <p class="prompt" style="font-size:1.35rem">${esc(g.scenario || "")}</p>
+        ${g.party.map(p => `<p class="muted">${p.dead ? "💀" : "❤️".repeat(Math.max(0, p.health))} ${esc(p.name)}${p.effects.length ? " · " + p.effects.map(esc).join(", ") : ""}</p>`).join("")}</div>`;
+      if (S.phase === "choose") h += tv ? `<div class="card">${g.options.map(o => `<p class="prompt" style="font-size:1.4rem">${esc(o.text)}</p>`).join("")}<p class="muted">${g.votedCount} chose</p></div>` :
+        local.submitted.story ? waiting("Choice locked in. Fate pending…") :
+        g.options.map((o, i) => `<button class="choice" data-story="${i}" ${o.locked ? "disabled" : ""}>${esc(o.text)}${o.locked ? ` 🔒 needs ${esc(o.requires)}` : ""}</button>`).join("");
+      if (S.phase === "reveal" && g.outcome) {
+        if (g.outcome.perPlayer) h += g.outcome.perPlayer.map(o => `<div class="card"><p><b>${esc(o.name)}</b> ${o.ghost ? "👻" : o.grade === 3 ? "✅" : o.grade === 0 ? "💀" : "🩹"}</p><p>${esc(o.result || "")}</p></div>`).join("");
+        else h += `<div class="card"><p class="prompt">${g.outcome.grade === 3 ? "✅" : g.outcome.grade === 0 ? "💀" : "🩹"}</p><p>${esc(g.outcome.result)}</p></div>`;
+        h += scoreboardHtml();
+      }
+      break;
+  }
+  h += hostControls();
+  app.innerHTML = h;
+  bindHeader(); bindHost(); bindGame();
+}
+function bindGame() {
+  const on = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.onclick = () => fn(el));
+  const submit = document.getElementById("submit");
+  if (submit) submit.onclick = () => { act("answer", document.getElementById("ans").value); local.submitted.answer = 1; render(); };
+  on("[data-vote]", el => { act("voteAnswer", Number(el.dataset.vote)); local.submitted.vote = 1; render(); });
+  on("[data-trivia]", el => act("triviaAnswer", Number(el.dataset.trivia)));
+  on("[data-door]", el => { act("door", Number(el.dataset.door)); local.submitted.door = 1; render(); });
+  on("[data-accuse]", el => { act("accuse", el.dataset.accuse); local.submitted.accuse = 1; render(); });
+  on("[data-guess]", el => act("fakerGuess", el.dataset.guess));
+  on("[data-battle]", el => { act("battleVote", el.dataset.battle); local.submitted.battle = 1; render(); });
+  on("[data-player]", el => { act("votePlayer", el.dataset.player); local.submitted.vote = 1; render(); });
+  on("[data-wyr]", el => { act("wyr", el.dataset.wyr); local.submitted.wyr = 1; render(); });
+  on("[data-story]", el => { act("storyPick", Number(el.dataset.story)); local.submitted.story = 1; render(); });
+  on("[data-rank]", el => {
+    if (S.isTV || local.submitted.rank) return;
+    const id = el.dataset.rank; const i = local.ranking.indexOf(id);
+    if (i >= 0) local.ranking.splice(i, 1); else if (local.ranking.length < 4) local.ranking.push(id);
+    render();
+  });
+  const cr = document.getElementById("clearRank"); if (cr) cr.onclick = () => { local.ranking = []; render(); };
+  const sr = document.getElementById("submitRank"); if (sr) sr.onclick = () => { act("ranking", local.ranking); local.submitted.rank = 1; render(); };
+  const cap = document.getElementById("submitCap");
+  if (cap) cap.onclick = () => { act("caption", document.getElementById("cap").value); local.submitted.caption = 1; render(); };
+  const canvas = document.getElementById("draw");
+  if (canvas) {
+    const ctx = canvas.getContext("2d"); ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.strokeStyle = "#1a1a40";
+    let drawing = false, last = null;
+    const pos = (e) => { const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e;
+      return { x: (t.clientX - r.left) * canvas.width / r.width, y: (t.clientY - r.top) * canvas.height / r.height }; };
+    const start = (e) => { drawing = true; last = pos(e); e.preventDefault(); };
+    const move = (e) => { if (!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; e.preventDefault(); };
+    canvas.addEventListener("mousedown", start); canvas.addEventListener("mousemove", move);
+    canvas.addEventListener("touchstart", start, { passive: false }); canvas.addEventListener("touchmove", move, { passive: false });
+    window.addEventListener("mouseup", () => drawing = false); canvas.addEventListener("touchend", () => drawing = false);
+    document.getElementById("clear").onclick = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+    document.getElementById("submitDraw").onclick = () => { act("drawing", canvas.toDataURL("image/png")); local.submitted.draw = 1; render(); };
+  }
+}
+function renderLobby() {
+  const tv = S.isTV;
+  app.innerHTML = `${header()}
+    <div class="card"><p class="muted">Friends join on their phones with this code:</p>
+    <div class="big-code">${S.code}</div>${playersHtml()}</div>
+    <div class="card"><h2>${S.isHost ? "Pick a game" : "Host is picking a game…"}</h2>
+    <div class="mode-grid">${Object.entries(S.modes).map(([key, m]) => `
+      <button class="mode-card ${S.mode === key ? "selected" : ""}" data-mode="${key}" ${S.isHost ? "" : "disabled"}>
+        <div class="mname">${esc(m.name)}</div><div class="mdesc">${esc(m.desc)}</div></button>`).join("")}</div>
+    <button id="how">🔊 Hear how to play</button>
+    ${S.isHost ? `<label class="muted">Rounds</label>
+      <select id="rounds">${[3, 5, 7, 10].map(n => `<option ${S.options.rounds === n ? "selected" : ""}>${n}</option>`).join("")}</select>
+      ${S.mode === "story" ? `<label class="muted">Story mode</label>
+      <select id="storyMode"><option value="solo" ${S.options.storyMode === "solo" ? "selected" : ""}>Solo — everyone for themselves</option>
+      <option value="team" ${S.options.storyMode === "team" ? "selected" : ""}>Team — vote together, shared health</option></select>` : ""}
+      <button class="primary" id="start">▶ Start ${esc(S.modes[S.mode].name)}</button>` : ""}
+    </div>${tv ? "" : ""}`;
+  bindHeader();
+  document.querySelectorAll("[data-mode]").forEach(el => el.onclick = () => socket.emit("setMode", { mode: el.dataset.mode }));
+  document.getElementById("how").onclick = () => speak(HOW[S.mode]);
+  const start = document.getElementById("start");
+  if (start) start.onclick = () => {
+    const opts = { rounds: Number(document.getElementById("rounds").value) };
+    const sm = document.getElementById("storyMode"); if (sm) opts.storyMode = sm.value;
+    socket.emit("setOptions", opts);
+    setTimeout(() => socket.emit("startGame"), 60);
+  };
+}
+function renderFinal() {
+  const g = S.game;
+  let extra = "";
+  if (g && g.taste) extra = `<div class="card"><h2>👅 Taste rankings</h2><table class="scores">
+    ${g.taste.map((t, i) => `<tr><td>${i === 0 ? "👑 Best taste: " : i === g.taste.length - 1 ? "🤢 Worst taste: " : (i + 1) + ". "}${esc(t.name)}</td><td class="pts">${t.pts}</td></tr>`).join("")}</table></div>`;
+  if (g && g.winners) extra = `<div class="card"><h2>🏆 Survivors</h2>${g.winners.map(w => `<p class="prompt">${esc(w)}</p>`).join("")}</div>`;
+  app.innerHTML = `${header()}<h1>🏆 Final scores</h1>${extra}${scoreboardHtml("Final scoreboard")}
+    ${S.isHost ? `<button class="primary" id="rematch">Rematch</button><button id="lobby2">Back to lobby / change game</button>` : `<p class="muted">Waiting for host…</p>`}`;
+  bindHeader();
+  const r = document.getElementById("rematch"), l = document.getElementById("lobby2");
+  if (r) r.onclick = () => socket.emit("startGame");
+  if (l) l.onclick = () => socket.emit("backToLobby");
+}
+renderHome();

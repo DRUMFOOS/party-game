@@ -1,0 +1,53 @@
+# Status — built 2026-12-31 night
+
+## What works (tested)
+Automated simulation (`test/simulate.js`, 4 socket clients + TV,
+`FAST=1` timers) played end-to-end and PASSED for:
+Trivia Danger (incl. danger doors/ghosts), Would You Rather,
+House Vote (photos+prices verified in state), Funniest Answer
+(answer→vote→reveal, no self-vote), Most Likely, Restaurant Vote,
+Spot the Faker (faker can't see prompt, accuse→guess), Drawing
+Battle (draw→caption→bracket→champion), Story Survival solo
+(full 15-scenario adventure to final winners).
+Server serves index/app.js/house photos (HTTP 200), /health ok.
+One bug found & fixed during testing (drawing battleVotes init).
+
+## Content counts
+- Trivia: 150 general (adult difficulty), 85 Star Wars, 87 Harry Potter.
+  Random trivia themed sprinkle = 1/100 per question, cap 1/game.
+- Funniest prompts 95, Most Likely 92, Faker 70, Would You Rather 170
+  (adult-life, balanced), Restaurant sets 36 (close rivals).
+- Story: 3 adventures × 15 scenarios, graded outcomes, wounds,
+  items/curses/allies with durations, locked requires-options,
+  defined final, multi-winner. Team + solo modes.
+- Houses: 30 listings with real Unsplash exterior photos loaded from
+  stable images.unsplash.com URLs (remote, so the text-only GitHub
+  snapshot push works; local public/img jpgs are not in the repo),
+  fictional price/beds/baths/sqft.
+- No sex, no alcohol references (grep-checked content/).
+
+## Features
+Host creates room (always host), 4-letter codes, join/rejoin by name,
+TV display mode, narrated how-to-play per mode (speech synthesis,
+mute toggle), scoreboard after every round + final, taste rankings
+for House/Restaurant, host skip/next + back-to-lobby, mode switching
+in lobby without rejoining, timers auto-advance.
+
+## Untested / caveats
+- Not yet played in a real browser by humans; client rendering was
+  syntax-checked and state shapes verified via simulation, but no
+  visual/screenshot QA of phone or TV layouts.
+- Star Wars/Harry Potter trivia share the tested trivia engine but
+  weren't separately simulated; Story team mode not simulated
+  (solo was).
+- Drawing canvas on real touch devices untested.
+- House photos are real exteriors but listing details are fictional;
+  photo-to-style labels are approximate (not individually verified
+  against each image).
+- In-memory rooms: server restart/sleep wipes rooms.
+- Free hosting sleeps when idle (~30–60s wake).
+
+## Deploy
+See README.md. Needs Kevin to create free Render (and possibly
+GitHub) account; nothing has been published. Server is NOT left
+running. Start with `npm start` (PORT env respected).
