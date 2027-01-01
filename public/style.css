@@ -7,30 +7,34 @@ body.tv h1{font-size:4rem}
 h2{font-size:1.5rem;margin:14px 0;text-align:center}
 body.tv h2{font-size:3rem}
 .card{background:#1c1c1c;border:1px solid #3a3a3a;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 6px 24px rgba(0,0,0,.35)}
-.big-code{font-size:4.5rem;font-weight:900;letter-spacing:.25em;text-align:center;color:#ffd23f}
+.big-code{font-size:4.5rem;font-weight:900;letter-spacing:.25em;text-align:center;color:#ffffff}
 body.tv .big-code{font-size:9rem}
 input[type=text]{width:100%;font-size:1.3rem;padding:16px;border-radius:14px;border:3px solid #6b6b6b;background:#111111;color:#fff;margin:8px 0;text-transform:none}
 input.code{text-transform:uppercase;text-align:center;letter-spacing:.4em;font-size:1.8rem;font-weight:800}
 button{border:2px solid #555;display:block;width:100%;font-size:1.25rem;font-weight:800;padding:18px;border-radius:16px;margin:10px 0;cursor:pointer;background:#2e2e2e;color:#fff;transition:transform .08s}
 button:active{transform:scale(.98)}
-button.primary{border-color:#ffd23f;background:#ffd23f;color:#111111;font-size:1.5rem;padding:22px}
-button.selected{background:#2ecc71;color:#062b18;outline:4px solid #fff}
+button.primary{border-color:#ffffff;background:#ffffff;color:#000000;font-weight:900;font-size:1.5rem;padding:22px}
+button.selected{background:#ffffff;color:#000000;outline:4px solid #888888;font-weight:900}
 button:disabled{opacity:.45}
+button.selected:disabled{opacity:1}
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.mode-grid{grid-template-columns:1fr}}
 .mode-card{background:#262626;border:3px solid #4a4a4a;border-radius:16px;padding:16px;cursor:pointer;text-align:left;width:100%}
-.mode-card.selected{border-color:#ffd23f;background:#3d3d3d}
+.mode-card.selected{border:5px solid #ffffff;background:#ffffff;color:#000000;outline:3px solid #888888}
+.mode-card.selected .mname{color:#000000}
+.mode-card.selected .mname::after{content:" ✓ SELECTED";font-weight:900}
+.mode-card.selected .mdesc{color:#000000;opacity:1;font-weight:700}
 .mode-card .mname{font-size:1.25rem;font-weight:900}
 .mode-card .mdesc{opacity:.85;font-size:.95rem;margin-top:4px;font-weight:400}
 .players{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .chip{background:#262626;border:1px solid #4a4a4a;border-radius:999px;padding:8px 16px;font-weight:700}
-.chip.host{background:#ffd23f;color:#111111}
+.chip.host{background:#ffffff;color:#000000;font-weight:900}
 .chip.off{opacity:.4}
 .prompt{font-size:1.7rem;font-weight:800;text-align:center;line-height:1.35}
 body.tv .prompt{font-size:3.2rem}
 .choice{font-size:1.3rem;text-align:left}
-.choice.correct{background:#2ecc71;color:#062b18}
-.choice.wrong{background:#e74c3c}
+.choice.correct{background:#2ecc71;color:#000000;font-weight:900}
+.choice.wrong{background:#e74c3c;color:#ffffff;font-weight:900}
 .wyr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .wyr-a{background:#c2570a}.wyr-b{background:#0e7c86}
 .wyr-grid button{min-height:180px;font-size:1.35rem}
@@ -41,22 +45,22 @@ body.tv .wyr-grid button{min-height:300px;font-size:2.2rem}
 table.scores{width:100%;border-collapse:collapse;font-size:1.2rem}
 body.tv table.scores{font-size:2rem}
 table.scores td,table.scores th{padding:10px;border-bottom:1px solid #3d3d3d;text-align:left}
-table.scores td.pts{text-align:right;font-weight:900;color:#ffd23f}
+table.scores td.pts{text-align:right;font-weight:900;color:#ffffff}
 .house-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:560px){.house-grid{grid-template-columns:1fr}}
 .house-card{background:#262626;border-radius:16px;overflow:hidden;border:4px solid transparent;cursor:pointer;padding:0;text-align:left}
-.house-card.ranked{border-color:#ffd23f}
+.house-card.ranked{border-color:#ffffff}
 .house-card img{width:100%;height:220px;object-fit:cover;display:block}
 body.tv .house-card img{height:340px}
 .house-info{padding:12px}
-.house-price{font-size:1.5rem;font-weight:900;color:#ffd23f}
-.rank-badge{display:inline-block;background:#ffd23f;color:#111111;font-weight:900;border-radius:999px;padding:4px 14px;margin:6px}
+.house-price{font-size:1.5rem;font-weight:900;color:#ffffff}
+.rank-badge{display:inline-block;background:#ffffff;color:#000000;font-weight:900;border-radius:999px;padding:4px 14px;margin:6px}
 canvas#draw{background:#fff;border-radius:14px;width:100%;touch-action:none}
 .design-img{width:100%;border-radius:14px;background:#fff}
 .battle-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .caption{font-size:1.4rem;font-weight:900;text-align:center;margin:8px 0}
 .muted{opacity:.85;text-align:center}
-.timer{font-size:1.1rem;font-weight:800;color:#ffd23f;text-align:center}
+.timer{font-size:1.1rem;font-weight:800;color:#ffffff;text-align:center}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#e74c3c;color:#fff;font-weight:800;padding:14px 22px;border-radius:14px;display:none;z-index:99;max-width:90vw;text-align:center}
 .row{display:flex;gap:10px}.row>*{flex:1}
 select{width:100%;font-size:1.2rem;padding:14px;border-radius:14px;background:#111111;color:#fff;border:3px solid #6b6b6b;margin:8px 0}
