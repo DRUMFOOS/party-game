@@ -113,7 +113,7 @@ function render() {
         (tv || !g.iAmInDanger ? waiting("Choosing doors…") :
           local.submitted.door ? waiting("Door chosen. Good luck.") :
           `<div class="row">${[0, 1, 2].map(i => `<button data-door="${i}" style="font-size:3rem;padding:40px 0">🚪</button>`).join("")}</div>`);
-      if (S.phase === "reveal") h += `<div class="card">${g.choices.map((c, i) => `<p class="prompt" style="${i === g.correctIndex ? "color:#2ecc71" : "opacity:.5"}">${esc(c)}</p>`).join("")}
+      if (S.phase === "reveal") h += `<div class="card">${g.choices.map((c, i) => `<p class="prompt" style="${i === g.correctIndex ? "color:#3ddc84" : "opacity:.5"}">${esc(c)}</p>`).join("")}
         ${g.results.map(r => `<p class="muted">${r.correct ? "✅" : "❌"} ${esc(r.name)}${r.ghost ? " 👻" : ""}</p>`).join("")}</div>` + scoreboardHtml();
       break;
     case "faker":
@@ -229,7 +229,7 @@ function bindGame() {
   if (cap) cap.onclick = () => { act("caption", document.getElementById("cap").value); local.submitted.caption = 1; render(); };
   const canvas = document.getElementById("draw");
   if (canvas) {
-    const ctx = canvas.getContext("2d"); ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.strokeStyle = "#1a1a40";
+    const ctx = canvas.getContext("2d"); ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.strokeStyle = "#111111";
     let drawing = false, last = null;
     const pos = (e) => { const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e;
       return { x: (t.clientX - r.left) * canvas.width / r.width, y: (t.clientY - r.top) * canvas.height / r.height }; };
