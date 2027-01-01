@@ -1,7 +1,7 @@
 const socket = io({ reconnection: true, reconnectionAttempts: Infinity, reconnectionDelay: 500, reconnectionDelayMax: 3000, timeout: 20000 });
 const app = document.getElementById("app");
 let S = null; // server state
-let local = { ranking: [], submitted: {}, drawing: null };
+let local = { ranking: [], submitted: {}, drawing: null, dgStrokes: [], dgRound: 0, dgColor: "#111111", dgWidth: 6, guessDraft: "", guessFocus: false };
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
@@ -62,6 +62,7 @@ const HOW = {
   trivia_hp: "Harry Potter Trivia. All Harry Potter questions. Answer fast for more points. Wrong answers face the doors, and the wrong door makes you a ghost. Ghosts keep playing and can still win.",
   faker: "Spot the Faker. Everyone gets a prompt except one faker, who only sees the category. Answer, then accuse who you think is faking. If caught, the faker can steal the win by guessing the real prompt.",
   drawing: "Drawing Battle. Draw the prompt on your phone. Then caption somebody else's drawing. Designs battle head to head. Vote for the best shirt. Last design standing is champion.",
+  drawguess: "Draw and Guess. The drawer secretly picks one of three things nobody else can see, then draws it. Everyone else watches, then gets a timed race to type what it is. You get blanks showing how many letters, with one letter revealed in its spot. Faster correct guesses score more, and the drawer scores for every person who gets it. Everyone draws once.",
   house: "House Vote. Four houses. Rank them first to fourth, best to worst, like you actually have to live there. Closest to the group consensus wins best taste.",
   mostlikely: "Most Likely. Read the prompt and vote for the player it fits best. Yes, you can vote for yourself. The majority pick scores.",
   restaurant: "Restaurant Vote. Four rival restaurants. Rank them first to fourth, best to worst. Closest to the group consensus wins best taste.",
@@ -90,10 +91,44 @@ socket.on("state", (state) => {
   saveSession();
   if (S.isTV) document.body.classList.add("tv");
   if (S.phase !== prevPhase || (S.game && S.game.round !== prevRound)) local.submitted = {}, local.ranking = [];
+  if (S.game && S.game.round !== prevRound) { local.dgStrokes = []; local.guessDraft = ""; }
+  if (S.mode === "drawguess" && S.game && S.game.strokes && !S.game.amDrawer) local.dgStrokes = S.game.strokes;
+  if (S.mode === "drawguess" && S.game && S.game.amDrawer && local.dgStrokes.length === 0 && S.game.strokes) local.dgStrokes = S.game.strokes;
   render();
 });
 setInterval(() => { const el = document.getElementById("timer"); if (el && S && S.game && S.game.deadline) { const s = Math.max(0, Math.round((S.game.deadline - Date.now()) / 1000)); el.textContent = s + "s"; } }, 500);
 
+// Draw & Guess live strokes + private guess feedback (no full re-render,
+// so canvases and typed guesses are never wiped mid-round).
+function dgDrawStrokes(canvas, strokes) {
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  for (const s of strokes || []) {
+    if (!s.points || !s.points.length) continue;
+    ctx.strokeStyle = s.color || "#111111"; ctx.lineWidth = s.width || 6;
+    ctx.beginPath(); ctx.moveTo(s.points[0][0], s.points[0][1]);
+    if (s.points.length === 1) ctx.lineTo(s.points[0][0] + 0.1, s.points[0][1] + 0.1);
+    for (const p of s.points.slice(1)) ctx.lineTo(p[0], p[1]);
+    ctx.stroke();
+  }
+}
+socket.on("dgSync", ({ strokes }) => {
+  local.dgStrokes = strokes || [];
+  dgDrawStrokes(document.getElementById("dgCanvas"), local.dgStrokes);
+});
+socket.on("dgFeedback", (fb) => {
+  const el = document.getElementById("dgFeedback");
+  if (el) { el.textContent = fb.text; el.className = "dg-feedback " + fb.kind; }
+  if (fb.kind === "correct") { local.guessDraft = ""; }
+});
+function dgHintHtml(g) {
+  if (!g.hintBlanks) return "";
+  return `<div class="dg-hint" aria-label="hint">${g.hintBlanks.map(c =>
+    c === " " ? `<span class="dg-space"></span>` : `<span class="dg-blank ${c !== "_" ? "revealed" : ""}">${c === "_" ? "&nbsp;" : esc(c)}</span>`).join("")}</div>
+    <p class="muted">${g.letterCount} letters · one letter revealed in its spot</p>`;
+}
 function renderHome() {
   const savedName = lsGet("pg_name") || "";
   app.innerHTML = `<h1>🎉 Party Game</h1>
@@ -213,6 +248,47 @@ function render() {
       if (S.phase === "reveal") h += g.champion ? `<div class="card"><h2>🏆 Champion design</h2><img class="design-img" src="${g.champion.img}">
         <p class="caption">${esc(g.champion.caption)}</p><p class="muted">Drawn by ${esc(g.champion.drawer)} · Captioned by ${esc(g.champion.captioner)}</p></div>` + scoreboardHtml() : scoreboardHtml();
       break;
+    case "drawguess": {
+      const drawerLabel = g.amDrawer ? "You are drawing!" : `${esc(g.drawerName)} is drawing`;
+      if (S.phase === "choose") {
+        h += `<div class="card"><p class="prompt">✏️ ${drawerLabel}</p>
+          <p class="muted">${g.amDrawer ? "Pick 1 of 3 — nobody else can see these:" : esc(g.drawerName) + " is choosing what to draw…"}</p></div>`;
+        if (g.amDrawer && !tv && g.choices) h += g.choices.map((c, i) =>
+          `<button class="choice dg-choice" data-dgpick="${i}">${esc(c)}</button>`).join("");
+        else if (!tv) h += waiting("Secret choice in progress…");
+      }
+      if (S.phase === "draw" || S.phase === "guess" || S.phase === "reveal") {
+        h += `<div class="card"><p class="prompt">✏️ ${drawerLabel}</p>
+          ${S.phase === "reveal" ? `<p class="prompt">It was: ${esc(g.word || "")}</p>` :
+            g.amDrawer ? `<p class="prompt">Draw: ${esc(g.word || "")}</p>` : dgHintHtml(g)}
+          ${S.phase === "draw" ? `<p class="muted">${g.amDrawer ? "Draw it! Guessers are watching live." : "Watch the drawing… guessing starts next (" + g.guessTime + "s)."}</p>` : ""}
+          ${S.phase === "guess" ? `<p class="muted">⏱️ Type what it is! ${g.correctCount}/${g.eligibleCount} got it</p>` : ""}
+          <canvas id="dgCanvas" width="600" height="450"></canvas>
+          ${S.phase === "draw" && g.amDrawer && !tv ? `
+            <div class="dg-tools">
+              ${[["#111111","Black"],["#d32f2f","Red"],["#1f6fd6","Blue"],["#1e8e4a","Green"],["#ffffff","Eraser"]].map(([c,n]) =>
+                `<button class="dg-tool ${local.dgColor === c ? "selected" : ""}" data-dgcolor="${c}"><span class="dg-swatch" style="background:${c}"></span>${n}</button>`).join("")}
+            </div>
+            <div class="dg-tools">
+              ${[[3,"Thin"],[6,"Medium"],[12,"Thick"]].map(([w,n]) =>
+                `<button class="dg-tool ${local.dgWidth === w && local.dgColor !== "#ffffff" ? "selected" : ""}" data-dgwidth="${w}">${n}</button>`).join("")}
+              <button class="dg-tool" id="dgUndo">↩ Undo</button>
+              <button class="dg-tool" id="dgClear">Clear</button>
+            </div>
+            <button class="primary" id="dgDone">Done drawing — start guessing</button>` : ""}
+          ${S.phase === "guess" && !tv ? (
+            g.amDrawer ? `<p class="muted">Your drawing is up. ${g.correctCount}/${g.eligibleCount} guessed it — you get +250 each!</p>` :
+            g.myCorrect ? `<p class="dg-feedback correct">✅ You got it! Waiting for everyone else…</p>` :
+            !g.amEligible ? `<p class="muted">👀 Spectating this round — you guess next round.</p>` :
+            `<div id="dgFeedback" class="dg-feedback ${g.myFeedback ? g.myFeedback.kind : ""}">${g.myFeedback ? esc(g.myFeedback.text) : ""}</div>
+             <input type="text" id="dgGuess" maxlength="60" placeholder="Type your guess" value="${esc(local.guessDraft)}" autocomplete="off">
+             <button class="primary" id="dgSubmitGuess">Guess</button>`) : ""}
+          ${S.phase === "reveal" ? `<p class="muted">${g.correctList && g.correctList.length ?
+            "Got it: " + g.correctList.map(c => esc(c.name) + " (+" + c.pts + ")").join(", ") : "Nobody got it!"}</p>` : ""}
+        </div>`;
+        if (S.phase === "reveal") h += scoreboardHtml();
+      }
+      break; }
     case "house": case "restaurant":
       h += `<div class="card"><p class="prompt">${S.mode === "house" ? "Rank these houses best to worst" : esc(g.category) + " — rank best to worst"}</p>
         <p class="muted">${tv ? g.rankedCount + " ranked" : "Tap in order: 1st pick first"}</p></div>`;
@@ -291,6 +367,46 @@ function bindGame() {
   const sr = document.getElementById("submitRank"); if (sr) sr.onclick = () => { act("ranking", local.ranking); local.submitted.rank = 1; render(); };
   const cap = document.getElementById("submitCap");
   if (cap) cap.onclick = () => { act("caption", document.getElementById("cap").value); local.submitted.caption = 1; render(); };
+  // Draw & Guess bindings
+  on("[data-dgpick]", el => act("dgPick", Number(el.dataset.dgpick)));
+  on("[data-dgcolor]", el => { local.dgColor = el.dataset.dgcolor; if (local.dgColor === "#ffffff") local.dgWidth = 24; else if (local.dgWidth === 24) local.dgWidth = 6; render(); });
+  on("[data-dgwidth]", el => { local.dgWidth = Number(el.dataset.dgwidth); if (local.dgColor === "#ffffff") local.dgColor = "#111111"; render(); });
+  const dgCanvas = document.getElementById("dgCanvas");
+  if (dgCanvas) {
+    dgDrawStrokes(dgCanvas, local.dgStrokes.length ? local.dgStrokes : (S.game.strokes || []));
+    if (S.mode === "drawguess" && S.phase === "draw" && S.game.amDrawer && !S.isTV) {
+      let drawing = false, cur = null, pending = [], lastSend = 0;
+      const pos = (e) => { const r = dgCanvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e;
+        return [Math.round((t.clientX - r.left) * 600 / r.width), Math.round((t.clientY - r.top) * 450 / r.height)]; };
+      const flush = () => { if (cur && pending.length) { act("dgStroke", { id: cur.id, color: cur.color, width: cur.width, points: pending }); pending = []; lastSend = Date.now(); } };
+      const start = (e) => { e.preventDefault(); drawing = true;
+        cur = { id: "s" + Date.now() + Math.random().toString(36).slice(2, 7), color: local.dgColor, width: local.dgWidth, points: [pos(e)] };
+        local.dgStrokes.push(cur); pending = [cur.points[0]]; dgDrawStrokes(dgCanvas, local.dgStrokes); flush(); };
+      const move = (e) => { if (!drawing || !cur) return; e.preventDefault(); const p = pos(e);
+        cur.points.push(p); pending.push(p); dgDrawStrokes(dgCanvas, local.dgStrokes);
+        if (Date.now() - lastSend > 70) flush(); };
+      const end = () => { if (drawing) flush(); drawing = false; cur = null; };
+      dgCanvas.addEventListener("mousedown", start); dgCanvas.addEventListener("mousemove", move);
+      dgCanvas.addEventListener("touchstart", start, { passive: false }); dgCanvas.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("mouseup", end); dgCanvas.addEventListener("touchend", end);
+      const undo = document.getElementById("dgUndo");
+      if (undo) undo.onclick = () => { local.dgStrokes.pop(); dgDrawStrokes(dgCanvas, local.dgStrokes); act("dgUndo"); };
+      const clr = document.getElementById("dgClear");
+      if (clr) clr.onclick = () => { local.dgStrokes = []; dgDrawStrokes(dgCanvas, []); act("dgClear"); };
+      const doneBtn = document.getElementById("dgDone");
+      if (doneBtn) doneBtn.onclick = () => act("dgDone");
+    }
+  }
+  const dgGuessInput = document.getElementById("dgGuess");
+  if (dgGuessInput) {
+    dgGuessInput.oninput = () => { local.guessDraft = dgGuessInput.value; };
+    dgGuessInput.onfocus = () => { local.guessFocus = true; };
+    dgGuessInput.onblur = () => { local.guessFocus = false; };
+    const submitGuess = () => { const v = dgGuessInput.value.trim(); if (!v) return; local.guessDraft = ""; dgGuessInput.value = ""; act("dgGuess", v); dgGuessInput.focus(); };
+    document.getElementById("dgSubmitGuess").onclick = submitGuess;
+    dgGuessInput.onkeydown = (e) => { if (e.key === "Enter") submitGuess(); };
+    if (local.guessFocus) { dgGuessInput.focus(); dgGuessInput.setSelectionRange(dgGuessInput.value.length, dgGuessInput.value.length); }
+  }
   const canvas = document.getElementById("draw");
   if (canvas) {
     const ctx = canvas.getContext("2d"); ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.strokeStyle = "#111111";
@@ -316,8 +432,11 @@ function renderLobby() {
       <button class="mode-card ${S.mode === key ? "selected" : ""}" data-mode="${key}" ${S.isHost ? "" : "disabled"}>
         <div class="mname">${esc(m.name)}</div><div class="mdesc">${esc(m.desc)}</div></button>`).join("")}</div>
     <button id="how">🔊 Hear how to play</button>
-    ${S.isHost ? `<label class="muted">Rounds</label>
-      <select id="rounds">${[3, 5, 7, 10].map(n => `<option ${S.options.rounds === n ? "selected" : ""}>${n}</option>`).join("")}</select>
+    ${S.isHost ? `${S.mode === "drawguess" ? `<label class="muted">Guess time (everyone draws once)</label>
+      <select id="guessTime">${[30, 40, 50, 60].map(n => `<option value="${n}" ${Number(S.options.guessTime) === n ? "selected" : ""}>${n} seconds to guess</option>`).join("")}</select>
+      <select id="rounds" style="display:none"><option>${S.options.rounds}</option></select>`
+      : `<label class="muted">Rounds</label>
+      <select id="rounds">${[3, 5, 7, 10].map(n => `<option ${S.options.rounds === n ? "selected" : ""}>${n}</option>`).join("")}</select>`}
       ${S.mode === "story" ? `<label class="muted">Story mode</label>
       <select id="storyMode"><option value="solo" ${S.options.storyMode === "solo" ? "selected" : ""}>Solo — everyone for themselves</option>
       <option value="team" ${S.options.storyMode === "team" ? "selected" : ""}>Team — vote together, shared health</option></select>` : ""}
@@ -337,6 +456,7 @@ function renderLobby() {
     start.textContent = "▶ Starting…"; start.disabled = true;
     const opts = { rounds: Number(document.getElementById("rounds").value) };
     const sm = document.getElementById("storyMode"); if (sm) opts.storyMode = sm.value;
+    const gt = document.getElementById("guessTime"); if (gt) opts.guessTime = Number(gt.value);
     socket.emit("setOptions", opts);
     setTimeout(() => socket.emit("startGame"), 60);
   };

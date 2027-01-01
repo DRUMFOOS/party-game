@@ -35,6 +35,7 @@ const MODES = {
   trivia_hp: { name: "Harry Potter Trivia", desc: "All Harry Potter. Wrong answers mean danger & ghosts." },
   faker: { name: "Spot the Faker", desc: "One player is faking it. Find them." },
   drawing: { name: "Drawing Battle", desc: "Draw it, caption it, battle for champion design." },
+  drawguess: { name: "Draw & Guess", desc: "Pick 1 of 3 secret things, draw it, everyone races to type what it is." },
   house: { name: "House Vote", desc: "Rank four real houses best to worst. Best taste wins." },
   mostlikely: { name: "Most Likely", desc: "Vote for the player most likely to…" },
   restaurant: { name: "Restaurant Vote", desc: "Rank four rival restaurants best to worst." },
@@ -59,7 +60,7 @@ function newRoom(hostSocket, name, hostToken) {
     players: new Map(), tvs: new Set(),
     mode: "funniest", phase: "lobby", game: null, timer: null, deadline: null,
     timerFn: null, timerRemaining: null, paused: false, cleanupTimer: null,
-    options: { rounds: 5, storyMode: "solo" },
+    options: { rounds: 5, storyMode: "solo", guessTime: 40 },
   };
   room.players.set(hostSocket.id, { id: hostSocket.id, name, score: 0, connected: true });
   rooms.set(room.code, room);
@@ -129,6 +130,28 @@ function addScore(room, id, pts, roundPts) {
   p.score += pts; if (roundPts) roundPts[id] = (roundPts[id] || 0) + pts;
 }
 
+// ---------- Draw & Guess helpers ----------
+const dgNormalize = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const dgCompact = (s) => dgNormalize(s).replace(/ /g, "");
+function dgHintBlanks(g) {
+  // One letter revealed in its actual position; spaces shown as spaces.
+  return g.word.split("").map((ch, i) => {
+    if (!/[a-z]/i.test(ch)) return ch === " " ? " " : ch;
+    return i === g.hintIndex ? ch.toUpperCase() : "_";
+  });
+}
+const dgHint = (g) => dgHintBlanks(g).join(" ");
+function dgEditDistance(a, b) {
+  const m = a.length, n = b.length;
+  if (Math.abs(m - n) > 2) return 99;
+  const dp = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return dp[m][n];
+}
+const dgGuessTime = (room) => [30, 40, 50, 60].includes(Number(room.options.guessTime)) ? Number(room.options.guessTime) : 40;
+
 // ---------- state broadcasting (personalized: secrets stay secret) ----------
 function publicGame(room, forId) {
   const g = room.game; if (!g) return null;
@@ -163,6 +186,29 @@ function publicGame(room, forId) {
       champion: room.phase === "reveal" && g.champion ? designView(room, g.champion) : null,
       drawnCount: Object.keys(g.drawings).length, captionedCount: Object.keys(g.captions).length,
       votedCount: Object.keys(g.battleVotes).length, roundPts: g.roundPts };
+    case "drawguess": {
+      const reveal = room.phase === "reveal" || room.phase === "final";
+      return { ...base,
+        drawerId: g.drawerId, drawerName: nameOf(room, g.drawerId), amDrawer: me === g.drawerId,
+        // 3 choices are private to the drawer only — never TV/guessers.
+        choices: room.phase === "choose" && me === g.drawerId ? g.choices : null,
+        // Word only for drawer (after pick) or everyone at reveal.
+        word: reveal || (me === g.drawerId && g.word) ? g.word : null,
+        // Hint: blanks with the one revealed letter IN ITS ACTUAL POSITION,
+        // e.g. ["_","A","_","_","_"] — same for phones and TV.
+        hint: g.word ? dgHint(g) : null,
+        hintBlanks: g.word ? dgHintBlanks(g) : null,
+        letterCount: g.word ? g.word.replace(/[^a-z]/gi, "").length : null,
+        strokes: g.strokes || [],
+        guessTime: g.guessTime, drawTime: 45,
+        eligibleCount: (g.eligible || []).length,
+        correctCount: Object.keys(g.correct || {}).length,
+        amEligible: (g.eligible || []).includes(me),
+        myCorrect: !!(g.correct && g.correct[me]),
+        myFeedback: g.feedback && g.feedback[me] ? g.feedback[me] : null,
+        correctList: reveal ? Object.entries(g.correct || {}).map(([id, c]) => ({ name: nameOf(room, id), pts: c.pts })).sort((a, b) => b.pts - a.pts) : null,
+        roundPts: g.roundPts };
+    }
     case "house": case "restaurant": return { ...base, items: g.items,
       category: g.category || null, rankedCount: Object.keys(g.rankings).length,
       consensus: room.phase === "reveal" ? g.consensus : null, roundPts: g.roundPts,
@@ -250,6 +296,13 @@ function startGame(room) {
   if (room.mode === "wyr") g.deck = shuffle(prompts.wouldYouRather);
   if (room.mode === "faker") g.deck = shuffle(prompts.faker);
   if (room.mode === "drawing") { g.deck = shuffle(prompts.funniest); g.totalRounds = Math.min(rounds, 3); }
+  if (room.mode === "drawguess") {
+    g.deck = shuffle(prompts.drawGuess);
+    // Everyone draws once per game (host can end early via Lobby).
+    g.drawerOrder = shuffle(alivePlayers(room).map(p => p.id));
+    g.totalRounds = Math.max(1, g.drawerOrder.length);
+    g.guessTime = dgGuessTime(room);
+  }
   nextRound(room);
 }
 
@@ -287,6 +340,24 @@ function nextRound(room) {
       g.prompt = g.deck[(g.round - 1) % g.deck.length];
       g.drawings = {}; g.captions = {}; g.captionAssign = {}; g.matchups = []; g.matchupIdx = 0; g.champion = null; g.battleVotes = {};
       room.phase = "draw"; setTimer(room, T(90), () => drawingCaption(room)); break;
+    case "drawguess": {
+      // Skip disconnected drawers in rotation if possible.
+      let drawerId = g.drawerOrder[(g.round - 1) % g.drawerOrder.length];
+      if (!room.players.get(drawerId) || !room.players.get(drawerId).connected) {
+        const alt = alivePlayers(room).find(p => !g.drawerOrder.slice(0, g.round - 1).includes(p.id)) || alivePlayers(room)[0];
+        if (alt) drawerId = alt.id;
+      }
+      g.drawerId = drawerId;
+      if (g.deck.length < 3) g.deck = shuffle(prompts.drawGuess);
+      g.choices = g.deck.splice(0, 3);
+      g.word = null; g.hintIndex = null; g.strokes = [];
+      g.correct = {}; g.feedback = {}; g.guesses = {};
+      g.guessTime = dgGuessTime(room);
+      // Late joiners spectate this round; eligible = present non-drawers now.
+      g.eligible = alivePlayers(room).map(p => p.id).filter(id => id !== drawerId);
+      room.phase = "choose";
+      setTimer(room, T(20), () => dgPick(room, 0)); // auto-pick if drawer stalls
+      break; }
     case "house": {
       g.items = g.deck.splice(0, 4); if (g.items.length < 4) { g.deck = shuffle(houses); g.items = g.deck.splice(0, 4); }
       g.rankings = {}; room.phase = "rank"; setTimer(room, T(60), () => rankingReveal(room)); break; }
@@ -424,6 +495,37 @@ function battleResolve(room) {
   g.winners.push(winner); g.matchupIdx++;
   if (g.matchupIdx < g.matchups.length) battleVote(room);
   else { g.bracket = g.bye ? [...g.winners, g.bye] : g.winners; pairUp(room); }
+}
+function dgPick(room, idx) {
+  const g = room.game;
+  if (!g || room.phase !== "choose") return;
+  const i = Number.isInteger(idx) && g.choices[idx] ? idx : 0;
+  g.word = g.choices[i];
+  const letterIdx = g.word.split("").map((c, j) => /[a-z]/i.test(c) ? j : -1).filter(j => j >= 0);
+  g.hintIndex = pick(letterIdx);
+  g.strokes = [];
+  room.phase = "draw";
+  setTimer(room, T(45), () => dgGuessPhase(room));
+  broadcast(room);
+}
+function dgGuessPhase(room) {
+  const g = room.game;
+  if (!g || room.phase !== "draw") return;
+  room.phase = "guess";
+  g.guessStart = Date.now();
+  g.guessTime = dgGuessTime(room);
+  setTimer(room, T(g.guessTime), () => dgReveal(room));
+  broadcast(room);
+}
+function dgReveal(room) {
+  const g = room.game;
+  if (!g || room.phase === "reveal") return;
+  revealThenNext(room, 10000);
+}
+function dgStrokeSync(room, exceptId) {
+  const g = room.game;
+  for (const p of room.players.values()) if (p.id !== exceptId) io.to(p.id).emit("dgSync", { strokes: g.strokes });
+  for (const tvId of room.tvs) io.to(tvId).emit("dgSync", { strokes: g.strokes });
 }
 function rankingReveal(room) {
   const g = room.game;
@@ -630,6 +732,9 @@ io.on("connection", (socket) => {
     if (room.mode === "drawing" && phase === "draw") return drawingCaption(room);
     if (room.mode === "drawing" && phase === "caption") return drawingBattle(room);
     if (room.mode === "drawing" && phase === "battle") return battleResolve(room);
+    if (room.mode === "drawguess" && phase === "choose") return dgPick(room, 0);
+    if (room.mode === "drawguess" && phase === "draw") return dgGuessPhase(room);
+    if (room.mode === "drawguess" && phase === "guess") return dgReveal(room);
     if ((room.mode === "house" || room.mode === "restaurant") && phase === "rank") return rankingReveal(room);
     if (room.mode === "mostlikely") return mostLikelyReveal(room);
     if (room.mode === "wyr") return wyrReveal(room);
@@ -681,6 +786,57 @@ io.on("connection", (socket) => {
         if (room.mode === "drawing" && room.phase === "battle") { g.battleVotes[id] = value;
           if (allAnswered(room, g.battleVotes)) { clearTimer(room); return battleResolve(room); } }
         break;
+      case "dgPick":
+        if (room.mode === "drawguess" && room.phase === "choose" && id === g.drawerId) { clearTimer(room); return dgPick(room, Number(value)); }
+        break;
+      case "dgStroke": {
+        if (room.mode !== "drawguess" || room.phase !== "draw" || id !== g.drawerId) break;
+        const v = value || {};
+        const pts = Array.isArray(v.points) ? v.points.slice(0, 200).map(p => [Math.max(0, Math.min(600, Number(p[0]) || 0)), Math.max(0, Math.min(450, Number(p[1]) || 0))]) : [];
+        if (!pts.length || g.strokes.length > 3000) break;
+        const stroke = { points: pts, color: /^#[0-9a-f]{6}$/i.test(v.color || "") ? v.color : "#111111",
+          width: [3, 6, 12, 24].includes(Number(v.width)) ? Number(v.width) : 6, id: String(v.id || "").slice(0, 40) };
+        // Continue an in-progress stroke with same id, else new stroke.
+        const last = g.strokes[g.strokes.length - 1];
+        if (stroke.id && last && last.id === stroke.id) last.points.push(...pts);
+        else g.strokes.push(stroke);
+        dgStrokeSync(room, id);
+        return; // no full broadcast: would wipe canvases/inputs
+      }
+      case "dgUndo":
+        if (room.mode === "drawguess" && room.phase === "draw" && id === g.drawerId) { g.strokes.pop(); dgStrokeSync(room, id); }
+        return;
+      case "dgClear":
+        if (room.mode === "drawguess" && room.phase === "draw" && id === g.drawerId) { g.strokes = []; dgStrokeSync(room, id); }
+        return;
+      case "dgDone":
+        if (room.mode === "drawguess" && room.phase === "draw" && id === g.drawerId) { clearTimer(room); return dgGuessPhase(room); }
+        break;
+      case "dgGuess": {
+        if (room.mode !== "drawguess" || room.phase !== "guess") break;
+        if (id === g.drawerId || !(g.eligible || []).includes(id) || g.correct[id]) break;
+        const guess = dgNormalize(value);
+        if (!guess) break;
+        g.guesses[id] = (g.guesses[id] || 0) + 1;
+        let fb;
+        if (guess === dgNormalize(g.word) || dgCompact(guess) === dgCompact(g.word)) {
+          const elapsed = Date.now() - (g.guessStart || Date.now());
+          const frac = FAST ? 0.5 : Math.max(0, Math.min(1, 1 - elapsed / (g.guessTime * 1000)));
+          const pts = Math.round(200 + 800 * frac);
+          g.correct[id] = { pts, at: Date.now() };
+          addScore(room, id, pts, g.roundPts);
+          addScore(room, g.drawerId, 250, g.roundPts);
+          fb = { kind: "correct", text: "✅ Correct! +" + pts };
+          g.feedback[id] = fb; socket.emit("dgFeedback", fb);
+          const remaining = (g.eligible || []).filter(e => room.players.get(e) && room.players.get(e).connected && !g.correct[e]);
+          if (remaining.length === 0) { clearTimer(room); return dgReveal(room); }
+          return done();
+        } else if (dgCompact(guess).length >= 4 && dgEditDistance(dgCompact(guess), dgCompact(g.word)) <= 1) {
+          fb = { kind: "close", text: "🔥 So close — check your spelling!" };
+        } else fb = { kind: "wrong", text: "❌ Nope, keep guessing!" };
+        g.feedback[id] = fb; socket.emit("dgFeedback", fb);
+        return; // private feedback only; wrong guesses never broadcast
+      }
       case "ranking":
         if ((room.mode === "house" || room.mode === "restaurant") && room.phase === "rank" && Array.isArray(value) && value.length === 4) {
           g.rankings[id] = value; if (allAnswered(room, g.rankings)) { clearTimer(room); return rankingReveal(room); } }

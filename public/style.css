@@ -74,3 +74,16 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.3
 body{padding-top:0}
 .home-corner{position:fixed;top:6px;left:10px;z-index:60;font-size:.8rem;color:#888;text-decoration:none;font-weight:700}
 body.tv .home-corner{display:none}
+canvas#dgCanvas{background:#fff;border-radius:14px;width:100%;touch-action:none;display:block;margin:12px 0}
+.dg-hint{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 6px}
+.dg-blank{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:52px;padding:0 4px;border-bottom:5px solid #f5f5f5;font-size:2rem;font-weight:900;color:#f5f5f5}
+.dg-blank.revealed{background:#ffffff;color:#000000;border-radius:8px;border-bottom-color:#ffffff}
+.dg-space{width:26px}
+body.tv .dg-blank{min-width:64px;height:88px;font-size:3.4rem}
+.dg-tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.dg-tool{width:auto;flex:1;padding:12px 8px;font-size:1rem;margin:0}
+.dg-tool.selected{background:#ffffff;color:#000000;outline:4px solid #888888}
+.dg-swatch{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #888;vertical-align:-3px;margin-right:6px}
+.dg-feedback{text-align:center;font-weight:900;font-size:1.25rem;min-height:1.6em;margin:8px 0}
+.dg-feedback.correct{color:#3ddc84}.dg-feedback.close{color:#ffffff}.dg-feedback.wrong{color:#ff6b81}
+.dg-choice{font-size:1.5rem;text-align:center}

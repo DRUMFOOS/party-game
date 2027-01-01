@@ -9,10 +9,10 @@ Instagram, YouTube, Facebook, TikTok, Snapchat (all drumfoos).
 
 Jackbox-style multiplayer party game. One permanent link, everyone joins
 with a 4-letter room code on their phone, host picks the game, TV display
-mode for the big screen. 11 modes: Funniest Answer, Trivia Danger,
+mode for the big screen. 12 modes: Funniest Answer, Trivia Danger,
 Star Wars Trivia, Harry Potter Trivia, Spot the Faker, Drawing Battle,
 House Vote (real house photos), Most Likely, Restaurant Vote,
-Would You Rather, Story Survival.
+Would You Rather, Story Survival, Draw & Guess (drawer secretly picks 1 of 3, draws live, guessers race to type it with positioned hint letter; host picks 30/40/50/60s guess time).
 
 House Vote photos load from stable images.unsplash.com URLs
 (remote images; no bundled jpgs needed in the repo).

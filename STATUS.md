@@ -60,3 +60,14 @@ running. Start with `npm start` (PORT env respected).
 Home/Music/Studio pages migrated from drumfoos website space
 (verbatim copy/links, no Beat Lab, no amber). Game moved to
 /party-game unchanged. No site decoration images (Kevin 2027-01-01): text/CSS only; only Instagram-sourced images allowed in future. House Vote game photos remain. /party-game has no site nav/footer/socials — game only, tiny corner home link hidden in TV mode.
+
+## Draw & Guess added 2027-01-01
+12th mode. Drawer rotates (everyone draws once), privately picks 1 of 3
+secret prompts (230 drawable bank in content/prompts.js drawGuess; no
+sex/alcohol), 45s live drawing (strokes broadcast live, colors/sizes/
+undo/clear/eraser), then host-chosen 30/40/50/60s typing race. Hint:
+blanks per letter with ONE letter revealed in its actual position
+(e.g. _ A _ _ _), identical on phones + TV; choices/word never sent to
+guessers/TV before reveal. Unlimited guesses, private wrong/close
+feedback, speed points 200-1000, drawer +250/correct guesser, reveal +
+scoreboard each round, late joiners spectate current round.

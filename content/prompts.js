@@ -434,6 +434,37 @@ wouldYouRather: [
 {a:"Always have to fold fitted sheets perfectly",b:"Always have to untangle Christmas lights year-round"},
 {a:"Pay for everyone else's streaming logins to stop",b:"Lose access to everyone else's logins yourself"}
 ],
+drawGuess: [
+// animals
+"penguin","octopus","giraffe","hippopotamus","kangaroo","flamingo","raccoon","hedgehog","jellyfish","seahorse",
+"turtle","owl","shark","elephant","monkey","pig","cow","chicken","duck","frog",
+"snake","spider","butterfly","snail","crab","lobster","whale","dolphin","bat","bear",
+// food
+"pizza","taco","burrito","hot dog","hamburger","pancakes","donut","cupcake","ice cream","popcorn",
+"banana","pineapple","watermelon","strawberry","broccoli","carrot","mushroom","pretzel","spaghetti","sushi",
+"cheese","egg","bacon","toast","pickle","lemon","avocado","cup of coffee","birthday cake","lollipop",
+// objects
+"toilet","plunger","toothbrush","umbrella","sunglasses","headphones","guitar","drum kit","microphone","camera",
+"bicycle","skateboard","rocket","airplane","helicopter","sailboat","train","tractor","fire truck","school bus",
+"lighthouse","castle","igloo","tent","snowman","Christmas tree","pumpkin","ghost","vampire","robot",
+"dragon","unicorn","mermaid","pirate","cowboy","astronaut","superhero","clown","wizard","ninja",
+// funny / gross / adult-life
+"fart cloud","stinky sock","dirty diaper","toilet paper","plumber crack","hairy armpit","big belly","bald head","missing tooth","runny nose",
+"alarm clock","traffic jam","parking ticket","flat tire","dead phone battery","broken umbrella","leaky faucet","clogged toilet","overflowing trash can","muddy boots",
+"sunburn","brain freeze","hiccups","sneeze","yawn","snoring","drooling","sweaty gym shirt","wet socks","itchy sweater",
+"dentist chair","waiting room","DMV line","grocery cart","laundry pile","junk drawer","expired milk","burnt toast","soggy cereal","cold fries",
+// places / things
+"volcano","waterfall","rainbow","lightning","tornado","beach","desert island","mountain","bridge","roller coaster",
+"Ferris wheel","hot air balloon","submarine","campfire","fishing rod","snowboard","surfboard","kite","yo-yo","trampoline",
+"bookshelf","ladder","hammer","scissors","candle","key","lock","mirror","clock","telephone",
+"television","computer","keyboard","light bulb","battery","magnet","telescope","microscope","backpack","suitcase",
+// more drawable
+"cat","dog","horse","lion","tiger","zebra","panda","koala","moose","deer",
+"apple","pear","grapes","cherries","peach","corn","potato","onion","garlic","pepper",
+"hat","shoe","glove","scarf","dress","tie","crown","ring","watch","glasses",
+"house","barn","church","school","hospital","library","bakery","farm","zoo","circus",
+"sun","moon","star","cloud","snowflake","leaf","flower","tree","cactus","mushroom house"
+],
 restaurants: [
 {category:"Pizza delivery",items:[{name:"Domino's",blurb:"Fast, trackable delivery and frequent deals, but crust can taste mass-produced."},{name:"Pizza Hut",blurb:"Thick, buttery pan crust with nostalgia, but prices climb without a coupon."},{name:"Papa Johns",blurb:"Sweeter sauce and garlic dip fans swear by, but toppings can feel sparse."},{name:"Little Caesars",blurb:"Very cheap and ready fast, but quality swings a lot by location."}]},
 {category:"Fast-food burgers",items:[{name:"McDonald's",blurb:"Consistent fries and speed everywhere, but burgers can taste plain."},{name:"Burger King",blurb:"Flame-grilled flavor and big sandwiches, but service is hit-or-miss."},{name:"Wendy's",blurb:"Fresh-tasting beef and Frostys, but fries divide the room."},{name:"Sonic",blurb:"Huge drink menu and drive-in fun, but food quality is uneven."}]},

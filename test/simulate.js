@@ -147,6 +147,71 @@ async function playMode(mode, rounds, actFn, label) {
   clients[0].emit("advance"); await waitFor(0, s => s.phase === "final", "drawing final");
   clients[0].emit("backToLobby"); await wait(300);
 
+  // Draw & Guess: full game, everyone draws once, guessTime setting 50
+  log("\n=== Draw & Guess ===");
+  let tvSync = null; tv.on("dgSync", d => tvSync = d);
+  const feedback = [null, null, null, null];
+  clients.forEach((c, i) => c.on("dgFeedback", f => feedback[i] = f));
+  clients[0].emit("setMode", { mode: "drawguess" });
+  clients[0].emit("setOptions", { rounds: 5, guessTime: 50 });
+  await wait(150); clients[0].emit("startGame");
+  const drawersSeen = [];
+  for (let round = 1; round <= 4; round++) {
+    await waitFor(0, s => s.phase === "choose" && s.game.round === round, "dg choose r" + round);
+    assert(lastState[0].game.totalRounds === 4, "dg totalRounds = player count (everyone draws once)");
+    assert(lastState[0].game.guessTime === 50, "dg guessTime setting honored (50)");
+    const drawerIdx = lastState.findIndex(s => s.game && s.game.amDrawer);
+    assert(drawerIdx >= 0, "dg drawer exists r" + round);
+    drawersSeen.push(names[drawerIdx]);
+    assert(Array.isArray(lastState[drawerIdx].game.choices) && lastState[drawerIdx].game.choices.length === 3, "dg drawer sees exactly 3 private choices");
+    assert(lastState.every((s, i) => i === drawerIdx || !s.game.choices), "dg choices hidden from guessers");
+    assert(!tvState.game.choices && !tvState.game.word, "dg choices/word hidden from TV");
+    clients[drawerIdx].emit("action", { type: "dgPick", value: 1 });
+    await waitFor(0, s => s.phase === "draw" && s.game.round === round, "dg draw r" + round);
+    const word = lastState[drawerIdx].game.word;
+    assert(!!word, "dg drawer sees picked word: " + word);
+    const guesserIdx = (drawerIdx + 1) % 4;
+    const blanks = lastState[guesserIdx].game.hintBlanks;
+    assert(!lastState[guesserIdx].game.word, "dg word hidden from guesser during draw");
+    assert(Array.isArray(blanks) && blanks.length === word.length, "dg hint blanks match word length (" + blanks.join(" ") + ")");
+    const revealed = blanks.map((c, i) => [c, i]).filter(([c]) => c !== "_" && c !== " ");
+    assert(revealed.length === 1 && word[revealed[0][1]].toUpperCase() === revealed[0][0],
+      "dg exactly one hint letter revealed IN POSITION: " + blanks.join(" "));
+    assert(JSON.stringify(tvState.game.hintBlanks) === JSON.stringify(blanks), "dg TV hint blanks identical (positioned letter)");
+    // live strokes
+    tvSync = null;
+    clients[drawerIdx].emit("action", { type: "dgStroke", value: { id: "t1", color: "#111111", width: 6, points: [[10, 10], [100, 80], [200, 40]] } });
+    clients[drawerIdx].emit("action", { type: "dgStroke", value: { id: "t2", color: "#d32f2f", width: 12, points: [[50, 200], [150, 250]] } });
+    await wait(350);
+    assert(tvSync && tvSync.strokes.length === 2, "dg live strokes broadcast to TV");
+    clients[drawerIdx].emit("action", { type: "dgUndo" });
+    await wait(250);
+    assert(tvSync && tvSync.strokes.length === 1, "dg undo removes last stroke live");
+    clients[drawerIdx].emit("action", { type: "dgDone" });
+    await waitFor(0, s => s.phase === "guess" && s.game.round === round, "dg guess r" + round);
+    const guessers = [0, 1, 2, 3].filter(i => i !== drawerIdx);
+    feedback[guessers[0]] = null;
+    clients[guessers[0]].emit("action", { type: "dgGuess", value: "zzzzqq" });
+    await wait(250);
+    assert(feedback[guessers[0]] && feedback[guessers[0]].kind === "wrong", "dg wrong guess gets private feedback");
+    feedback[guessers[1]] = null;
+    clients[guessers[1]].emit("action", { type: "dgGuess", value: word + "x" });
+    await wait(250);
+    assert(feedback[guessers[1]] && feedback[guessers[1]].kind === "close", "dg near-miss gets 'close' feedback");
+    // everyone guesses correctly (case/punctuation normalized) -> early reveal
+    guessers.forEach(i => clients[i].emit("action", { type: "dgGuess", value: "  " + word.toUpperCase() + "!! " }));
+    await waitFor(0, s => s.phase === "reveal" && s.game.round === round, "dg reveal r" + round);
+    assert(lastState.every(s => s.game.word === word), "dg word revealed to all at reveal");
+    assert(lastState[0].game.correctCount === 3, "dg all 3 guessers correct");
+    assert(lastState[0].game.roundPts[lastState[0].players[drawerIdx].id] === 750, "dg drawer +250 per correct guesser");
+    assert(lastState[0].scoreboard.length === 4, "dg scoreboard after round");
+    clients[0].emit("advance"); await wait(300);
+  }
+  await waitFor(0, s => s.phase === "final", "dg final");
+  assert(new Set(drawersSeen).size === 4, "dg every player drew exactly once: " + drawersSeen.join(","));
+  log("Draw & Guess final scores:", lastState[0].scoreboard.map(p => p.name + "=" + p.score).join(" "));
+  clients[0].emit("backToLobby"); await wait(300);
+
   // Story Survival solo: play all scenarios picking option 0
   log("\n=== Story Survival ===");
   clients[0].emit("setMode", { mode: "story" }); clients[0].emit("setOptions", { rounds: 5, storyMode: "solo" });
