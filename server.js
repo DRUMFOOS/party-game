@@ -13,7 +13,9 @@ const houses = require("./content/houses");
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public"), {
+  setHeaders: (res, file) => { if (/\.(html|js|css)$/.test(file)) res.setHeader("Cache-Control", "no-cache"); },
+}));
 app.get("/health", (req, res) => res.json({ ok: true, rooms: rooms.size }));
 
 const FAST = process.env.FAST === "1";
@@ -468,16 +470,19 @@ io.on("connection", (socket) => {
 
   socket.on("createRoom", ({ name }) => {
     if (!name || !name.trim()) return err("Enter your name first.");
+    if (room) { room.players.delete(socket.id); room.tvs.delete(socket.id); socket.leave(room.code); }
     room = newRoom(socket, name.trim().slice(0, 20));
     socket.join(room.code); broadcast(room);
   });
-  socket.on("joinRoom", ({ name, code }) => {
+  function doJoin(name, code, isTV) {
     const r = rooms.get((code || "").trim().toUpperCase());
-    if (!r) return err("That room doesn't exist yet. Check the code.");
-    if (!name || !name.trim()) return err("Enter your name first.");
+    if (!r) return false;
+    if (room && room !== r) { room.players.delete(socket.id); room.tvs.delete(socket.id); socket.leave(room.code); }
     room = r;
-    // rejoin by name if disconnected player exists
-    let existing = [...room.players.values()].find(p => p.name.toLowerCase() === name.trim().toLowerCase() && !p.connected);
+    if (isTV) { room.tvs.add(socket.id); socket.join(room.code); broadcast(room); return true; }
+    // rejoin by name: take over the old seat even if the old socket looks
+    // connected (zombie after a redeploy / network drop), so host rights return.
+    let existing = [...room.players.values()].find(p => p.id !== socket.id && p.name.toLowerCase() === name.trim().toLowerCase());
     if (existing) {
       const oldId = existing.id;
       room.players.delete(oldId); existing.id = socket.id; existing.connected = true;
@@ -485,16 +490,34 @@ io.on("connection", (socket) => {
       if (room.hostId === oldId) room.hostId = socket.id;
       if (room.game && room.game.playerState && room.game.playerState[oldId]) { room.game.playerState[socket.id] = room.game.playerState[oldId]; delete room.game.playerState[oldId]; }
       if (room.game && room.game.ghosts && room.game.ghosts.has(oldId)) { room.game.ghosts.delete(oldId); room.game.ghosts.add(socket.id); }
-    } else {
+      const oldSock = io.sockets.sockets.get(oldId);
+      if (oldSock) oldSock.disconnect(true);
+    } else if (!room.players.has(socket.id)) {
       room.players.set(socket.id, { id: socket.id, name: name.trim().slice(0, 20), score: 0, connected: true });
       if (room.game && room.game.playerState) room.game.playerState[socket.id] = { health: 4, effects: [], correct: 0 };
     }
     socket.join(room.code); broadcast(room);
+    return true;
+  }
+  socket.on("joinRoom", ({ name, code }) => {
+    if (!name || !name.trim()) return err("Enter your name first.");
+    if (!doJoin(name, code, false)) return err("That room doesn't exist yet. Check the code.");
   });
   socket.on("joinTV", ({ code }) => {
-    const r = rooms.get((code || "").trim().toUpperCase());
-    if (!r) return err("That room doesn't exist yet. Check the code.");
-    room = r; room.tvs.add(socket.id); socket.join(room.code); broadcast(room);
+    if (!doJoin("", code, true)) return err("That room doesn't exist yet. Check the code.");
+  });
+  // Auto-rejoin after reconnect/refresh. If the room is gone (server
+  // restarted/redeployed), tell the client instead of silently ignoring taps.
+  socket.on("rejoin", ({ name, code, isTV, wasHost }) => {
+    if (code && doJoin(name || "", code, !!isTV)) return;
+    if (wasHost && name && name.trim()) {
+      if (room) { room.players.delete(socket.id); room.tvs.delete(socket.id); socket.leave(room.code); }
+    room = newRoom(socket, name.trim().slice(0, 20));
+      socket.join(room.code); broadcast(room);
+      socket.emit("roomRecreated", { code: room.code });
+      return;
+    }
+    socket.emit("roomGone", { code: code || "" });
   });
   socket.on("leaveRoom", () => {
     if (!room) return;
@@ -503,7 +526,11 @@ io.on("connection", (socket) => {
     socket.emit("leftRoom"); broadcast(r);
   });
 
-  const hostOnly = (fn) => (...args) => { if (room && socket.id === room.hostId) fn(...args); };
+  const hostOnly = (fn) => (...args) => {
+    if (!room) return socket.emit("roomGone", {});
+    if (socket.id !== room.hostId) return err("Only the host can do that. If you are the host, refresh the page to rejoin as host.");
+    fn(...args);
+  };
   socket.on("setMode", hostOnly(({ mode }) => { if (MODES[mode]) { room.mode = mode; broadcast(room); } }));
   socket.on("setOptions", hostOnly((opts) => { Object.assign(room.options, opts || {}); broadcast(room); }));
   socket.on("startGame", hostOnly(() => { if (alivePlayers(room).length >= 1) startGame(room); }));
@@ -531,7 +558,8 @@ io.on("connection", (socket) => {
 
   // player actions
   socket.on("action", ({ type, value }) => {
-    if (!room || !room.game || !room.players.has(socket.id)) return;
+    if (!room) return socket.emit("roomGone", {});
+    if (!room.game || !room.players.has(socket.id)) return;
     const g = room.game, id = socket.id;
     const done = () => broadcast(room);
     switch (type) {

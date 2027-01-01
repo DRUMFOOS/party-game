@@ -1,8 +1,47 @@
-const socket = io();
+const socket = io({ reconnection: true, reconnectionAttempts: Infinity, reconnectionDelay: 500, reconnectionDelayMax: 3000, timeout: 20000 });
 const app = document.getElementById("app");
 let S = null; // server state
 let local = { ranking: [], submitted: {}, drawing: null };
-let muted = localStorage.getItem("pg_muted") === "1";
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+let muted = lsGet("pg_muted") === "1";
+// Session survives refresh/reconnect/redeploy so we can rejoin automatically.
+function saveSession() {
+  if (!S) return;
+  lsSet("pg_session", JSON.stringify({ code: S.code, name: lsGet("pg_name") || "", isHost: !!S.isHost, isTV: !!S.isTV }));
+}
+function loadSession() { try { return JSON.parse(lsGet("pg_session") || "null"); } catch (e) { return null; } }
+function connBanner(msg) {
+  const el = document.getElementById("conn");
+  if (!el) return;
+  if (msg) { el.textContent = msg; el.style.display = "block"; }
+  else el.style.display = "none";
+}
+let everConnected = false;
+socket.on("connect", () => {
+  const sess = loadSession();
+  if (sess && sess.code) {
+    connBanner("Reconnecting to your room…");
+    socket.emit("rejoin", { name: sess.name, code: sess.code, isTV: sess.isTV, wasHost: sess.isHost });
+  } else {
+    connBanner(null);
+    if (everConnected && S) { S = null; renderHome(); }
+  }
+  everConnected = true;
+});
+socket.on("disconnect", () => connBanner("⚠️ Connection lost — reconnecting…"));
+socket.on("connect_error", () => connBanner("⚠️ Can't reach the game server — retrying…"));
+socket.io.on("reconnect_attempt", () => connBanner("⚠️ Reconnecting…"));
+socket.on("roomGone", () => {
+  lsDel("pg_session"); S = null; document.body.classList.remove("tv"); connBanner(null);
+  renderHome();
+  toast("That room ended (the server restarted). Host: create a new room and share the new code.");
+});
+socket.on("roomRecreated", ({ code }) => {
+  connBanner(null);
+  toast("Old room ended when the server restarted. New room code: " + code + " — share it with everyone!");
+});
 
 const HOW = {
   funniest: "Funniest Answer. Everyone gets the same prompt. Write the funniest answer you can. Then vote for your favorite. You can't vote for your own. A hundred points per vote, double in the final round.",
@@ -23,13 +62,18 @@ function speak(text) {
   const u = new SpeechSynthesisUtterance(text); u.rate = 1.02; speechSynthesis.speak(u);
 }
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const act = (type, value) => socket.emit("action", { type, value });
+const act = (type, value) => {
+  if (!socket.connected) { connBanner("⚠️ Reconnecting… your tap will need a retry"); toast("Reconnecting… tap again in a second."); return; }
+  socket.emit("action", { type, value });
+};
 function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => t.style.display = "none", 4000); }
 socket.on("errorMsg", toast);
-socket.on("leftRoom", () => { S = null; document.body.classList.remove("tv"); renderHome(); });
+socket.on("leftRoom", () => { lsDel("pg_session"); S = null; document.body.classList.remove("tv"); connBanner(null); renderHome(); });
 socket.on("state", (state) => {
   const prevPhase = S && S.phase, prevRound = S && S.game && S.game.round;
   S = state;
+  connBanner(null);
+  saveSession();
   if (S.isTV) document.body.classList.add("tv");
   if (S.phase !== prevPhase || (S.game && S.game.round !== prevRound)) local.submitted = {}, local.ranking = [];
   render();
@@ -37,7 +81,7 @@ socket.on("state", (state) => {
 setInterval(() => { const el = document.getElementById("timer"); if (el && S && S.game && S.game.deadline) { const s = Math.max(0, Math.round((S.game.deadline - Date.now()) / 1000)); el.textContent = s + "s"; } }, 500);
 
 function renderHome() {
-  const savedName = localStorage.getItem("pg_name") || "";
+  const savedName = lsGet("pg_name") || "";
   app.innerHTML = `<h1>🎉 Party Game</h1>
   <div class="card"><h2>Your name</h2>
     <input type="text" id="name" placeholder="Name" value="${esc(savedName)}" maxlength="20">
@@ -46,10 +90,16 @@ function renderHome() {
     <input type="text" id="code" class="code" placeholder="CODE" maxlength="4">
     <button id="join">Join game</button>
     <button id="tv">📺 TV display</button></div>`;
-  const name = () => { const n = document.getElementById("name").value.trim(); localStorage.setItem("pg_name", n); return n; };
-  document.getElementById("create").onclick = () => socket.emit("createRoom", { name: name() });
-  document.getElementById("join").onclick = () => socket.emit("joinRoom", { name: name(), code: document.getElementById("code").value });
-  document.getElementById("tv").onclick = () => socket.emit("joinTV", { code: document.getElementById("code").value });
+  const name = () => { const n = document.getElementById("name").value.trim(); lsSet("pg_name", n); return n; };
+  const guard = (btn, label) => {
+    if (!socket.connected) { toast("Connecting to the game server… try again in a second."); connBanner("⚠️ Connecting…"); return false; }
+    btn.textContent = label; btn.disabled = true;
+    setTimeout(() => { if (!S) renderHome(); }, 4000);
+    return true;
+  };
+  document.getElementById("create").onclick = (e) => { if (guard(e.target, "Creating room…")) socket.emit("createRoom", { name: name() }); };
+  document.getElementById("join").onclick = (e) => { if (guard(e.target, "Joining…")) socket.emit("joinRoom", { name: name(), code: document.getElementById("code").value }); };
+  document.getElementById("tv").onclick = (e) => { if (guard(e.target, "Connecting TV…")) socket.emit("joinTV", { code: document.getElementById("code").value }); };
 }
 function playersHtml() {
   return `<div class="players">${S.players.map(p => `<span class="chip ${p.isHost ? "host" : ""} ${p.connected ? "" : "off"}">${p.isHost ? "👑 " : ""}${esc(p.name)}</span>`).join("")}</div>`;
@@ -80,8 +130,8 @@ function header() {
 }
 function bindHeader() {
   const m = document.getElementById("mute"), l = document.getElementById("leave");
-  if (m) m.onclick = () => { muted = !muted; localStorage.setItem("pg_muted", muted ? "1" : "0"); if (muted && window.speechSynthesis) speechSynthesis.cancel(); render(); };
-  if (l) l.onclick = () => socket.emit("leaveRoom");
+  if (m) m.onclick = () => { muted = !muted; lsSet("pg_muted", muted ? "1" : "0"); if (muted && window.speechSynthesis) speechSynthesis.cancel(); render(); };
+  if (l) l.onclick = () => { lsDel("pg_session"); socket.emit("leaveRoom"); S = null; document.body.classList.remove("tv"); renderHome(); };
 }
 function waiting(text) { return `<div class="card"><p class="prompt">${esc(text)}</p><p class="muted">Waiting for everyone…</p></div>`; }
 
@@ -260,10 +310,17 @@ function renderLobby() {
       <button class="primary" id="start">▶ Start ${esc(S.modes[S.mode].name)}</button>` : ""}
     </div>${tv ? "" : ""}`;
   bindHeader();
-  document.querySelectorAll("[data-mode]").forEach(el => el.onclick = () => socket.emit("setMode", { mode: el.dataset.mode }));
+  document.querySelectorAll("[data-mode]").forEach(el => el.onclick = () => {
+    if (!socket.connected) { toast("Reconnecting… tap again in a second."); return; }
+    document.querySelectorAll("[data-mode]").forEach(x => x.classList.remove("selected"));
+    el.classList.add("selected");
+    socket.emit("setMode", { mode: el.dataset.mode });
+  });
   document.getElementById("how").onclick = () => speak(HOW[S.mode]);
   const start = document.getElementById("start");
   if (start) start.onclick = () => {
+    if (!socket.connected) { toast("Reconnecting… tap Start again in a second."); return; }
+    start.textContent = "▶ Starting…"; start.disabled = true;
     const opts = { rounds: Number(document.getElementById("rounds").value) };
     const sm = document.getElementById("storyMode"); if (sm) opts.storyMode = sm.value;
     socket.emit("setOptions", opts);
