@@ -25,3 +25,14 @@ form label{display:block;font-weight:800;font-size:1.1rem;margin:16px 0}
 form input,form select,form textarea{display:block;width:100%;font-size:1.2rem;padding:16px;margin-top:8px;border-radius:14px;border:3px solid #6b6b6b;background:#111;color:#fff;font-family:inherit}
 .note{opacity:.85}.site-foot{border-top:2px solid #3a3a3a;padding:26px 18px;text-align:center}
 body.tv .site-nav{display:none}
+.choice-field{border:0;padding:0;margin:20px 0}.choice-field legend{font-weight:900;font-size:1.45rem;padding:0;margin-bottom:12px}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.choice-grid{grid-template-columns:1fr}}
+form label.choice-card{display:flex;gap:14px;align-items:flex-start;background:#262626;border:3px solid #777;border-radius:16px;padding:20px;margin:0;cursor:pointer;min-height:96px}
+.choice-card input{width:30px;height:30px;flex:0 0 auto;margin:4px 0 0;accent-color:#000}
+.choice-card strong{display:block;font-size:1.3rem;line-height:1.25}.choice-card small{display:block;font-size:1.05rem;font-weight:600;opacity:.88;margin-top:6px}
+.choice-card:has(input:checked),.choice-card.picked{background:#fff;color:#000;border-color:#fff;outline:3px solid #888}
+.choice-card:has(input:focus-visible){outline:4px solid #4f9cf9;outline-offset:2px}
+.form-status{border-radius:14px;padding:18px 20px;margin:18px 0;font-size:1.2rem;font-weight:800}
+.form-status.ok{background:#fff;color:#000;border:3px solid #fff}
+.form-status.err{background:#111;color:#fff;border:3px solid #fff}
+button.btn:disabled{opacity:.65;cursor:wait}

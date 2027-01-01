@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio & Sessions — drumfoos</title><meta name="description" content="Remote session drums from $80/song, recording and mixing in the Kansas City area.">
-<link rel="stylesheet" href="/site.css?v=site1"></head><body><header class="site-nav"><a class="brand" href="/">DRUM<span>FOOS</span></a><nav aria-label="Site">
+<link rel="stylesheet" href="/site.css?v=site2"></head><body><header class="site-nav"><a class="brand" href="/">DRUM<span>FOOS</span></a><nav aria-label="Site">
 <a href="/" data-nav="home">Home</a><a href="/music" data-nav="music">Music</a><a href="/studio" data-nav="studio">Studio</a><a href="/party-game" data-nav="party">Party Game</a><a class="book" href="/studio#book">Book a session</a></nav></header><main>
 <section class="wrap" id="studio"><h1>Studio &amp; Sessions</h1>
 <p class="lead">Two ways to work with the studio: send a song from anywhere and get real acoustic drums back, or come record yours here.</p>
@@ -15,26 +15,70 @@
 <li><strong>Kevin records</strong><p>Drums are tracked on the real kit in the studio and comped into a take that serves the song.</p></li>
 <li><strong>You get stems</strong><p>Individual WAV files for every mic, ready to drop into your session and mix however you like.</p></li></ol></section>
 <section class="wrap alt" id="book"><h2>Book drumfoos</h2>
-<p class="lead">Tell him about the project. The form opens your email app with everything filled in — no account, no middleman.</p>
-<div class="card"><h3>Direct</h3><p>Prefer plain email? Same inbox: <a href="mailto:drumfoos@gmail.com">drumfoos@gmail.com</a></p>
+<p class="lead">Tell Kevin about the project and send it right here — it goes straight to his inbox, no account and no email app needed.</p>
+<div class="card"><h3>Direct</h3><p>Prefer plain email? Same inbox: <strong>drumfoos@gmail.com</strong></p>
 <p>Session work is remote and worldwide. Recording and mixing are based in the Kansas City area.</p>
 <div class="ctas"><a class="btn" href="https://www.instagram.com/drumfoos/" target="_blank" rel="noopener">Instagram</a>
 <a class="btn" href="https://www.youtube.com/@drumfoos" target="_blank" rel="noopener">YouTube</a></div></div>
-<form id="bookform">
+<form id="bookform" novalidate>
+<fieldset class="choice-field"><legend>Where do you want to record?</legend>
+<div class="choice-grid">
+<label class="choice-card"><input type="radio" name="location" value="Record in my home studio" required>
+<span><strong>Record in my home studio</strong><small>Come record your songs with Kevin in the Kansas City area.</small></span></label>
+<label class="choice-card"><input type="radio" name="location" value="I record for you remotely" required>
+<span><strong>I record for you remotely</strong><small>Send your song from anywhere; Kevin records his part and sends it back.</small></span></label>
+</div></fieldset>
 <label>What do you need?<select id="service" required>
 <option value="Remote session drums" selected>Remote session drums — from $80/song</option>
 <option value="Studio recording">Studio recording (Kansas City area)</option>
 <option value="Mixing">Mixing</option><option value="Something else">Something else</option></select></label>
 <label>Your name<input id="bname" type="text" placeholder="Name" required autocomplete="name"></label>
+<label>Your email<input id="bemail" type="email" placeholder="you@example.com" required autocomplete="email"></label>
 <label>Tempo / BPM (optional — for session drums)<input id="bpm" type="text" placeholder="e.g. 140" inputmode="numeric"></label>
 <label>About the project<textarea id="details" placeholder="The song, the feel you're after, your timeline…" required rows="5"></textarea></label>
-<button class="btn primary" type="submit">Email drumfoos about this project</button>
-<p class="note">Opens your email app addressed to drumfoos@gmail.com. Nothing is sent until you hit send there.</p></form>
-<script>document.getElementById('bookform').addEventListener('submit',function(e){e.preventDefault();
-var s=document.getElementById('service').value,n=document.getElementById('bname').value.trim(),
-b=document.getElementById('bpm').value.trim(),d=document.getElementById('details').value.trim();
-var body='Hi Kevin,\n\n'+d+'\n\n'+(b?'Tempo: '+b+' BPM\n\n':'')+'— '+n;
-location.href='mailto:drumfoos@gmail.com?subject='+encodeURIComponent('drumfoos booking: '+s)+'&body='+encodeURIComponent(body);});</script></section></main><footer class="site-foot"><p>© <span class="yr">2026</span> drumfoos · Kevin McAfoos · Kansas City area</p>
+<input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<button class="btn primary" id="booksubmit" type="submit">Send to Kevin</button>
+<p class="note">Sends straight to drumfoos@gmail.com. Kevin replies to the email you enter above.</p>
+<div id="bookstatus" class="form-status" role="status" aria-live="polite" hidden></div></form>
+<script>
+(function(){
+var form=document.getElementById('bookform'),status=document.getElementById('bookstatus'),
+btn=document.getElementById('booksubmit'),service=document.getElementById('service');
+function showStatus(msg,ok){status.hidden=false;status.textContent=msg;
+status.className='form-status '+(ok?'ok':'err');status.scrollIntoView({behavior:'smooth',block:'center'});}
+document.querySelectorAll('input[name="location"]').forEach(function(r){
+r.addEventListener('change',function(){
+document.querySelectorAll('.choice-card').forEach(function(c){c.classList.toggle('picked',c.contains(r)&&r.checked);});
+service.value=(r.value==='Record in my home studio')?'Studio recording':'Remote session drums';});});
+form.addEventListener('submit',function(e){e.preventDefault();
+var loc=form.querySelector('input[name="location"]:checked');
+var name=document.getElementById('bname').value.trim(),
+email=document.getElementById('bemail').value.trim(),
+bpm=document.getElementById('bpm').value.trim(),
+details=document.getElementById('details').value.trim();
+if(!loc){showStatus('Pick one first: record in my home studio, or I record for you remotely.',false);return;}
+if(!name||!email||!details){showStatus('Please fill in your name, your email, and a bit about the project.',false);return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showStatus('That email looks off — check it so Kevin can reply to you.',false);return;}
+btn.disabled=true;btn.textContent='Sending…';status.hidden=true;
+fetch('https://formsubmit.co/ajax/drumfoos@gmail.com',{method:'POST',
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify({
+_subject:'drumfoos booking: '+service.value+' — '+loc.value,
+_replyto:email,_template:'table',_captcha:'false',
+_honey:document.getElementById('honey').value,
+'Where to record':loc.value,'Service':service.value,'Name':name,'Email':email,
+'Tempo / BPM':bpm||'(not given)','About the project':details})})
+.then(function(res){return res.json().then(function(data){return{ok:res.ok,data:data};});})
+.then(function(r){
+if(r.ok&&(r.data.success===true||r.data.success==='true')){
+form.reset();document.querySelectorAll('.choice-card').forEach(function(c){c.classList.remove('picked');});
+btn.textContent='Sent ✓';
+showStatus('Sent! Kevin got your message at drumfoos@gmail.com and will reply to '+email+'.',true);
+}else{throw new Error('send failed');}})
+.catch(function(){btn.disabled=false;btn.textContent='Send to Kevin';
+showStatus('Something went wrong sending that. Please email Kevin directly at drumfoos@gmail.com with your project details.',false);});
+});})();
+</script></section></main><footer class="site-foot"><p>© <span class="yr">2026</span> drumfoos · Kevin McAfoos · Kansas City area</p>
 <p><a href="/">Home</a> · <a href="/music">Music</a> · <a href="/studio">Studio</a> · <a href="/party-game">Party Game</a> · <a href="/studio#book">Book</a></p></footer>
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 var p=location.pathname;var k=p==='/music'?'music':p==='/studio'?'studio':p==='/party-game'?'party':'home';
