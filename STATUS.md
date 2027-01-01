@@ -59,4 +59,4 @@ running. Start with `npm start` (PORT env respected).
 ## Full site added 2026-12-31 late
 Home/Music/Studio pages migrated from drumfoos website space
 (verbatim copy/links, no Beat Lab, no amber). Game moved to
-/party-game unchanged. Site images are verified Unsplash URLs.
+/party-game unchanged. No site decoration images (Kevin 2027-01-01): text/CSS only; only Instagram-sourced images allowed in future. House Vote game photos remain. /party-game has no site nav/footer/socials — game only, tiny corner home link hidden in TV mode.

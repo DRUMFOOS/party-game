@@ -72,3 +72,5 @@ select{width:100%;font-size:1.2rem;padding:14px;border-radius:14px;background:#1
 button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.35)}
 .mode-card *,.house-card *{pointer-events:none}
 body{padding-top:0}
+.home-corner{position:fixed;top:6px;left:10px;z-index:60;font-size:.8rem;color:#888;text-decoration:none;font-weight:700}
+body.tv .home-corner{display:none}
