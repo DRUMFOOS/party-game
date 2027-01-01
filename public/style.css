@@ -53,7 +53,7 @@ table.scores td.pts{text-align:right;font-weight:900;color:#ffffff}
 .house-card img{width:100%;height:220px;object-fit:cover;display:block}
 body.tv .house-card img{height:340px}
 .house-info{padding:12px}
-.house-price{font-size:1.5rem;font-weight:900;color:#ffffff}
+.house-name{font-size:1.5rem;font-weight:900;color:#ffffff}
 .rank-badge{display:inline-block;background:#ffffff;color:#000000;font-weight:900;border-radius:999px;padding:4px 14px;margin:6px}
 canvas#draw{background:#fff;border-radius:14px;width:100%;touch-action:none}
 .design-img{width:100%;border-radius:14px;background:#fff}

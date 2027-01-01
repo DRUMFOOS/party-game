@@ -4,7 +4,7 @@
 Automated simulation (`test/simulate.js`, 4 socket clients + TV,
 `FAST=1` timers) played end-to-end and PASSED for:
 Trivia Danger (incl. danger doors/ghosts), Would You Rather,
-House Vote (photos+prices verified in state), Funniest Answer
+House Vote (photos verified in state, no prices), Funniest Answer
 (answer→vote→reveal, no self-vote), Most Likely, Restaurant Vote,
 Spot the Faker (faker can't see prompt, accuse→guess), Drawing
 Battle (draw→caption→bracket→champion), Story Survival solo
@@ -23,7 +23,11 @@ One bug found & fixed during testing (drawing battleVotes init).
 - Houses: 30 listings with real Unsplash exterior photos loaded from
   stable images.unsplash.com URLs (remote, so the text-only GitHub
   snapshot push works; local public/img jpgs are not in the repo),
-  fictional price/beds/baths/sqft.
+  fictional beds/baths/sqft. Standing rules (Kevin, 2026-12-31):
+  NO price tags on houses ever; exterior/outsider view only, no
+  interiors; name/style must match the photo. All 30 photos visually
+  audited 2026-12-31 — 9 replaced (interiors/non-houses/duplicate/
+  cropped), rest relabeled to match.
 - No sex, no alcohol references (grep-checked content/).
 
 ## Features

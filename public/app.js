@@ -222,15 +222,15 @@ function render() {
           return `<button class="house-card ${rank >= 0 ? "ranked" : ""}" data-rank="${it.id}" ${tv ? "disabled" : ""}>
             ${it.img ? `<img src="${it.img}" alt="">` : ""}
             <div class="house-info">${rank >= 0 ? `<span class="rank-badge">#${rank + 1}</span>` : ""}
-            ${it.price ? `<div class="house-price">$${it.price.toLocaleString()}</div><div><b>${esc(it.style)}</b></div><div class="muted" style="text-align:left">${it.beds} bd · ${it.baths} ba · ${it.sqft.toLocaleString()} sq ft</div>`
-              : `<div class="house-price" style="font-size:1.3rem">${esc(it.style)}</div><div>${esc(it.blurb)}</div>`}
+            ${S.mode === "house" ? `<div class="house-name">${esc(it.style)}</div><div class="muted" style="text-align:left">${it.beds} bd · ${it.baths} ba · ${it.sqft.toLocaleString()} sq ft</div>`
+              : `<div class="house-name" style="font-size:1.3rem">${esc(it.style)}</div><div>${esc(it.blurb)}</div>`}
             </div></button>`; }).join("")}</div>`;
         if (!tv) h += local.submitted.rank ? waiting("Ranking locked in!") :
           `<div class="row"><button id="clearRank">Clear</button><button class="primary" id="submitRank" ${local.ranking.length < 4 ? "disabled" : ""}>Lock in ranking (${local.ranking.length}/4)</button></div>`;
       }
       if (S.phase === "reveal" && g.consensus) h += g.consensus.map((c, i) => `<div class="card">
         ${c.item.img ? `<img class="design-img" style="height:240px;object-fit:cover" src="${c.item.img}">` : ""}
-        <p class="prompt">#${i + 1} ${esc(c.item.style)}${c.item.price ? " · $" + c.item.price.toLocaleString() : ""}</p>
+        <p class="prompt">#${i + 1} ${esc(c.item.style)}</p>
         <p class="muted">Average rank ${c.avgRank} · ${c.ranks.map(r => esc(r.name) + ": #" + r.rank).join(" · ")}</p></div>`).join("") + scoreboardHtml();
       break;
     case "mostlikely":

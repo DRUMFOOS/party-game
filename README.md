@@ -10,6 +10,12 @@ Would You Rather, Story Survival.
 House Vote photos load from stable images.unsplash.com URLs
 (remote images; no bundled jpgs needed in the repo).
 
+House Vote standing rules (Kevin, 2026-12-31):
+- No price tags on houses — never show a house price anywhere.
+- Exterior only — every photo shows the house from an outsider's
+  perspective (front/outside view), never an interior.
+- The house name/style must match the photo it labels.
+
 ## Run locally
 ```
 npm install

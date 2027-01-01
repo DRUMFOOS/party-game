@@ -77,7 +77,7 @@ async function playMode(mode, rounds, actFn, label) {
   await playMode("house", 2, async () => {
     const s = await waitFor(0, s => s.phase === "rank", "house rank");
     const ids = s.game.items.map(i => i.id);
-    assert(s.game.items.every(i => i.img && i.price), "house items have photos+prices");
+    assert(s.game.items.every(i => i.img && i.style && !("price" in i)), "house items have photos, names, and NO prices");
     clients.forEach((c, i) => c.emit("action", { type: "ranking", value: i % 2 ? [...ids].reverse() : ids }));
   }, "House Vote");
 
