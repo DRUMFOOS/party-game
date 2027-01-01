@@ -6,6 +6,18 @@ const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { retur
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
 let muted = lsGet("pg_muted") === "1";
+// Persistent host token: proves this phone is the host on rejoin,
+// even if the name changed. Stored only on this device.
+function hostToken() {
+  let t = lsGet("pg_host_token");
+  if (!t) {
+    t = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : "ht-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    lsSet("pg_host_token", t);
+  }
+  return t;
+}
+socket.on("hostToken", ({ hostToken: t }) => { if (t) lsSet("pg_host_token", t); });
 // Session survives refresh/reconnect/redeploy so we can rejoin automatically.
 function saveSession() {
   if (!S) return;
@@ -23,7 +35,7 @@ socket.on("connect", () => {
   const sess = loadSession();
   if (sess && sess.code) {
     connBanner("Reconnecting to your room…");
-    socket.emit("rejoin", { name: sess.name, code: sess.code, isTV: sess.isTV, wasHost: sess.isHost });
+    socket.emit("rejoin", { name: sess.name, code: sess.code, isTV: sess.isTV, wasHost: sess.isHost, hostToken: hostToken() });
   } else {
     connBanner(null);
     if (everConnected && S) { S = null; renderHome(); }
@@ -72,7 +84,9 @@ socket.on("leftRoom", () => { lsDel("pg_session"); S = null; document.body.class
 socket.on("state", (state) => {
   const prevPhase = S && S.phase, prevRound = S && S.game && S.game.round;
   S = state;
-  connBanner(null);
+  if (S.hostConnected === false && !S.isHost)
+    connBanner("⏸ Host disconnected — waiting for host to rejoin. Nobody's kicked; the game is paused.");
+  else connBanner(null);
   saveSession();
   if (S.isTV) document.body.classList.add("tv");
   if (S.phase !== prevPhase || (S.game && S.game.round !== prevRound)) local.submitted = {}, local.ranking = [];
@@ -97,8 +111,8 @@ function renderHome() {
     setTimeout(() => { if (!S) renderHome(); }, 4000);
     return true;
   };
-  document.getElementById("create").onclick = (e) => { if (guard(e.target, "Creating room…")) socket.emit("createRoom", { name: name() }); };
-  document.getElementById("join").onclick = (e) => { if (guard(e.target, "Joining…")) socket.emit("joinRoom", { name: name(), code: document.getElementById("code").value }); };
+  document.getElementById("create").onclick = (e) => { if (guard(e.target, "Creating room…")) socket.emit("createRoom", { name: name(), hostToken: hostToken() }); };
+  document.getElementById("join").onclick = (e) => { if (guard(e.target, "Joining…")) socket.emit("joinRoom", { name: name(), code: document.getElementById("code").value, hostToken: hostToken() }); };
   document.getElementById("tv").onclick = (e) => { if (guard(e.target, "Connecting TV…")) socket.emit("joinTV", { code: document.getElementById("code").value }); };
 }
 function playersHtml() {

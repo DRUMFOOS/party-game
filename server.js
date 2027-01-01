@@ -4,6 +4,7 @@ const express = require("express");
 const http = require("http");
 const path = require("path");
 const { Server } = require("socket.io");
+const crypto = require("crypto");
 
 const trivia = require("./content/trivia");
 const prompts = require("./content/prompts");
@@ -45,10 +46,13 @@ function makeCode() {
   return c;
 }
 
-function newRoom(hostSocket, name) {
+const cleanToken = (t) => (typeof t === "string" && t.length >= 8 && t.length <= 128 ? t : null);
+function newRoom(hostSocket, name, hostToken) {
   const room = {
-    code: makeCode(), hostId: hostSocket.id, players: new Map(), tvs: new Set(),
+    code: makeCode(), hostId: hostSocket.id, hostToken: cleanToken(hostToken) || crypto.randomUUID(),
+    players: new Map(), tvs: new Set(),
     mode: "funniest", phase: "lobby", game: null, timer: null, deadline: null,
+    timerFn: null, timerRemaining: null, paused: false, cleanupTimer: null,
     options: { rounds: 5, storyMode: "solo" },
   };
   room.players.set(hostSocket.id, { id: hostSocket.id, name, score: 0, connected: true });
@@ -58,12 +62,58 @@ function newRoom(hostSocket, name) {
 const playerList = (room) => [...room.players.values()].map(p => ({ id: p.id, name: p.name, score: p.score, connected: p.connected, isHost: p.id === room.hostId }));
 const alivePlayers = (room) => [...room.players.values()].filter(p => p.connected);
 
+const hostAway = (room) => { const h = room.players.get(room.hostId); return !h || !h.connected; };
+// Timers pause while the host is disconnected: player-driven phases may
+// still resolve when guests finish, but nothing expires or auto-advances
+// until the host rejoins. Host seat/score/state are reserved meanwhile.
 function setTimer(room, ms, fn) {
   clearTimeout(room.timer);
+  room.timerFn = fn; room.timerRemaining = ms;
+  if (hostAway(room) && room.game) { room.paused = true; room.deadline = null; return; }
+  room.paused = false;
   room.deadline = Date.now() + ms;
-  room.timer = setTimeout(() => { room.deadline = null; fn(); }, ms);
+  room.timer = setTimeout(() => { room.deadline = null; room.timerFn = null; fn(); }, ms);
 }
-function clearTimer(room) { clearTimeout(room.timer); room.deadline = null; }
+function pauseTimer(room) {
+  if (room.timerFn && !room.paused) {
+    room.timerRemaining = Math.max(0, (room.deadline || Date.now()) - Date.now());
+    clearTimeout(room.timer); room.paused = true; room.deadline = null;
+  }
+}
+function resumeTimer(room) {
+  if (room.paused && room.timerFn) setTimer(room, room.timerRemaining == null ? 5000 : room.timerRemaining, room.timerFn);
+  else room.paused = false;
+}
+function clearTimer(room) { clearTimeout(room.timer); room.deadline = null; room.timerFn = null; room.timerRemaining = null; room.paused = false; }
+// Room lives as long as any guest/TV remains; only an empty room is reaped.
+function scheduleCleanup(room) {
+  if (room.cleanupTimer) return;
+  room.cleanupTimer = setTimeout(() => {
+    room.cleanupTimer = null;
+    if (alivePlayers(room).length === 0 && room.tvs.size === 0) rooms.delete(room.code);
+    else scheduleCleanup(room);
+  }, 10 * 60 * 1000);
+  if (room.cleanupTimer.unref) room.cleanupTimer.unref();
+}
+// Remap every game-state reference from an old socket id to the new one:
+// answers/votes/rankings/picks/doorPicks keys, vote/accusation target values,
+// ghosts/danger sets, fakerId, shuffledAnswers authors+voters, drawing
+// authors/captioners/captionAssign/bracket/matchups/champion, playerState,
+// roundPts/tastePts/tally keys, etc. Exact-string match only.
+function remapDeep(value, oldId, newId, seen = new Set()) {
+  if (value === oldId) return newId;
+  if (!value || typeof value !== "object" || seen.has(value)) return value;
+  seen.add(value);
+  if (value instanceof Set) return new Set([...value].map(v => remapDeep(v, oldId, newId, seen)));
+  if (Array.isArray(value)) return value.map(v => remapDeep(v, oldId, newId, seen));
+  const out = {};
+  for (const [k, v] of Object.entries(value)) out[k === oldId ? newId : k] = remapDeep(v, oldId, newId, seen);
+  return out;
+}
+function remapPlayerId(room, oldId, newId) {
+  if (room.hostId === oldId) room.hostId = newId;
+  if (room.game) room.game = remapDeep(room.game, oldId, newId);
+}
 
 function scoreboard(room) {
   return playerList(room).sort((a, b) => b.score - a.score);
@@ -146,6 +196,7 @@ function broadcast(room) {
   for (const p of room.players.values()) {
     io.to(p.id).emit("state", {
       code: room.code, isHost: p.id === room.hostId, myId: p.id, mode: room.mode,
+      hostConnected: !hostAway(room), paused: !!room.paused,
       phase: room.phase, players: playerList(room), modes: MODES, options: room.options,
       game: publicGame(room, p.id), scoreboard: scoreboard(room),
     });
@@ -153,6 +204,7 @@ function broadcast(room) {
   for (const tvId of room.tvs) {
     io.to(tvId).emit("state", {
       code: room.code, isTV: true, mode: room.mode, phase: room.phase,
+      hostConnected: !hostAway(room), paused: !!room.paused,
       players: playerList(room), modes: MODES, options: room.options,
       game: publicGame(room, null), scoreboard: scoreboard(room),
     });
@@ -249,8 +301,9 @@ function nextRound(room) {
   broadcast(room);
 }
 function revealThenNext(room, ms = 8000) {
-  room.phase = "reveal"; broadcast(room);
+  room.phase = "reveal";
   setTimer(room, T(ms / 1000), () => nextRound(room));
+  broadcast(room);
 }
 const allAnswered = (room, obj) => alivePlayers(room).every(p => obj[p.id] !== undefined);
 
@@ -284,8 +337,9 @@ function triviaReveal(room) {
   for (const p of alivePlayers(room)) if (!g.answers[p.id] && !g.ghosts.has(p.id)) g.danger.add(p.id);
   if (g.danger.size > 0 && g.round < g.totalRounds) {
     g.deadlyDoor = Math.floor(Math.random() * 3); g.doorPicks = {};
-    room.phase = "danger"; broadcast(room);
+    room.phase = "danger";
     setTimer(room, T(20), () => triviaDangerResolve(room));
+    broadcast(room);
   } else revealThenNext(room);
 }
 function triviaDangerResolve(room) {
@@ -307,8 +361,9 @@ function fakerResolve(room) {
     const decoys = sample(prompts.faker.filter(f => f.category === g.item.category && f.prompt !== g.item.prompt), 3);
     while (decoys.length < 3) decoys.push(pick(prompts.faker));
     g.guessOptions = shuffle([g.item.prompt, ...decoys.map(d => d.prompt)]);
-    room.phase = "guess"; broadcast(room);
+    room.phase = "guess";
     setTimer(room, T(30), () => fakerReveal(room, false));
+    broadcast(room);
   } else fakerReveal(room, false);
 }
 function fakerReveal(room, guessedRight) {
@@ -350,8 +405,9 @@ function pairUp(room) {
 }
 function battleVote(room) {
   const g = room.game; g.battleVotes = {};
-  room.phase = "battle"; broadcast(room);
+  room.phase = "battle";
   setTimer(room, T(30), () => battleResolve(room));
+  broadcast(room);
 }
 function battleResolve(room) {
   const g = room.game; const m = g.matchups[g.matchupIdx];
@@ -468,52 +524,67 @@ io.on("connection", (socket) => {
   let room = null;
   const err = (m) => socket.emit("errorMsg", m);
 
-  socket.on("createRoom", ({ name }) => {
+  socket.on("createRoom", ({ name, hostToken }) => {
     if (!name || !name.trim()) return err("Enter your name first.");
     if (room) { room.players.delete(socket.id); room.tvs.delete(socket.id); socket.leave(room.code); }
-    room = newRoom(socket, name.trim().slice(0, 20));
+    room = newRoom(socket, name.trim().slice(0, 20), hostToken);
     socket.join(room.code); broadcast(room);
+    socket.emit("hostToken", { hostToken: room.hostToken });
   });
-  function doJoin(name, code, isTV) {
+  function doJoin(name, code, isTV, hostToken) {
     const r = rooms.get((code || "").trim().toUpperCase());
     if (!r) return false;
     if (room && room !== r) { room.players.delete(socket.id); room.tvs.delete(socket.id); socket.leave(room.code); }
     room = r;
     if (isTV) { room.tvs.add(socket.id); socket.join(room.code); broadcast(room); return true; }
-    // rejoin by name: take over the old seat even if the old socket looks
-    // connected (zombie after a redeploy / network drop), so host rights return.
-    let existing = [...room.players.values()].find(p => p.id !== socket.id && p.name.toLowerCase() === name.trim().toLowerCase());
-    if (existing) {
+    const token = cleanToken(hostToken);
+    // 1) Persistent host token: reclaim the host seat regardless of name,
+    //    even if the old socket still looks connected (zombie).
+    // 2) Name match fallback: take over that seat (host or guest).
+    let existing = null;
+    if (token && room.hostToken && token === room.hostToken) existing = room.players.get(room.hostId) || null;
+    if (!existing && name && name.trim())
+      existing = [...room.players.values()].find(p => p.id !== socket.id && p.name.toLowerCase() === name.trim().toLowerCase()) || null;
+    if (existing && existing.id !== socket.id) {
       const oldId = existing.id;
       room.players.delete(oldId); existing.id = socket.id; existing.connected = true;
       room.players.set(socket.id, existing);
-      if (room.hostId === oldId) room.hostId = socket.id;
-      if (room.game && room.game.playerState && room.game.playerState[oldId]) { room.game.playerState[socket.id] = room.game.playerState[oldId]; delete room.game.playerState[oldId]; }
-      if (room.game && room.game.ghosts && room.game.ghosts.has(oldId)) { room.game.ghosts.delete(oldId); room.game.ghosts.add(socket.id); }
+      remapPlayerId(room, oldId, socket.id);
+      if (socket.id === room.hostId && token) room.hostToken = token;
       const oldSock = io.sockets.sockets.get(oldId);
       if (oldSock) oldSock.disconnect(true);
     } else if (!room.players.has(socket.id)) {
-      room.players.set(socket.id, { id: socket.id, name: name.trim().slice(0, 20), score: 0, connected: true });
-      if (room.game && room.game.playerState) room.game.playerState[socket.id] = { health: 4, effects: [], correct: 0 };
+      // Host token matches but host seat is gone (host had left): recreate
+      // the reserved host seat. Guests/TV/game were never kicked.
+      const reclaimHost = token && room.hostToken && token === room.hostToken;
+      room.players.set(socket.id, { id: socket.id, name: (name || "Host").trim().slice(0, 20), score: 0, connected: true });
+      if (reclaimHost) room.hostId = socket.id;
+      if (room.game && room.game.playerState && !room.game.playerState[socket.id])
+        room.game.playerState[socket.id] = { health: 4, effects: [], correct: 0 };
+    } else {
+      room.players.get(socket.id).connected = true;
     }
-    socket.join(room.code); broadcast(room);
+    socket.join(room.code);
+    if (socket.id === room.hostId) resumeTimer(room);
+    broadcast(room);
     return true;
   }
-  socket.on("joinRoom", ({ name, code }) => {
+  socket.on("joinRoom", ({ name, code, hostToken }) => {
     if (!name || !name.trim()) return err("Enter your name first.");
-    if (!doJoin(name, code, false)) return err("That room doesn't exist yet. Check the code.");
+    if (!doJoin(name, code, false, hostToken)) return err("That room doesn't exist yet. Check the code.");
   });
   socket.on("joinTV", ({ code }) => {
     if (!doJoin("", code, true)) return err("That room doesn't exist yet. Check the code.");
   });
   // Auto-rejoin after reconnect/refresh. If the room is gone (server
   // restarted/redeployed), tell the client instead of silently ignoring taps.
-  socket.on("rejoin", ({ name, code, isTV, wasHost }) => {
-    if (code && doJoin(name || "", code, !!isTV)) return;
+  socket.on("rejoin", ({ name, code, isTV, wasHost, hostToken }) => {
+    if (code && doJoin(name || "", code, !!isTV, hostToken)) return;
     if (wasHost && name && name.trim()) {
       if (room) { room.players.delete(socket.id); room.tvs.delete(socket.id); socket.leave(room.code); }
-    room = newRoom(socket, name.trim().slice(0, 20));
+      room = newRoom(socket, name.trim().slice(0, 20), hostToken);
       socket.join(room.code); broadcast(room);
+      socket.emit("hostToken", { hostToken: room.hostToken });
       socket.emit("roomRecreated", { code: room.code });
       return;
     }
@@ -521,8 +592,11 @@ io.on("connection", (socket) => {
   });
   socket.on("leaveRoom", () => {
     if (!room) return;
+    const wasHost = socket.id === room.hostId;
     room.players.delete(socket.id); room.tvs.delete(socket.id);
     socket.leave(room.code); const r = room; room = null;
+    if (wasHost) pauseTimer(r); // guests/TV stay; host can reclaim with token
+    scheduleCleanup(r);
     socket.emit("leftRoom"); broadcast(r);
   });
 
@@ -537,7 +611,7 @@ io.on("connection", (socket) => {
   socket.on("backToLobby", hostOnly(() => toLobby(room)));
   socket.on("advance", hostOnly(() => { // host skip: fire current timer now
     if (!room.game) return;
-    clearTimeout(room.timer);
+    clearTimer(room);
     const phase = room.phase;
     if (phase === "reveal") return nextRound(room);
     if (room.mode === "funniest" && phase === "answer") return funniestVote(room);
@@ -626,9 +700,10 @@ io.on("connection", (socket) => {
     const p = room.players.get(socket.id);
     if (p) p.connected = false;
     room.tvs.delete(socket.id);
-    // clean empty rooms after a grace period
-    const r = room;
-    setTimeout(() => { if (alivePlayers(r).length === 0 && r.tvs.size === 0) rooms.delete(r.code); }, 10 * 60 * 1000);
+    // Host gone: pause timers, reserve host seat/score/state indefinitely
+    // while guests/TV remain. Nobody is kicked; room is not deleted.
+    if (socket.id === room.hostId) pauseTimer(room);
+    scheduleCleanup(room);
     broadcast(room);
   });
 });
