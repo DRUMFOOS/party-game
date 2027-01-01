@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio & Sessions — drumfoos</title><meta name="description" content="Remote session drums from $80/song, recording and mixing in the Kansas City area.">
+<link rel="stylesheet" href="/site.css?v=site1"></head><body><header class="site-nav"><a class="brand" href="/">DRUM<span>FOOS</span></a><nav aria-label="Site">
+<a href="/" data-nav="home">Home</a><a href="/music" data-nav="music">Music</a><a href="/studio" data-nav="studio">Studio</a><a href="/party-game" data-nav="party">Party Game</a><a class="book" href="/studio#book">Book a session</a></nav></header><main>
+<section class="wrap" id="studio"><h1>Studio &amp; Sessions</h1>
+<p class="lead">Two ways to work with the studio: send a song from anywhere and get real acoustic drums back, or come record yours here.</p>
+<img class="wide" src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1400&q=80&auto=format&fit=crop" alt="A home studio room with guitars and a keyboard by the window">
+<div class="grid3">
+<div class="card"><h3>Remote Session Drums</h3><p>Real acoustic drum tracks for your song, played and recorded in the drumfoos studio and delivered as clean WAV stems at 48kHz/24-bit — the same chain his own album is mixed through.</p><p class="price">From $80 / song</p></div>
+<div class="card"><h3>Record Your Songs</h3><p>The studio is built to realize the songs in your head, not just his. Bring your songs, track them here, and get a room that treats them like they matter — because to you, they do.</p><p class="price">Kansas City area</p></div>
+<div class="card"><h3>Mixing</h3><p>Stem mixing with a drummer's ear for balance: vocals natural and up front, low end that stays put, choruses that hit. Revisions until it sounds like the song you meant.</p><p class="price">Per-song quotes</p></div></div>
+<h2>How it works</h2><ol class="steps">
+<li><strong>Send the track</strong><p>Email your song (or a demo) with the tempo and any notes on feel — busy, laid back, or somewhere between.</p></li>
+<li><strong>Kevin records</strong><p>Drums are tracked on the real kit in the studio and comped into a take that serves the song.</p></li>
+<li><strong>You get stems</strong><p>Individual WAV files for every mic, ready to drop into your session and mix however you like.</p></li></ol></section>
+<section class="wrap alt" id="book"><h2>Book drumfoos</h2>
+<p class="lead">Tell him about the project. The form opens your email app with everything filled in — no account, no middleman.</p>
+<div class="card"><h3>Direct</h3><p>Prefer plain email? Same inbox: <a href="mailto:drumfoos@gmail.com">drumfoos@gmail.com</a></p>
+<p>Session work is remote and worldwide. Recording and mixing are based in the Kansas City area.</p>
+<div class="ctas"><a class="btn" href="https://www.instagram.com/drumfoos/" target="_blank" rel="noopener">Instagram</a>
+<a class="btn" href="https://www.youtube.com/@drumfoos" target="_blank" rel="noopener">YouTube</a></div></div>
+<form id="bookform">
+<label>What do you need?<select id="service" required>
+<option value="Remote session drums" selected>Remote session drums — from $80/song</option>
+<option value="Studio recording">Studio recording (Kansas City area)</option>
+<option value="Mixing">Mixing</option><option value="Something else">Something else</option></select></label>
+<label>Your name<input id="bname" type="text" placeholder="Name" required autocomplete="name"></label>
+<label>Tempo / BPM (optional — for session drums)<input id="bpm" type="text" placeholder="e.g. 140" inputmode="numeric"></label>
+<label>About the project<textarea id="details" placeholder="The song, the feel you're after, your timeline…" required rows="5"></textarea></label>
+<button class="btn primary" type="submit">Email drumfoos about this project</button>
+<p class="note">Opens your email app addressed to drumfoos@gmail.com. Nothing is sent until you hit send there.</p></form>
+<script>document.getElementById('bookform').addEventListener('submit',function(e){e.preventDefault();
+var s=document.getElementById('service').value,n=document.getElementById('bname').value.trim(),
+b=document.getElementById('bpm').value.trim(),d=document.getElementById('details').value.trim();
+var body='Hi Kevin,\n\n'+d+'\n\n'+(b?'Tempo: '+b+' BPM\n\n':'')+'— '+n;
+location.href='mailto:drumfoos@gmail.com?subject='+encodeURIComponent('drumfoos booking: '+s)+'&body='+encodeURIComponent(body);});</script></section></main><footer class="site-foot"><p>© <span class="yr">2026</span> drumfoos · Kevin McAfoos · Kansas City area</p>
+<p><a href="/">Home</a> · <a href="/music">Music</a> · <a href="/studio">Studio</a> · <a href="/party-game">Party Game</a> · <a href="/studio#book">Book</a></p></footer>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+var p=location.pathname;var k=p==='/music'?'music':p==='/studio'?'studio':p==='/party-game'?'party':'home';
+document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===k)a.classList.add('here')});</script></body></html>

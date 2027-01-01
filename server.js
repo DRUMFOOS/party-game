@@ -14,6 +14,12 @@ const houses = require("./content/houses");
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
+const page = (f) => (req, res) => { res.setHeader("Cache-Control", "no-cache"); res.sendFile(path.join(__dirname, "public", f)); };
+app.get("/", page("index.html"));
+app.get("/music", page("music.html"));
+app.get("/studio", page("studio.html"));
+app.get("/party-game", page("party-game.html"));
+app.get("/game", (req, res) => res.redirect(301, "/party-game"));
 app.use(express.static(path.join(__dirname, "public"), {
   setHeaders: (res, file) => { if (/\.(html|js|css)$/.test(file)) res.setHeader("Cache-Control", "no-cache"); },
 }));

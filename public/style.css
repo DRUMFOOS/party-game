@@ -36,11 +36,11 @@ body.tv .prompt{font-size:3.2rem}
 .choice.correct{background:#2ecc71;color:#000000;font-weight:900}
 .choice.wrong{background:#e74c3c;color:#ffffff;font-weight:900}
 .wyr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.wyr-a{background:#c2570a}.wyr-b{background:#0e7c86}
+.wyr-a{background:#1f6fd6}.wyr-b{background:#0e7c86}
 .wyr-grid button{min-height:180px;font-size:1.35rem}
 body.tv .wyr-grid button{min-height:300px;font-size:2.2rem}
 .splitbar{display:flex;height:44px;border-radius:12px;overflow:hidden;font-weight:900}
-.splitbar .a{background:#c2570a;display:flex;align-items:center;justify-content:center}
+.splitbar .a{background:#1f6fd6;display:flex;align-items:center;justify-content:center}
 .splitbar .b{background:#0e7c86;display:flex;align-items:center;justify-content:center}
 table.scores{width:100%;border-collapse:collapse;font-size:1.2rem}
 body.tv table.scores{font-size:2rem}

@@ -55,3 +55,8 @@ in lobby without rejoining, timers auto-advance.
 See README.md. Needs Kevin to create free Render (and possibly
 GitHub) account; nothing has been published. Server is NOT left
 running. Start with `npm start` (PORT env respected).
+
+## Full site added 2026-12-31 late
+Home/Music/Studio pages migrated from drumfoos website space
+(verbatim copy/links, no Beat Lab, no amber). Game moved to
+/party-game unchanged. Site images are verified Unsplash URLs.

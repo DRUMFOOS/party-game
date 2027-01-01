@@ -1,4 +1,10 @@
-# Party Game (standalone website)
+# drumfoos website + Party Game
+
+Kevin's full site on one link: `/` Home, `/music` (covers + Memories
+Hurt Me Now), `/studio` (services + booking mailto form),
+`/party-game` (the game; `/game` redirects there). Dark mode, no
+purple/yellow/amber/orange, white/black primary, blue accent.
+No Beat Lab anywhere (Kevin, 2026-12-31).
 
 Jackbox-style multiplayer party game. One permanent link, everyone joins
 with a 4-letter room code on their phone, host picks the game, TV display
