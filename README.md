@@ -1,10 +1,11 @@
 # drumfoos website + Party Game
 
-Kevin's full site on one link: `/` Home, `/music` (covers + Memories
-Hurt Me Now), `/studio` (services + booking mailto form),
+Kevin's full site on one link: `/` Home, `/music` (Memories Hurt Me Now + socials; no Covers section),
+`/studio` (services + on-site booking form to drumfoos@gmail.com),
 `/party-game` (the game; `/game` redirects there). Dark mode, no
 purple/yellow/amber/orange, white/black primary, blue accent.
-No Beat Lab anywhere (Kevin, 2026-12-31).
+No Beat Lab anywhere (Kevin, 2026-12-31). Socials order everywhere:
+Instagram, YouTube, Facebook, TikTok, Snapchat (all drumfoos).
 
 Jackbox-style multiplayer party game. One permanent link, everyone joins
 with a 4-letter room code on their phone, host picks the game, TV display
