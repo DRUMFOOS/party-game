@@ -89,7 +89,7 @@ const HOW = {
   brand: "Brand Battle. Three brands of the same food. Tap the best one first, then the worst one. Closest to the group consensus wins best taste.",
   wyr: "Would You Rather. Two options, both rough. Pick one. Majority scores, a lone wolf scores triple, unanimous gets a bonus.",
   redflags: "Red Flags. Two kinds of questions: judge a trait red flag or green flag, or pick which of two obvious red flags you would rather deal with. With three or more players, matching the group scores points, and whoever answered least like everyone else at the end is named the red flag. With two players, no score, just reveal your answers and argue about them as long as you want.",
-  knowme: "Prove how well you know each other. One player answers a question about themselves first, in secret. Everyone else guesses what they picked. Right guesses score. Wrong guesses cost one of your four hearts. Lose all four and you are a ghost, still playing but dead. Ten questions per person: seven multiple choice, then three one-word questions where everyone else submits a word and the subject judges: one on one, good or bad answer; in a group, the subject ranks them best to worst and points follow the ranking. Die early and you are a bad friend. Survive to the end and you are the best friend. One on one, the winner is simply the better friend and the loser is a bad friend.",
+  knowme: "Prove how well you know each other. One player answers a question about themselves first, in secret. Everyone else guesses what they picked. Right guesses score. Wrong guesses cost one of your four hearts. Lose all four and you are a ghost, still playing but dead. Ten questions per person: seven multiple choice, then three fill-in-the-blank questions where everyone else submits an answer and the subject judges: one on one, good or bad answer; in a group, the subject ranks them best to worst and points follow the ranking. Die early and you are a bad friend. Survive to the end and you are the best friend. One on one, the winner is simply the better friend and the loser is a bad friend.",
   story: "Story Survival. Listen to the story and pick how to survive each scenario. The right answer is hidden in the clues. Wrong answers wound or kill you. More than one survivor means more than one winner.",
 };
 function speak(text) {
@@ -417,19 +417,19 @@ function render() {
       break;
     case "knowme": {
       const heartsLine = (g.hearts || []).map(x => `<p class="muted">${x.ghost ? "👻💀" : "❤️".repeat(x.hearts) + "🖤".repeat(4 - x.hearts)} ${esc(x.name)}</p>`).join("");
-      h += `<div class="card"><p class="muted">About ${esc(g.subjectName)} · Question ${g.qNum} of 10${g.isFill ? " · ✏️ one word" : ""}</p>
+      h += `<div class="card"><p class="muted">About ${esc(g.subjectName)} · Question ${g.qNum} of 10${g.isFill ? " · ✏️ fill in the blank" : ""}</p>
         <p class="prompt">${esc(g.question)}</p>${heartsLine}</div>`;
       if (S.phase === "subject") {
         if (tv) h += waiting(`${g.subjectName} is answering in secret…`);
         else if (!g.amSubject) h += waiting(`${g.subjectName} is answering first. No peeking.`);
-        else if (g.isFill) h += `<div class="card"><p class="muted">Your answer — ONE word. They have to guess it.</p><input type="text" id="kmAns" maxlength="30" placeholder="One word"><button class="primary" id="kmSubjectSubmit">Lock it in</button></div>`;
+        else if (g.isFill) h += `<div class="card"><p class="muted">Your answer.</p><input type="text" id="kmAns" maxlength="120" placeholder="Your answer"><button class="primary" id="kmSubjectSubmit">Lock it in</button></div>`;
         else h += g.choices.map((c, i) => `<button class="choice" data-km-subject="${i}">${esc(c)}</button>`).join("");
       }
       if (S.phase === "guess") {
-        if (tv) h += `<div class="card">${g.isFill ? `<p class="prompt">✏️ One word — what did ${esc(g.subjectName)} say?</p>` : g.choices.map(c => `<p class="prompt">${esc(c)}</p>`).join("")}<p class="muted">${g.guessedCount} guessed</p></div>`;
-        else if (g.amSubject) h += waiting(g.isFill ? "They're submitting one word each. You'll judge them." : "Locked in. Watch them prove they know you…");
+        if (tv) h += `<div class="card">${g.isFill ? `<p class="prompt">✏️ Fill in the blank — what did ${esc(g.subjectName)} say?</p>` : g.choices.map(c => `<p class="prompt">${esc(c)}</p>`).join("")}<p class="muted">${g.guessedCount} guessed</p></div>`;
+        else if (g.amSubject) h += waiting(g.isFill ? "They're submitting their answers. You'll judge them." : "Locked in. Watch them prove they know you…");
         else if (g.myGuess !== null && g.myGuess !== undefined) h += waiting("Guess locked in!");
-        else if (g.isFill) h += `<div class="card"><p class="muted">Answer for ${esc(g.subjectName)} — ONE word. ${esc(g.subjectName)} judges it.</p><input type="text" id="kmAns" maxlength="30" placeholder="One word"><button class="primary" id="kmGuessSubmit">Submit</button></div>`;
+        else if (g.isFill) h += `<div class="card"><p class="muted">Answer for ${esc(g.subjectName)} — as many words as you need. ${esc(g.subjectName)} judges it.</p><input type="text" id="kmAns" maxlength="120" placeholder="Your answer"><button class="primary" id="kmGuessSubmit">Submit</button></div>`;
         else h += g.choices.map((c, i) => `<button class="choice" data-km-guess="${i}">${esc(c)}</button>`).join("");
       }
       if (S.phase === "judge") {
