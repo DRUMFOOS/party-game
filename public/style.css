@@ -158,3 +158,10 @@ body.tv .mode-card .micon .mimg{width:3.4rem;height:3.4rem}
 .mode-card.selected{background:#404040;color:#ffffff;border-color:#ffffff;outline:2px solid #9a9a9a}
 .mode-card.selected .mname{color:#ffffff}
 .mode-card.selected .mdesc{color:#ffffff}
+
+/* Family Friendly toggle at top of lobby */
+.ff-card{padding:10px 14px}
+.ff-toggle{width:100%;text-align:left;font-size:1.2rem;font-weight:800;padding:14px;background:#262626;color:#fff;border:3px solid #6b6b6b;border-radius:14px;cursor:pointer}
+.ff-box{font-size:1.7rem;vertical-align:-0.18em;margin-right:6px}
+.ff-state{font-size:1.2rem;font-weight:800;margin:6px 0}
+body.tv .ff-toggle,body.tv .ff-state{font-size:2rem}

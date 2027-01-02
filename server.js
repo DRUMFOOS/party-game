@@ -28,6 +28,21 @@ let brands = []; try { brands = require("./content/brands"); } catch (e) {}
 let redflags = []; try { redflags = require("./content/redflags"); } catch (e) {}
 try { redflags = redflags.concat(require("./content/redflags-dilemmas")); } catch (e) {}
 const houses = require("./content/houses");
+// Adult banks: only mixed in when Family Friendly is unchecked.
+const adultLoad = (f, fb) => { try { return require("./content/" + f); } catch (e) { return fb; } };
+const adult = {
+  funniest: adultLoad("adult-funniest", []),
+  drawing: adultLoad("adult-drawing", []),
+  wyr: adultLoad("adult-wyr", []),
+  faker: adultLoad("adult-faker", []),
+  drawGuess: adultLoad("adult-drawguess", []),
+  redflags: adultLoad("adult-redflags", []),
+  knowme: adultLoad("adult-knowme", { mc: [], fill: [] }),
+  triviaShit: adultLoad("adult-trivia-shit", []),
+  hungry4: adultLoad("adult-hungry4", []),
+  brands: adultLoad("adult-brand", []),
+  mostLikely: adultLoad("prompts-mostlikely-adult", []),
+};
 
 const app = express();
 const server = http.createServer(app);
@@ -71,6 +86,9 @@ const rooms = new Map();
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const sample = (a, n) => shuffle(a).slice(0, n);
+// Deck for a mode: base bank, plus adult bank when Family Friendly is off.
+const bankFor = (room, base, adultBank) => (room.familyFriendly === false && adultBank && adultBank.length) ? base.concat(adultBank) : base;
+const deckFor = (room, base, adultBank) => shuffle(bankFor(room, base, adultBank));
 function makeCode() {
   const chars = "ABCDEFGHJKMNPQRSTUVWXYZ";
   let c; do { c = Array.from({ length: 4 }, () => pick(chars.split(""))).join(""); } while (rooms.has(c));
@@ -84,7 +102,7 @@ function newRoom(hostSocket, name, hostToken) {
     players: new Map(), tvs: new Set(),
     mode: "trivia", phase: "lobby", game: null, timer: null, deadline: null,
     timerFn: null, timerRemaining: null, paused: false, cleanupTimer: null,
-    options: { rounds: 5, storyMode: "solo", guessTime: 40 }, isPublic: true,
+    options: { rounds: 5, storyMode: "solo", guessTime: 40 }, isPublic: true, familyFriendly: true,
   };
   room.players.set(hostSocket.id, { id: hostSocket.id, name, score: 0, connected: true });
   rooms.set(room.code, room);
@@ -351,7 +369,7 @@ function broadcast(room) {
   for (const p of room.players.values()) {
     io.to(p.id).emit("state", {
       code: room.code, isHost: p.id === room.hostId, myId: p.id, mode: room.mode,
-      hostConnected: !hostAway(room), paused: !!room.paused, isPublic: !!room.isPublic,
+      hostConnected: !hostAway(room), paused: !!room.paused, isPublic: !!room.isPublic, familyFriendly: room.familyFriendly !== false,
       phase: room.phase, players: playerList(room), modes: MODES, options: room.options,
       game: publicGame(room, p.id), scoreboard: scoreboard(room),
     });
@@ -359,7 +377,7 @@ function broadcast(room) {
   for (const tvId of room.tvs) {
     io.to(tvId).emit("state", {
       code: room.code, isTV: true, mode: room.mode, phase: room.phase,
-      hostConnected: !hostAway(room), paused: !!room.paused, isPublic: !!room.isPublic,
+      hostConnected: !hostAway(room), paused: !!room.paused, isPublic: !!room.isPublic, familyFriendly: room.familyFriendly !== false,
       players: playerList(room), modes: MODES, options: room.options,
       game: publicGame(room, null), scoreboard: scoreboard(room),
     });
@@ -377,7 +395,7 @@ function startGame(room) {
     let bank;
     if (room.mode === "trivia_sw") bank = sample(trivia.starWars, rounds);
     else if (room.mode === "trivia_hp") bank = sample(trivia.harryPotter, rounds);
-    else if (room.mode === "trivia_shit") bank = sample(triviaShit, rounds);
+    else if (room.mode === "trivia_shit") bank = sample(bankFor(room, triviaShit, adult.triviaShit), rounds);
     else {
       bank = sample(trivia.general, rounds);
       // 1/100 themed sprinkle, capped at 1 per game
@@ -400,22 +418,22 @@ function startGame(room) {
     for (const p of room.players.values()) g.playerState[p.id] = newStoryState();
   }
   if (room.mode === "house") { g.deck = shuffle(houses); g.tastePts = {}; }
-  if (room.mode === "restaurant") { g.deck = shuffle(hungry4.length ? hungry4 : prompts.restaurants); g.tastePts = {}; }
-  if (room.mode === "brand") { g.deck = shuffle(brands); g.tastePts = {}; }
-  if (room.mode === "funniest") g.deck = shuffle(prompts.funniest);
-  if (room.mode === "mostlikely") g.deck = shuffle(prompts.mostLikely);
-  if (room.mode === "wyr") g.deck = shuffle(prompts.wouldYouRather);
-  if (room.mode === "faker") g.deck = shuffle(prompts.faker);
-  if (room.mode === "drawing") { g.deck = shuffle(prompts.funniest); g.totalRounds = Math.min(rounds, 3); }
+  if (room.mode === "restaurant") { g.deck = deckFor(room, hungry4.length ? hungry4 : prompts.restaurants, adult.hungry4); g.tastePts = {}; }
+  if (room.mode === "brand") { g.deck = deckFor(room, brands, adult.brands); g.tastePts = {}; }
+  if (room.mode === "funniest") g.deck = deckFor(room, prompts.funniest, adult.funniest);
+  if (room.mode === "mostlikely") g.deck = deckFor(room, prompts.mostLikely, adult.mostLikely);
+  if (room.mode === "wyr") g.deck = deckFor(room, prompts.wouldYouRather, adult.wyr);
+  if (room.mode === "faker") g.deck = deckFor(room, prompts.faker, adult.faker);
+  if (room.mode === "drawing") { g.deck = deckFor(room, prompts.funniest, adult.funniest.concat(adult.drawing)); g.totalRounds = Math.min(rounds, 3); }
   if (room.mode === "drawguess") {
-    g.deck = shuffle(prompts.drawGuess);
+    g.deck = deckFor(room, prompts.drawGuess, adult.drawGuess);
     // Everyone draws once per game (host can end early via Lobby).
     g.drawerOrder = shuffle(alivePlayers(room).map(p => p.id));
     g.totalRounds = Math.max(1, g.drawerOrder.length);
     g.guessTime = dgGuessTime(room);
   }
   if (room.mode === "redflags") {
-    g.deck = shuffle(redflags); g.deckIdx = 0;
+    g.deck = deckFor(room, redflags, adult.redflags); g.deckIdx = 0;
     g.twoPlayer = alivePlayers(room).length <= 2;
     if (g.twoPlayer) g.totalRounds = 9999; // indefinite, host ends via Lobby
     g.matchPts = {};
@@ -423,7 +441,7 @@ function startGame(room) {
   if (room.mode === "knowme") {
     g.subjectOrder = shuffle(alivePlayers(room).map(p => p.id));
     g.totalRounds = g.subjectOrder.length * 10;
-    g.mcDeck = shuffle(knowme.mc); g.fillDeck = shuffle(knowme.fill);
+    g.mcDeck = deckFor(room, knowme.mc, adult.knowme.mc); g.fillDeck = deckFor(room, knowme.fill, adult.knowme.fill);
     g.hearts = {}; g.diedStage = {};
     for (const p of alivePlayers(room)) g.hearts[p.id] = 4;
   }
@@ -444,7 +462,7 @@ function endGame(room) {
   room.phase = "final";
   const g = room.game;
   if (room.mode === "redflags") {
-    g.deck = shuffle(redflags); g.deckIdx = 0;
+    g.deck = deckFor(room, redflags, adult.redflags); g.deckIdx = 0;
     g.twoPlayer = alivePlayers(room).length <= 2;
     if (g.twoPlayer) g.totalRounds = 9999; // indefinite, host ends via Lobby
     g.matchPts = {};
@@ -517,7 +535,7 @@ function nextRound(room) {
         if (alt) drawerId = alt.id;
       }
       g.drawerId = drawerId;
-      if (g.deck.length < 3) g.deck = shuffle(prompts.drawGuess);
+      if (g.deck.length < 3) g.deck = deckFor(room, prompts.drawGuess, adult.drawGuess);
       g.choices = g.deck.splice(0, 3);
       g.word = null; g.hintIndex = null; g.strokes = [];
       g.correct = {}; g.feedback = {}; g.guesses = {};
@@ -531,7 +549,7 @@ function nextRound(room) {
       g.items = g.deck.splice(0, 3); if (g.items.length < 3) { g.deck = shuffle(houses); g.items = g.deck.splice(0, 3); }
       g.rankings = {}; room.phase = "rank"; setTimer(room, T(60), () => rankingReveal(room)); break; }
     case "restaurant": case "brand": {
-      if (!g.deck.length) g.deck = shuffle(room.mode === "brand" ? brands : hungry4);
+      if (!g.deck.length) g.deck = room.mode === "brand" ? deckFor(room, brands, adult.brands) : deckFor(room, hungry4, adult.hungry4);
       const set = g.deck[(g.round - 1) % g.deck.length];
       g.category = set.category; g.items = set.items.map((it, i) => ({ id: "r" + i, style: it.name, blurb: it.blurb }));
       g.rankings = {}; room.phase = "rank"; setTimer(room, T(60), () => rankingReveal(room)); break; }
@@ -542,7 +560,7 @@ function nextRound(room) {
       g.item = g.deck[(g.round - 1) % g.deck.length]; g.votes = {}; g.split = null;
       room.phase = "vote"; setTimer(room, T(30), () => wyrReveal(room)); break;
     case "redflags":
-      if (g.deckIdx >= g.deck.length) { g.deck = shuffle(redflags); g.deckIdx = 0; }
+      if (g.deckIdx >= g.deck.length) { g.deck = deckFor(room, redflags, adult.redflags); g.deckIdx = 0; }
       g.q = g.deck[g.deckIdx++]; g.answers = {}; g.results = [];
       room.phase = "answer"; setTimer(room, T(30), () => redflagsReveal(room)); break;
     case "knowme": {
@@ -555,12 +573,12 @@ function nextRound(room) {
       }
       const subjName = nameOf(room, g.subjectId);
       if (g.isFill) {
-        if (!g.fillDeck.length) g.fillDeck = shuffle(knowme.fill);
+        if (!g.fillDeck.length) g.fillDeck = deckFor(room, knowme.fill, adult.knowme.fill);
         const item = g.fillDeck.pop();
         g.question = item.q.replaceAll("{name}", subjName);
         g.choices = [];
       } else {
-        if (!g.mcDeck.length) g.mcDeck = shuffle(knowme.mc);
+        if (!g.mcDeck.length) g.mcDeck = deckFor(room, knowme.mc, adult.knowme.mc);
         const item = g.mcDeck.pop();
         g.question = item.q.replaceAll("{name}", subjName);
         g.choices = shuffle(item.a);
@@ -717,8 +735,9 @@ function fakerResolve(room) {
   const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
   g.caught = top && top[0] === g.fakerId;
   if (g.caught) {
-    const decoys = sample(prompts.faker.filter(f => f.category === g.item.category && f.prompt !== g.item.prompt), 3);
-    while (decoys.length < 3) decoys.push(pick(prompts.faker));
+    const fakerBank = bankFor(room, prompts.faker, adult.faker);
+    const decoys = sample(fakerBank.filter(f => f.category === g.item.category && f.prompt !== g.item.prompt), 3);
+    while (decoys.length < 3) decoys.push(pick(fakerBank));
     g.guessOptions = shuffle([g.item.prompt, ...decoys.map(d => d.prompt)]);
     room.phase = "guess";
     setTimer(room, T(30), () => fakerReveal(room, false));
@@ -1103,6 +1122,7 @@ io.on("connection", (socket) => {
     fn(...args);
   };
   socket.on("setPublic", hostOnly(({ isPublic }) => { room.isPublic = !!isPublic; broadcast(room); }));
+  socket.on("setFamilyFriendly", hostOnly(({ familyFriendly }) => { room.familyFriendly = !!familyFriendly; broadcast(room); }));
   socket.on("setMode", hostOnly(({ mode }) => { if (MODES[mode]) { room.mode = mode; broadcast(room); } }));
   socket.on("setOptions", hostOnly((opts) => { Object.assign(room.options, opts || {}); broadcast(room); }));
   socket.on("startGame", hostOnly((data) => {

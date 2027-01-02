@@ -258,7 +258,7 @@ function renderHome() {
 }
 function playersHtml() {
   const showReady = S.phase === "lobby" || S.phase === "final";
-  return `<div class="players">${S.players.map(p => `<span class="chip ${p.isHost ? "host" : ""} ${p.connected ? "" : "off"}">${p.isHost ? "👑 " : ""}${esc(p.name)}${showReady ? (p.ready ? " ✅" : " ⏳") : ""}</span>`).join("")}</div>`;
+  return `<div class="players">${S.players.map(p => `<span class="chip ${p.isHost ? "host" : ""} ${p.connected ? "" : "off"}">${esc(p.name)}${showReady ? (p.ready ? " ✅" : " (not ready)") : ""}</span>`).join("")}</div>`;
 }
 function scoreboardHtml(title) {
   const rp = (S.game && S.game.roundPts) || {};
@@ -638,7 +638,11 @@ function bindReady() {
 function allReady() { const ps = S.players.filter(p => p.connected); return ps.length > 0 && ps.every(p => p.ready); }
 function renderLobby() {
   const tv = S.isTV;
+  const ff = S.familyFriendly !== false;
   app.innerHTML = `${header()}
+    <div class="card ff-card">${S.isHost
+      ? `<button id="toggleFF" class="ff-toggle" role="checkbox" aria-checked="${ff}"><span class="ff-box">${ff ? "☑" : "☐"}</span> Family friendly <span class="muted">${ff ? "— adult questions filtered out" : "— OFF: adult questions included 🔞"}</span></button>`
+      : `<p class="ff-state"><span class="ff-box">${ff ? "☑" : "☐"}</span> Family friendly ${ff ? "— adult questions filtered out" : "— OFF: adult questions included 🔞"}</p>`}</div>
     <div class="card"><p class="muted">Friends join on their phones with this code:</p>
     <div class="big-code">${S.code}</div>${playersHtml()}
     ${S.isHost ? `<button id="togglePublic">${S.isPublic ? "🌐 Public lobby — listed for anyone to join. Tap to make private" : "🔒 Private lobby — code only. Tap to make public"}</button>` : `<p class="muted">${S.isPublic ? "🌐 Public lobby" : "🔒 Private lobby"}</p>`}</div>
@@ -662,6 +666,7 @@ function renderLobby() {
     </div>${tv ? "" : ""}`;
   bindHeader(); bindReady();
   const tp = document.getElementById("togglePublic"); if (tp) tp.onclick = () => socket.emit("setPublic", { isPublic: !S.isPublic });
+  const ffBtn = document.getElementById("toggleFF"); if (ffBtn) ffBtn.onclick = () => socket.emit("setFamilyFriendly", { familyFriendly: S.familyFriendly === false });
   document.querySelectorAll("[data-mode]").forEach(el => el.onclick = () => {
     if (!socket.connected) { toast("Reconnecting… tap again in a second."); return; }
     document.querySelectorAll("[data-mode]").forEach(x => x.classList.remove("selected"));
