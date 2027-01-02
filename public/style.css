@@ -90,3 +90,5 @@ body.tv .dg-blank{min-width:64px;height:88px;font-size:3.4rem}
 .rejoin-card{border:3px solid #ffffff}
 .notice-card{border:3px solid #b00020;font-weight:700}
 .small-btn{width:auto;padding:8px 14px;font-size:.95rem;opacity:.85}
+table.answers td:first-child{font-weight:700;white-space:nowrap;width:1%}
+table.answers td:last-child{text-align:left}
