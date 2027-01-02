@@ -18,7 +18,7 @@ button.selected{background:#ffffff;color:#000000;outline:4px solid #888888;font-
 button:disabled{opacity:.45}
 button.selected:disabled{opacity:1}
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.mode-grid{grid-template-columns:1fr}}
+@media(min-width:900px){.mode-grid{grid-template-columns:1fr 1fr 1fr 1fr}}
 .mode-card{background:#262626;border:3px solid #4a4a4a;border-radius:16px;padding:16px;cursor:pointer;text-align:left;width:100%}
 .mode-card.selected{border:5px solid #ffffff;background:#ffffff;color:#000000;outline:3px solid #888888}
 .mode-card.selected .mname{color:#000000}
@@ -117,3 +117,12 @@ table.answers td,table.answers th{padding:5px 8px}
 .house-name{font-size:1.2rem}
 .timer{font-size:1rem}
 .big-code{font-size:3.4rem}
+
+.mode-grid{gap:8px}
+.mode-card{padding:12px 10px;margin:0;border-radius:12px;min-height:64px;display:flex;align-items:center}
+.mode-card .mname{font-size:1rem;line-height:1.25;display:flex;align-items:center;gap:8px}
+.mode-card .micon{font-size:1.6rem;line-height:1;flex:none}
+.mode-card.selected .mname::after{content:"✓";font-weight:900}
+.mode-desc{text-align:center;margin:10px 0 2px}
+body.tv .mode-card .mname{font-size:1.6rem}
+body.tv .mode-card .micon{font-size:2.4rem}
