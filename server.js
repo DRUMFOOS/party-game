@@ -8,6 +8,8 @@ const crypto = require("crypto");
 
 const trivia = require("./content/trivia");
 const hardTrivia = require("./content/hard-trivia");
+trivia.starWars = trivia.starWars.concat(require("./content/trivia-starwars-extra")); // 500 total, no sequel trilogy
+trivia.harryPotter = trivia.harryPotter.concat(require("./content/trivia-harrypotter-extra")); // 500 total
 const prompts = require("./content/prompts");
 const story = require("./content/story");
 const houses = require("./content/houses");

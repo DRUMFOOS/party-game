@@ -1,3 +1,4 @@
+// STANDING RULE (Kevin, 2027-01-01): NO sequel trilogy content in Star Wars trivia.
 // Trivia Danger death-question rounds: expert-level, obscure but fair.
 // a[0] is always the correct answer; the server shuffles choices.
 module.exports = {
@@ -94,7 +95,7 @@ module.exports = {
     { q: "Whose consciousness was uploaded into the Millennium Falcon's navigation computer?", a: ["L3-37", "IG-88", "EV-9D9", "4-LOM"] },
     { q: "Who led the Cloud-Riders who raided Beckett's crew on Vandor?", a: ["Enfys Nest", "Qi'ra", "Val", "Rio Durant"] },
     { q: "Beckett's four-armed pilot Rio Durant was which species?", a: ["Ardennian", "Besalisk", "Dug", "Gran"] },
-    { q: "Who was Poe Dameron's mother?", a: ["Shara Bey", "Kes Dameron", "Norra Wexley", "Leia Organa"] },
+    { q: "What was the name of the Rebel pilot who flew as Red Two at the Battle of Yavin?", a: ["Wedge Antilles", "Biggs Darklighter", "Jek Porkins", "Garven Dreis"] },
     { q: "Lando's co-pilot at the Battle of Endor, Nien Nunb, was which species?", a: ["Sullustan", "Mon Calamari", "Quarren", "Bothan"] },
     { q: "Jek Tono Porkins flew under which call sign at the Battle of Yavin?", a: ["Red Six", "Red Four", "Gold Five", "Red Three"] },
     { q: "Who commanded the Rebel base on Yavin 4?", a: ["General Jan Dodonna", "General Carlist Rieekan", "Admiral Gial Ackbar", "General Crix Madine"] },
