@@ -76,9 +76,9 @@ socket.on("roomGone", ({ code } = {}) => {
 
 const HOW = {
   funniest: "Funniest Answer. Everyone gets the same prompt. Write the funniest answer you can. Then vote for your favorite. You can't vote for your own. A hundred points per vote, double in the final round.",
-  trivia: "Trivia Danger. Answer fast, faster means more points. Get it wrong and you face the doors. Pick the wrong door and you become a ghost. Ghosts keep playing and can still win.",
-  trivia_sw: "Star Wars Trivia. All Star Wars questions. Answer fast for more points. Wrong answers face the doors, and the wrong door makes you a ghost. Ghosts keep playing and can still win.",
-  trivia_hp: "Harry Potter Trivia. All Harry Potter questions. Answer fast for more points. Wrong answers face the doors, and the wrong door makes you a ghost. Ghosts keep playing and can still win.",
+  trivia: "Trivia Danger. Answer fast, faster means more points. Get it wrong and you face a brutal death question. Answer it correctly to live — get it wrong and you become a ghost. Ghosts keep playing and can still win.",
+  trivia_sw: "Star Wars Trivia. All Star Wars questions. Answer fast for more points. Wrong answers face a brutal death question — answer it correctly to live, get it wrong and you become a ghost. Ghosts keep playing and can still win.",
+  trivia_hp: "Harry Potter Trivia. All Harry Potter questions. Answer fast for more points. Wrong answers face a brutal death question — answer it correctly to live, get it wrong and you become a ghost. Ghosts keep playing and can still win.",
   faker: "Spot the Faker. Everyone gets a prompt except one faker, who only sees the category. Answer, then accuse who you think is faking. If caught, the faker can steal the win by guessing the real prompt.",
   drawing: "Drawing Battle. Draw the prompt on your phone. Then caption somebody else's drawing. Designs battle head to head. Vote for the best shirt. Last design standing is champion.",
   drawguess: "Draw and Guess. The drawer secretly picks one of three things nobody else can see, then draws it. Everyone else watches, then gets a timed race to type what it is. You get blanks showing how many letters, with one letter revealed in its spot. Faster correct guesses score more, and the drawer scores for every person who gets it. Everyone draws once.",
@@ -256,12 +256,16 @@ function render() {
       if (S.phase === "answer") h += tv ? `<div class="card">${g.choices.map(c => `<p class="prompt">${esc(c)}</p>`).join("")}<p class="muted">${g.answeredCount} answered</p></div>` :
         g.myAnswer !== null && g.myAnswer !== undefined ? waiting("Locked in!") :
         g.choices.map((c, i) => `<button class="choice" data-trivia="${i}">${esc(c)}</button>`).join("");
-      if (S.phase === "danger") h += `<div class="card"><p class="prompt">💀 Danger! ${g.dangerFor.map(esc).join(", ")}</p><p class="muted">Pick a door. One is deadly.</p></div>` +
-        (tv || !g.iAmInDanger ? waiting("Choosing doors…") :
-          local.submitted.door ? waiting("Door chosen. Good luck.") :
-          `<div class="row">${[0, 1, 2].map(i => `<button data-door="${i}" style="font-size:3rem;padding:40px 0">🚪</button>`).join("")}</div>`);
+      if (S.phase === "danger") h += `<div class="card"><p class="prompt">💀 Death question for ${g.dangerFor.map(esc).join(", ")}</p>
+        <p class="muted">Answer correctly to live. Wrong or silent, you die.</p>
+        <p class="prompt">${esc(g.dangerQuestion || "")}</p></div>` +
+        (tv ? `<div class="card">${g.dangerChoices.map(c => `<p class="prompt">${esc(c)}</p>`).join("")}</div>` :
+          !g.iAmInDanger ? waiting("Watch them squirm…") :
+          g.myDangerAnswer !== null && g.myDangerAnswer !== undefined ? waiting("Locked in. Good luck.") :
+          g.dangerChoices.map((c, i) => `<button class="choice" data-danger="${i}">${esc(c)}</button>`).join(""));
       if (S.phase === "reveal") h += `<div class="card">${g.choices.map((c, i) => `<p class="prompt" style="${i === g.correctIndex ? "color:#3ddc84" : "opacity:.5"}">${esc(c)}</p>`).join("")}
-        ${g.results.map(r => `<p class="muted">${r.correct ? "✅" : "❌"} ${esc(r.name)}${r.ghost ? " 👻" : ""}</p>`).join("")}</div>` + scoreboardHtml();
+        ${g.results.map(r => `<p class="muted">${r.correct ? "✅" : "❌"} ${esc(r.name)}${r.ghost ? " 👻" : ""}</p>`).join("")}
+        ${g.dangerQuestion ? `<p class="prompt">💀 ${esc(g.dangerQuestion)}</p>${g.dangerChoices.map((c, i) => `<p class="prompt" style="${i === g.dangerCorrectIndex ? "color:#3ddc84" : "opacity:.5"}">${esc(c)}</p>`).join("")}${g.dangerResults.map(r => `<p class="muted">${r.survived ? "😮‍💨" : "💀"} ${esc(r.name)} ${r.survived ? "lived" : "died"}</p>`).join("")}` : ""}</div>` + scoreboardHtml();
       break;
     case "faker":
       h += `<div class="card"><p class="muted">Category: ${esc(g.category)}</p>
@@ -403,7 +407,7 @@ function bindGame() {
   if (submit) submit.onclick = () => { act("answer", document.getElementById("ans").value); local.submitted.answer = 1; render(); };
   on("[data-vote]", el => { act("voteAnswer", Number(el.dataset.vote)); local.submitted.vote = 1; render(); });
   on("[data-trivia]", el => act("triviaAnswer", Number(el.dataset.trivia)));
-  on("[data-door]", el => { act("door", Number(el.dataset.door)); local.submitted.door = 1; render(); });
+  on("[data-danger]", el => act("dangerAnswer", Number(el.dataset.danger)));
   on("[data-accuse]", el => { act("accuse", el.dataset.accuse); local.submitted.accuse = 1; render(); });
   on("[data-guess]", el => act("fakerGuess", el.dataset.guess));
   on("[data-battle]", el => { act("battleVote", el.dataset.battle); local.submitted.battle = 1; render(); });

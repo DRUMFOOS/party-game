@@ -7,6 +7,7 @@ const { Server } = require("socket.io");
 const crypto = require("crypto");
 
 const trivia = require("./content/trivia");
+const hardTrivia = require("./content/hard-trivia");
 const prompts = require("./content/prompts");
 const story = require("./content/story");
 const houses = require("./content/houses");
@@ -168,7 +169,13 @@ function publicGame(room, forId) {
       answeredCount: Object.keys(g.answers).length,
       ghosts: [...g.ghosts].map(id => nameOf(room, id)), amGhost: g.ghosts.has(me),
       dangerFor: room.phase === "danger" ? [...g.danger].map(id => nameOf(room, id)) : [],
-      iAmInDanger: g.danger.has(me), roundPts: g.roundPts,
+      iAmInDanger: g.danger.has(me),
+      dangerQuestion: g.dangerQ ? g.dangerQ.q : null,
+      dangerChoices: g.dangerChoices || [],
+      dangerCorrectIndex: room.phase === "reveal" && g.dangerQ ? g.dangerCorrectIndex : null,
+      myDangerAnswer: g.dangerAnswers && g.dangerAnswers[me] !== undefined ? g.dangerAnswers[me] : null,
+      dangerResults: room.phase === "reveal" && g.dangerResults ? g.dangerResults : [],
+      roundPts: g.roundPts,
       results: room.phase === "reveal" ? Object.entries(g.answers).map(([id, a]) => ({ name: nameOf(room, id), correct: a.choice === g.correctIndex, ghost: g.ghosts.has(id) })) : [] };
     case "faker": return { ...base, category: g.item.category,
       prompt: me === g.fakerId && room.phase !== "reveal" && room.phase !== "final" ? null : g.item.prompt,
@@ -283,6 +290,9 @@ function startGame(room) {
       if (Math.random() < rounds / 100) bank[Math.floor(Math.random() * rounds)] = pick(Math.random() < 0.5 ? trivia.starWars : trivia.harryPotter);
     }
     g.bank = bank;
+    const hard = room.mode === "trivia_sw" ? hardTrivia.starWars : room.mode === "trivia_hp" ? hardTrivia.harryPotter : hardTrivia.general;
+    g.hardBank = sample(hard, Math.min(rounds, hard.length));
+    g.hardIdx = 0;
   }
   if (room.mode === "story") {
     g.adventure = pick(story.adventures);
@@ -331,6 +341,7 @@ function nextRound(room) {
       room.phase = "answer"; setTimer(room, T(90), () => funniestVote(room)); break;
     case "trivia": case "trivia_sw": case "trivia_hp": {
       g.q = g.bank[g.round - 1]; g.answers = {}; g.danger = new Set();
+      g.dangerQ = null; g.dangerChoices = []; g.dangerAnswers = {}; g.dangerResults = [];
       const idx = shuffle([0, 1, 2, 3]);
       g.choices = idx.map(i => g.q.a[i]); g.correctIndex = idx.indexOf(0);
       g.qStart = Date.now();
@@ -416,17 +427,24 @@ function triviaReveal(room) {
   }
   for (const p of alivePlayers(room)) if (!g.answers[p.id] && !g.ghosts.has(p.id)) g.danger.add(p.id);
   if (g.danger.size > 0 && g.round < g.totalRounds) {
-    g.deadlyDoor = Math.floor(Math.random() * 3); g.doorPicks = {};
+    // No doors: wrong answerers face an incredibly difficult question.
+    // Answer it correctly to live; wrong or silent = ghost.
+    g.dangerQ = g.hardBank[g.hardIdx++ % g.hardBank.length];
+    const idx = shuffle([0, 1, 2, 3]);
+    g.dangerChoices = idx.map(i => g.dangerQ.a[i]); g.dangerCorrectIndex = idx.indexOf(0);
+    g.dangerAnswers = {};
     room.phase = "danger";
-    setTimer(room, T(20), () => triviaDangerResolve(room));
+    setTimer(room, T(30), () => triviaDangerResolve(room));
     broadcast(room);
   } else revealThenNext(room);
 }
 function triviaDangerResolve(room) {
   const g = room.game;
+  g.dangerResults = [];
   for (const id of g.danger) {
-    const door = g.doorPicks[id];
-    if (door === undefined || door === g.deadlyDoor) g.ghosts.add(id);
+    const survived = g.dangerAnswers[id] === g.dangerCorrectIndex;
+    if (!survived) g.ghosts.add(id);
+    g.dangerResults.push({ name: nameOf(room, id), survived });
   }
   g.danger = new Set();
   revealThenNext(room);
@@ -811,9 +829,9 @@ io.on("connection", (socket) => {
           g.answers[id] = { choice: value, elapsed: Date.now() - g.qStart };
           if (allAnswered(room, g.answers)) { clearTimer(room); return triviaReveal(room); }
         } break;
-      case "door":
-        if (room.phase === "danger" && g.danger.has(id)) { g.doorPicks[id] = value;
-          if ([...g.danger].every(d => g.doorPicks[d] !== undefined)) { clearTimer(room); return triviaDangerResolve(room); } }
+      case "dangerAnswer":
+        if (room.phase === "danger" && g.danger.has(id) && g.dangerAnswers[id] === undefined) { g.dangerAnswers[id] = value;
+          if ([...g.danger].every(d => g.dangerAnswers[d] !== undefined)) { clearTimer(room); return triviaDangerResolve(room); } }
         break;
       case "accuse":
         if (room.mode === "faker" && room.phase === "accuse" && value !== id) { g.accusations[id] = value;
