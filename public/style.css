@@ -46,7 +46,7 @@ table.scores{width:100%;border-collapse:collapse;font-size:1.2rem}
 body.tv table.scores{font-size:2rem}
 table.scores td,table.scores th{padding:10px;border-bottom:1px solid #3d3d3d;text-align:left}
 table.scores td.pts{text-align:right;font-weight:900;color:#ffffff}
-.house-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.house-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 @media(max-width:560px){.house-grid{grid-template-columns:1fr}}
 .house-card{background:#262626;border-radius:16px;overflow:hidden;border:4px solid transparent;cursor:pointer;padding:0;text-align:left}
 .house-card.ranked{border-color:#ffffff}

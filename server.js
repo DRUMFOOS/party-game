@@ -36,7 +36,7 @@ const MODES = {
   faker: { name: "Spot the Faker", desc: "One player is faking it. Find them." },
   drawing: { name: "Drawing Battle", desc: "Draw it, caption it, battle for champion design." },
   drawguess: { name: "Draw & Guess", desc: "Pick 1 of 3 secret things, draw it, everyone races to type what it is." },
-  house: { name: "House Vote", desc: "Rank four real houses best to worst. Best taste wins." },
+  house: { name: "House Vote", desc: "Rank three real houses best to worst. Best taste wins." },
   mostlikely: { name: "Most Likely", desc: "Vote for the player most likely to…" },
   restaurant: { name: "Restaurant Vote", desc: "Rank four rival restaurants best to worst." },
   wyr: { name: "Would You Rather", desc: "Two awful options. Pick one. Majority scores." },
@@ -362,7 +362,7 @@ function nextRound(room) {
       setTimer(room, T(20), () => dgPick(room, 0)); // auto-pick if drawer stalls
       break; }
     case "house": {
-      g.items = g.deck.splice(0, 4); if (g.items.length < 4) { g.deck = shuffle(houses); g.items = g.deck.splice(0, 4); }
+      g.items = g.deck.splice(0, 3); if (g.items.length < 3) { g.deck = shuffle(houses); g.items = g.deck.splice(0, 3); }
       g.rankings = {}; room.phase = "rank"; setTimer(room, T(60), () => rankingReveal(room)); break; }
     case "restaurant": {
       const set = g.deck[(g.round - 1) % g.deck.length];
@@ -887,7 +887,7 @@ io.on("connection", (socket) => {
         return; // private feedback only; wrong guesses never broadcast
       }
       case "ranking":
-        if ((room.mode === "house" || room.mode === "restaurant") && room.phase === "rank" && Array.isArray(value) && value.length === 4) {
+        if ((room.mode === "house" || room.mode === "restaurant") && room.phase === "rank" && Array.isArray(value) && value.length === g.items.length) {
           g.rankings[id] = value; if (allAnswered(room, g.rankings)) { clearTimer(room); return rankingReveal(room); } }
         break;
       case "nextVote":

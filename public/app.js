@@ -82,7 +82,7 @@ const HOW = {
   faker: "Spot the Faker. Everyone gets a prompt except one faker, who only sees the category. Answer, then accuse who you think is faking. If caught, the faker can steal the win by guessing the real prompt.",
   drawing: "Drawing Battle. Draw the prompt on your phone. Then caption somebody else's drawing. Designs battle head to head. Vote for the best shirt. Last design standing is champion.",
   drawguess: "Draw and Guess. The drawer secretly picks one of three things nobody else can see, then draws it. Everyone else watches, then gets a timed race to type what it is. You get blanks showing how many letters, with one letter revealed in its spot. Faster correct guesses score more, and the drawer scores for every person who gets it. Everyone draws once.",
-  house: "House Vote. Four houses. Rank them first to fourth, best to worst, like you actually have to live there. Closest to the group consensus wins best taste.",
+  house: "House Vote. Three houses. Rank them first to third, best to worst, like you actually have to live there. Closest to the group consensus wins best taste.",
   mostlikely: "Most Likely. Read the prompt and vote for the player it fits best. Yes, you can vote for yourself. The majority pick scores.",
   restaurant: "Restaurant Vote. Four rival restaurants. Rank them first to fourth, best to worst. Closest to the group consensus wins best taste.",
   wyr: "Would You Rather. Two options, both rough. Pick one. Majority scores, a lone wolf scores triple, unanimous gets a bonus.",
@@ -350,7 +350,7 @@ function render() {
               : `<div class="house-name" style="font-size:1.3rem">${esc(it.style)}</div><div>${esc(it.blurb)}</div>`}
             </div></button>`; }).join("")}</div>`;
         if (!tv) h += local.submitted.rank ? waiting("Ranking locked in!") :
-          `<div class="row"><button id="clearRank">Clear</button><button class="primary" id="submitRank" ${local.ranking.length < 4 ? "disabled" : ""}>Lock in ranking (${local.ranking.length}/4)</button></div>`;
+          `<div class="row"><button id="clearRank">Clear</button><button class="primary" id="submitRank" ${local.ranking.length < g.items.length ? "disabled" : ""}>Lock in ranking (${local.ranking.length}/${g.items.length})</button></div>`;
       }
       if (S.phase === "reveal" && g.consensus) {
         h += g.consensus.map((c, i) => `<div class="card">
@@ -413,7 +413,7 @@ function bindGame() {
   on("[data-rank]", el => {
     if (S.isTV || local.submitted.rank) return;
     const id = el.dataset.rank; const i = local.ranking.indexOf(id);
-    if (i >= 0) local.ranking.splice(i, 1); else if (local.ranking.length < 4) local.ranking.push(id);
+    if (i >= 0) local.ranking.splice(i, 1); else if (local.ranking.length < S.game.items.length) local.ranking.push(id);
     render();
   });
   const cr = document.getElementById("clearRank"); if (cr) cr.onclick = () => { local.ranking = []; render(); };
