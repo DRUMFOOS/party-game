@@ -49,8 +49,8 @@ const FAST = process.env.FAST === "1";
 const T = (sec) => (FAST ? Math.min(sec, 3) : sec) * 1000;
 
 const MODES = {
-  funniest: { name: "Funniest Answer", desc: "Write the funniest answer, vote for your favorite." },
   trivia: { name: "Trivia Danger", desc: "General random trivia — wrong answers mean danger & ghosts." },
+  funniest: { name: "Funniest Answer", desc: "Write the funniest answer, vote for your favorite." },
   trivia_sw: { name: "Star Wars Trivia", desc: "All Star Wars. Wrong answers mean danger & ghosts." },
   trivia_hp: { name: "Harry Potter Trivia", desc: "All Harry Potter. Wrong answers mean danger & ghosts." },
   trivia_shit: { name: "Know You're Shit", desc: "Things a good person would know. Miss and get shamed. Die and get extra shamed." },
@@ -82,7 +82,7 @@ function newRoom(hostSocket, name, hostToken) {
   const room = {
     code: makeCode(), hostId: hostSocket.id, hostToken: cleanToken(hostToken) || crypto.randomUUID(),
     players: new Map(), tvs: new Set(),
-    mode: "funniest", phase: "lobby", game: null, timer: null, deadline: null,
+    mode: "trivia", phase: "lobby", game: null, timer: null, deadline: null,
     timerFn: null, timerRemaining: null, paused: false, cleanupTimer: null,
     options: { rounds: 5, storyMode: "solo", guessTime: 40 }, isPublic: true,
   };

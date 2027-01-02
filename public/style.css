@@ -147,3 +147,8 @@ body.tv .mode-card .micon{font-size:3.4rem}
 body.tv .mode-card{min-height:118px}
 body.tv .mode-card .micon{flex-basis:3.4rem;width:3.4rem;height:3.4rem}
 body.tv .mode-card .micon svg{width:3.4rem;height:3.4rem}
+
+/* Realistic mode images in picker tiles */
+.mode-card .micon .mimg{width:2.4rem;height:2.4rem;object-fit:cover;border-radius:10px;display:block}
+body.tv .mode-card .micon .mimg{width:3.4rem;height:3.4rem;border-radius:14px}
+.mode-desc .mimg{width:1.6em;height:1.6em;object-fit:cover;border-radius:6px;vertical-align:-0.55em}
