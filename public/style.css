@@ -152,3 +152,9 @@ body.tv .mode-card .micon svg{width:3.4rem;height:3.4rem}
 .mode-card .micon .mimg{width:2.4rem;height:2.4rem;object-fit:contain;display:block}
 body.tv .mode-card .micon .mimg{width:3.4rem;height:3.4rem}
 .mode-desc .mimg{width:1.6em;height:1.6em;object-fit:contain;vertical-align:-0.55em}
+
+/* Selected game: a little brighter, not bright white (Kevin 2027-01-02).
+   Unselected #262626 -> selected #404040, white text stays, white border + check. */
+.mode-card.selected{background:#404040;color:#ffffff;border-color:#ffffff;outline:2px solid #9a9a9a}
+.mode-card.selected .mname{color:#ffffff}
+.mode-card.selected .mdesc{color:#ffffff}
