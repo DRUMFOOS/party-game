@@ -212,6 +212,9 @@ function publicGame(room, forId) {
     case "house": case "restaurant": return { ...base, items: g.items,
       category: g.category || null, rankedCount: Object.keys(g.rankings).length,
       consensus: room.phase === "reveal" ? g.consensus : null, roundPts: g.roundPts,
+      nextVotes: Object.keys(g.nextVotes || {}).length,
+      nextNeeded: Math.floor(alivePlayers(room).length / 2) + 1,
+      myNextVote: !!(g.nextVotes && me && g.nextVotes[me]),
       taste: room.phase === "final" ? g.taste : null };
     case "mostlikely": return { ...base, prompt: g.prompt, votedCount: Object.keys(g.votes).length,
       tally: room.phase === "reveal" ? Object.entries(g.tally).map(([id, n]) => ({ name: nameOf(room, id), votes: n })).sort((a, b) => b.votes - a.votes) : null,
@@ -543,7 +546,10 @@ function rankingReveal(room) {
     addScore(room, pid, pts, g.roundPts);
     g.tastePts[pid] = (g.tastePts[pid] || 0) + pts;
   }
-  revealThenNext(room, 10000);
+  g.nextVotes = {};
+  // House Vote: a full minute to look at the houses/results. Host can
+  // advance anytime (Skip/next); a majority vote also moves on early.
+  revealThenNext(room, room.mode === "house" ? 60000 : 10000);
 }
 function mostLikelyReveal(room) {
   const g = room.game; g.tally = {};
@@ -883,6 +889,15 @@ io.on("connection", (socket) => {
       case "ranking":
         if ((room.mode === "house" || room.mode === "restaurant") && room.phase === "rank" && Array.isArray(value) && value.length === 4) {
           g.rankings[id] = value; if (allAnswered(room, g.rankings)) { clearTimer(room); return rankingReveal(room); } }
+        break;
+      case "nextVote":
+        if (room.mode === "house" && room.phase === "reveal") {
+          g.nextVotes = g.nextVotes || {};
+          g.nextVotes[id] = true;
+          const needed = Math.floor(alivePlayers(room).length / 2) + 1;
+          const votes = alivePlayers(room).filter(p => g.nextVotes[p.id]).length;
+          if (votes >= needed) { clearTimer(room); return nextRound(room); }
+        }
         break;
       case "votePlayer":
         if (room.mode === "mostlikely" && room.phase === "vote") { g.votes[id] = value;

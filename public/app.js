@@ -118,7 +118,7 @@ socket.on("state", (state) => {
   if (S.mode === "drawguess" && S.game && S.game.amDrawer && local.dgStrokes.length === 0 && S.game.strokes) local.dgStrokes = S.game.strokes;
   render();
 });
-setInterval(() => { const el = document.getElementById("timer"); if (el && S && S.game && S.game.deadline) { const s = Math.max(0, Math.round((S.game.deadline - Date.now()) / 1000)); el.textContent = s + "s"; } }, 500);
+setInterval(() => { if (S && S.game && S.game.deadline) { const s = Math.max(0, Math.round((S.game.deadline - Date.now()) / 1000)); const el = document.getElementById("timer"); if (el) el.textContent = s + "s"; const el2 = document.getElementById("timer2"); if (el2) el2.textContent = s + "s"; } }, 500);
 
 // Draw & Guess live strokes + private guess feedback (no full re-render,
 // so canvases and typed guesses are never wiped mid-round).
@@ -352,10 +352,15 @@ function render() {
         if (!tv) h += local.submitted.rank ? waiting("Ranking locked in!") :
           `<div class="row"><button id="clearRank">Clear</button><button class="primary" id="submitRank" ${local.ranking.length < 4 ? "disabled" : ""}>Lock in ranking (${local.ranking.length}/4)</button></div>`;
       }
-      if (S.phase === "reveal" && g.consensus) h += g.consensus.map((c, i) => `<div class="card">
+      if (S.phase === "reveal" && g.consensus) {
+        h += g.consensus.map((c, i) => `<div class="card">
         ${c.item.img ? `<img class="design-img" style="height:240px;object-fit:cover" src="${c.item.img}">` : ""}
         <p class="prompt">#${i + 1} ${esc(c.item.style)}</p>
         <p class="muted">Average rank ${c.avgRank} · ${c.ranks.map(r => esc(r.name) + ": #" + r.rank).join(" · ")}</p></div>`).join("") + scoreboardHtml();
+        if (S.mode === "house") h += `<div class="card"><p class="prompt">Next round in <span id="timer2"></span></p>
+          <p class="muted">Host can move on anytime, or a majority vote (${g.nextVotes || 0}/${g.nextNeeded || 1}) moves on early.</p>
+          ${tv ? "" : `<button id="nextVote" class="${g.myNextVote ? "selected" : "primary"}" ${g.myNextVote ? "disabled" : ""}>${g.myNextVote ? "✓ SELECTED — voted for next round" : "Vote: next round"}</button>`}</div>`;
+      }
       break;
     case "mostlikely":
       h += `<div class="card"><p class="prompt">${esc(g.prompt)}</p></div>`;
@@ -413,6 +418,7 @@ function bindGame() {
   });
   const cr = document.getElementById("clearRank"); if (cr) cr.onclick = () => { local.ranking = []; render(); };
   const sr = document.getElementById("submitRank"); if (sr) sr.onclick = () => { act("ranking", local.ranking); local.submitted.rank = 1; render(); };
+  const nv = document.getElementById("nextVote"); if (nv) nv.onclick = () => act("nextVote");
   const cap = document.getElementById("submitCap");
   if (cap) cap.onclick = () => { act("caption", document.getElementById("cap").value); local.submitted.caption = 1; render(); };
   // Draw & Guess bindings
