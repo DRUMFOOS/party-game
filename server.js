@@ -228,6 +228,7 @@ function publicGame(room, forId) {
       taste: room.phase === "final" ? g.taste : null };
     case "mostlikely": return { ...base, prompt: g.prompt, votedCount: Object.keys(g.votes).length,
       tally: room.phase === "reveal" ? Object.entries(g.tally).map(([id, n]) => ({ name: nameOf(room, id), votes: n })).sort((a, b) => b.votes - a.votes) : null,
+      voteList: room.phase === "reveal" ? Object.entries(g.votes).map(([voter, target]) => ({ voter: nameOf(room, voter), target: nameOf(room, target) })) : [],
       roundPts: g.roundPts };
     case "wyr": return { ...base, a: g.item.a, b: g.item.b, votedCount: Object.keys(g.votes).length,
       split: room.phase === "reveal" ? g.split : null, roundPts: g.roundPts };

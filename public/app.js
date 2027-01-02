@@ -372,7 +372,9 @@ function render() {
       if (S.phase === "vote") h += tv ? waiting(`${g.votedCount} voted`) :
         local.submitted.vote ? waiting("Vote locked in!") :
         S.players.filter(p => p.connected).map(p => `<button class="choice" data-player="${p.id}">${esc(p.name)}</button>`).join("");
-      if (S.phase === "reveal") h += `<div class="card">${(g.tally || []).map(t => `<p class="prompt">${esc(t.name)} — ${t.votes} vote${t.votes === 1 ? "" : "s"}</p>`).join("")}</div>` + scoreboardHtml();
+      if (S.phase === "reveal") h += `<div class="card">${(g.tally || []).map(t => `<p class="prompt">${esc(t.name)} — ${t.votes} vote${t.votes === 1 ? "" : "s"}</p>`).join("")}
+        <p class="muted">Who voted for who:</p>
+        ${(g.voteList || []).map(v => `<p class="prompt">${esc(v.voter)} → ${esc(v.target)}</p>`).join("")}</div>` + scoreboardHtml();
       break;
     case "wyr":
       if (S.phase === "vote") h += `<div class="wyr-grid">
