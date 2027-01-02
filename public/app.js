@@ -199,7 +199,8 @@ function renderHome() {
   if (fg) fg.onclick = () => { lsDel("pg_session"); homeNotice = ""; renderHome(); };
 }
 function playersHtml() {
-  return `<div class="players">${S.players.map(p => `<span class="chip ${p.isHost ? "host" : ""} ${p.connected ? "" : "off"}">${p.isHost ? "👑 " : ""}${esc(p.name)}</span>`).join("")}</div>`;
+  const showReady = S.phase === "lobby" || S.phase === "final";
+  return `<div class="players">${S.players.map(p => `<span class="chip ${p.isHost ? "host" : ""} ${p.connected ? "" : "off"}">${p.isHost ? "👑 " : ""}${esc(p.name)}${showReady ? (p.ready ? " ✅" : " ⏳") : ""}</span>`).join("")}</div>`;
 }
 function scoreboardHtml(title) {
   const rp = (S.game && S.game.roundPts) || {};
@@ -480,6 +481,19 @@ function bindGame() {
     document.getElementById("submitDraw").onclick = () => { act("drawing", canvas.toDataURL("image/png")); local.submitted.draw = 1; render(); };
   }
 }
+function readyHtml() {
+  if (S.isTV) return "";
+  const me = S.players.find(p => p.id === S.myId);
+  const readyCount = S.players.filter(p => p.connected && p.ready).length;
+  const total = S.players.filter(p => p.connected).length;
+  return `<button class="${me && me.ready ? "" : "primary"}" id="readyBtn">${me && me.ready ? "✅ You're ready (tap to un-ready)" : "🙋 I'm ready"}</button>
+    <p class="muted">${readyCount}/${total} ready${readyCount === total && total ? " — everyone is ready!" : " — game starts when everyone is ready"}</p>`;
+}
+function bindReady() {
+  const b = document.getElementById("readyBtn");
+  if (b) b.onclick = () => { const me = S.players.find(p => p.id === S.myId); socket.emit("ready", { ready: !(me && me.ready) }); };
+}
+function allReady() { const ps = S.players.filter(p => p.connected); return ps.length > 0 && ps.every(p => p.ready); }
 function renderLobby() {
   const tv = S.isTV;
   app.innerHTML = `${header()}
@@ -498,9 +512,10 @@ function renderLobby() {
       ${S.mode === "story" ? `<label class="muted">Story mode</label>
       <select id="storyMode"><option value="solo" ${S.options.storyMode === "solo" ? "selected" : ""}>Solo — everyone for themselves</option>
       <option value="team" ${S.options.storyMode === "team" ? "selected" : ""}>Team — vote together, shared health</option></select>` : ""}
-      <button class="primary" id="start">▶ Start ${esc(S.modes[S.mode].name)}</button>` : ""}
+      <button class="primary" id="start" ${allReady() ? "" : "disabled"}>▶ Start ${esc(S.modes[S.mode].name)}${allReady() ? "" : " (waiting for everyone to be ready)"}</button>` : ""}
+    ${readyHtml()}
     </div>${tv ? "" : ""}`;
-  bindHeader();
+  bindHeader(); bindReady();
   document.querySelectorAll("[data-mode]").forEach(el => el.onclick = () => {
     if (!socket.connected) { toast("Reconnecting… tap again in a second."); return; }
     document.querySelectorAll("[data-mode]").forEach(x => x.classList.remove("selected"));
@@ -526,8 +541,10 @@ function renderFinal() {
     ${g.taste.map((t, i) => `<tr><td>${i === 0 ? "👑 Best taste: " : i === g.taste.length - 1 ? "🤢 Worst taste: " : (i + 1) + ". "}${esc(t.name)}</td><td class="pts">${t.pts}</td></tr>`).join("")}</table></div>`;
   if (g && g.winners) extra = `<div class="card"><h2>🏆 Survivors</h2>${g.winners.map(w => `<p class="prompt">${esc(w)}</p>`).join("")}</div>`;
   app.innerHTML = `${header()}<h1>🏆 Final scores</h1>${extra}${scoreboardHtml("Final scoreboard")}
-    ${S.isHost ? `<button class="primary" id="rematch">Rematch</button><button id="lobby2">Back to lobby / change game</button>` : `<p class="muted">Waiting for host…</p>`}`;
-  bindHeader();
+    ${playersHtml()}
+    ${S.isHost ? `<button class="primary" id="rematch" ${allReady() ? "" : "disabled"}>Rematch${allReady() ? "" : " (waiting for everyone to be ready)"}</button><button id="lobby2">Back to lobby / change game</button>` : `<p class="muted">Waiting for host…</p>`}
+    ${readyHtml()}`;
+  bindHeader(); bindReady();
   const r = document.getElementById("rematch"), l = document.getElementById("lobby2");
   if (r) r.onclick = () => socket.emit("startGame");
   if (l) l.onclick = () => socket.emit("backToLobby");

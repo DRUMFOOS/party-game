@@ -69,7 +69,7 @@ function newRoom(hostSocket, name, hostToken) {
   rooms.set(room.code, room);
   return room;
 }
-const playerList = (room) => [...room.players.values()].map(p => ({ id: p.id, name: p.name, score: p.score, connected: p.connected, isHost: p.id === room.hostId }));
+const playerList = (room) => [...room.players.values()].map(p => ({ id: p.id, name: p.name, score: p.score, connected: p.connected, ready: !!p.ready, isHost: p.id === room.hostId }));
 const alivePlayers = (room) => [...room.players.values()].filter(p => p.connected);
 
 const hostAway = (room) => { const h = room.players.get(room.hostId); return !h || !h.connected; };
@@ -176,6 +176,7 @@ function publicGame(room, forId) {
       dangerChoices: g.dangerChoices || [],
       dangerCorrectIndex: room.phase === "reveal" && g.dangerQ ? g.dangerCorrectIndex : null,
       myDangerAnswer: g.dangerAnswers && g.dangerAnswers[me] !== undefined ? g.dangerAnswers[me] : null,
+
       dangerResults: room.phase === "reveal" && g.dangerResults ? g.dangerResults : [],
       roundPts: g.roundPts,
       results: room.phase === "reveal" ? Object.entries(g.answers).map(([id, a]) => ({ name: nameOf(room, id), correct: a.choice === g.correctIndex, ghost: g.ghosts.has(id) })) : [] };
@@ -323,6 +324,7 @@ function startGame(room) {
 
 function endGame(room) {
   clearTimer(room);
+  for (const p of room.players.values()) p.ready = false;
   room.phase = "final";
   const g = room.game;
   if ((room.mode === "house" || room.mode === "restaurant") && g.tastePts) {
@@ -330,7 +332,7 @@ function endGame(room) {
   }
   broadcast(room);
 }
-function toLobby(room) { clearTimer(room); room.phase = "lobby"; room.game = null; broadcast(room); }
+function toLobby(room) { clearTimer(room); room.phase = "lobby"; room.game = null; for (const p of room.players.values()) p.ready = false; broadcast(room); }
 
 function nextRound(room) {
   const g = room.game;
@@ -429,8 +431,8 @@ function triviaReveal(room) {
   }
   for (const p of alivePlayers(room)) if (!g.answers[p.id] && !g.ghosts.has(p.id)) g.danger.add(p.id);
   if (g.danger.size > 0 && g.round < g.totalRounds) {
-    // No doors: wrong answerers face an incredibly difficult question.
-    // Answer it correctly to live; wrong or silent = ghost.
+    // Everyone who got it wrong faces an incredibly difficult death
+    // question. Answer correctly to live; wrong or silent = ghost.
     g.dangerQ = g.hardBank[g.hardIdx++ % g.hardBank.length];
     const idx = shuffle([0, 1, 2, 3]);
     g.dangerChoices = idx.map(i => g.dangerQ.a[i]); g.dangerCorrectIndex = idx.indexOf(0);
@@ -784,7 +786,17 @@ io.on("connection", (socket) => {
   };
   socket.on("setMode", hostOnly(({ mode }) => { if (MODES[mode]) { room.mode = mode; broadcast(room); } }));
   socket.on("setOptions", hostOnly((opts) => { Object.assign(room.options, opts || {}); broadcast(room); }));
-  socket.on("startGame", hostOnly(() => { if (alivePlayers(room).length >= 1) startGame(room); }));
+  socket.on("startGame", hostOnly(() => {
+    const ps = alivePlayers(room);
+    if (ps.length >= 1 && ps.every(p => p.ready)) startGame(room);
+    else socket.emit("errorMsg", "Everyone has to tap Ready first.");
+  }));
+  socket.on("ready", (data) => {
+    const p = room.players.get(socket.id); if (!p) return;
+    if (room.phase !== "lobby" && room.phase !== "final") return;
+    p.ready = data && data.ready !== undefined ? !!data.ready : !p.ready;
+    broadcast(room);
+  });
   socket.on("backToLobby", hostOnly(() => toLobby(room)));
   socket.on("advance", hostOnly(() => { // host skip: fire current timer now
     if (!room.game) return;
