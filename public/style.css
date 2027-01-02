@@ -126,3 +126,10 @@ table.answers td,table.answers th{padding:5px 8px}
 .mode-desc{text-align:center;margin:10px 0 2px}
 body.tv .mode-card .mname{font-size:1.6rem}
 body.tv .mode-card .micon{font-size:2.4rem}
+
+.mode-card{min-height:76px;padding:14px 12px}
+.mode-card .mname{font-size:1.05rem;gap:12px}
+.mode-card .micon{font-size:2.4rem;display:inline-flex;flex:none}
+.mode-card .micon svg{width:1em;height:1em;display:block;shape-rendering:geometricPrecision}
+.mode-desc svg{width:1.4em;height:1.4em;vertical-align:-0.35em}
+body.tv .mode-card .micon{font-size:3.4rem}
