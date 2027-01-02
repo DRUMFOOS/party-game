@@ -111,6 +111,17 @@ socket.on("errorMsg", (msg) => {
   if (!S) { homeNotice = msg; renderHome(); } // re-enable buttons, keep the message visible
 });
 socket.on("leftRoom", () => { S = null; document.body.classList.remove("tv"); connBanner(null); renderHome(); });
+socket.on("publicRooms", (list) => {
+  const el = document.getElementById("publicRooms"); if (!el || S) return;
+  if (!list.length) { el.innerHTML = `<p class="muted">No open lobbies right now — create a room and it'll show up here.</p>`; return; }
+  el.innerHTML = list.map(r => `<button class="choice" data-join-public="${esc(r.code)}">👑 ${esc(r.host)}'s lobby · ${r.players} player${r.players === 1 ? "" : "s"} · ${esc(r.mode)}${r.phase !== "lobby" ? " (in game)" : ""} — tap to join</button>`).join("");
+  el.querySelectorAll("[data-join-public]").forEach(b => b.onclick = () => {
+    const n = document.getElementById("name").value.trim();
+    if (!n) return toast("Enter your name first.");
+    lsSet("pg_name", n);
+    socket.emit("joinRoom", { name: n, code: b.dataset.joinPublic, hostToken: hostToken() });
+  });
+});
 socket.on("state", (state) => {
   const prevPhase = S && S.phase, prevRound = S && S.game && S.game.round;
   S = state;
@@ -178,7 +189,8 @@ function renderHome() {
   <div class="card"><h2>Your name</h2>
     <input type="text" id="name" placeholder="Name" value="${esc(savedName)}" maxlength="20">
     <button class="primary" id="create">Create room (host)</button></div>
-  <div class="card"><h2>Join a room</h2>
+  <div class="card"><h2>Open lobbies</h2><div id="publicRooms"><p class="muted">Looking for open lobbies…</p></div></div>
+  <div class="card"><h2>Join with a code</h2>
     <input type="text" id="code" class="code" placeholder="CODE" maxlength="4" value="${esc(savedCode)}">
     <button id="join">Join game</button>
     <button id="reclaim">👑 Rejoin as host</button>
@@ -204,6 +216,9 @@ function renderHome() {
     if (!guard(e.target, "Rejoining…")) return;
     socket.emit("rejoin", { name: sess.name || name(), code: sess.code, isTV: sess.isTV, wasHost: sess.isHost, hostToken: hostToken() });
   };
+  const loadPublic = () => socket.emit("listRooms");
+  loadPublic();
+  const pubTimer = setInterval(() => { if (!S && document.getElementById("publicRooms")) loadPublic(); else clearInterval(pubTimer); }, 5000);
   const fg = document.getElementById("forgetSaved");
   if (fg) fg.onclick = () => { lsDel("pg_session"); homeNotice = ""; renderHome(); };
 }
@@ -573,7 +588,8 @@ function renderLobby() {
   const tv = S.isTV;
   app.innerHTML = `${header()}
     <div class="card"><p class="muted">Friends join on their phones with this code:</p>
-    <div class="big-code">${S.code}</div>${playersHtml()}</div>
+    <div class="big-code">${S.code}</div>${playersHtml()}
+    ${S.isHost ? `<button id="togglePublic">${S.isPublic ? "🌐 Public lobby — listed for anyone to join. Tap to make private" : "🔒 Private lobby — code only. Tap to make public"}</button>` : `<p class="muted">${S.isPublic ? "🌐 Public lobby" : "🔒 Private lobby"}</p>`}</div>
     <div class="card"><h2>${S.isHost ? "Pick a game" : "Host is picking a game…"}</h2>
     <div class="mode-grid">${Object.entries(S.modes).map(([key, m]) => `
       <button class="mode-card ${S.mode === key ? "selected" : ""}" data-mode="${key}" ${S.isHost ? "" : "disabled"}>
@@ -592,6 +608,7 @@ function renderLobby() {
     ${readyHtml()}
     </div>${tv ? "" : ""}`;
   bindHeader(); bindReady();
+  const tp = document.getElementById("togglePublic"); if (tp) tp.onclick = () => socket.emit("setPublic", { isPublic: !S.isPublic });
   document.querySelectorAll("[data-mode]").forEach(el => el.onclick = () => {
     if (!socket.connected) { toast("Reconnecting… tap again in a second."); return; }
     document.querySelectorAll("[data-mode]").forEach(x => x.classList.remove("selected"));
@@ -625,6 +642,7 @@ function renderFinal() {
     ${S.isHost ? `<button class="primary" id="rematch" ${allReady() ? "" : "disabled"}>Rematch${allReady() ? "" : " (waiting for everyone to be ready)"}</button>${allReady() ? "" : `<button id="forceRematch">Force rematch anyway</button>`}<button id="lobby2">Back to lobby / change game</button>` : `<p class="muted">Waiting for host…</p>`}
     ${readyHtml()}`;
   bindHeader(); bindReady();
+  const tp = document.getElementById("togglePublic"); if (tp) tp.onclick = () => socket.emit("setPublic", { isPublic: !S.isPublic });
   const r = document.getElementById("rematch"), l = document.getElementById("lobby2");
   if (r) r.onclick = () => socket.emit("startGame", { force: false });
   const fr = document.getElementById("forceRematch");

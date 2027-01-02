@@ -41,6 +41,8 @@ app.get("/game", (req, res) => res.redirect(301, "/party-game"));
 app.use(express.static(path.join(__dirname, "public"), {
   setHeaders: (res, file) => { if (/\.(html|js|css)$/.test(file)) res.setHeader("Cache-Control", "no-cache"); },
 }));
+app.get("/robots.txt", (req, res) => res.type("text/plain").send("User-agent: *\nAllow: /\nSitemap: https://drumfoos.onrender.com/sitemap.xml\n"));
+app.get("/sitemap.xml", (req, res) => res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/music", "/studio", "/party-game"].map(u => `<url><loc>https://drumfoos.onrender.com${u}</loc></url>`).join("")}</urlset>`));
 app.get("/health", (req, res) => res.json({ ok: true, rooms: rooms.size }));
 
 const FAST = process.env.FAST === "1";
@@ -82,7 +84,7 @@ function newRoom(hostSocket, name, hostToken) {
     players: new Map(), tvs: new Set(),
     mode: "funniest", phase: "lobby", game: null, timer: null, deadline: null,
     timerFn: null, timerRemaining: null, paused: false, cleanupTimer: null,
-    options: { rounds: 5, storyMode: "solo", guessTime: 40 },
+    options: { rounds: 5, storyMode: "solo", guessTime: 40 }, isPublic: true,
   };
   room.players.set(hostSocket.id, { id: hostSocket.id, name, score: 0, connected: true });
   rooms.set(room.code, room);
@@ -303,7 +305,7 @@ function broadcast(room) {
   for (const p of room.players.values()) {
     io.to(p.id).emit("state", {
       code: room.code, isHost: p.id === room.hostId, myId: p.id, mode: room.mode,
-      hostConnected: !hostAway(room), paused: !!room.paused,
+      hostConnected: !hostAway(room), paused: !!room.paused, isPublic: !!room.isPublic,
       phase: room.phase, players: playerList(room), modes: MODES, options: room.options,
       game: publicGame(room, p.id), scoreboard: scoreboard(room),
     });
@@ -311,7 +313,7 @@ function broadcast(room) {
   for (const tvId of room.tvs) {
     io.to(tvId).emit("state", {
       code: room.code, isTV: true, mode: room.mode, phase: room.phase,
-      hostConnected: !hostAway(room), paused: !!room.paused,
+      hostConnected: !hostAway(room), paused: !!room.paused, isPublic: !!room.isPublic,
       players: playerList(room), modes: MODES, options: room.options,
       game: publicGame(room, null), scoreboard: scoreboard(room),
     });
@@ -856,6 +858,14 @@ io.on("connection", (socket) => {
   let room = null;
   const err = (m) => socket.emit("errorMsg", m);
 
+  socket.on("listRooms", () => {
+    const list = [...rooms.values()]
+      .filter(r => r.isPublic && [...r.players.values()].some(p => p.connected))
+      .slice(0, 10)
+      .map(r => ({ code: r.code, host: nameOf(r, r.hostId), players: [...r.players.values()].filter(p => p.connected).length,
+        mode: MODES[r.mode] ? MODES[r.mode].name : r.mode, phase: r.phase }));
+    socket.emit("publicRooms", list);
+  });
   socket.on("createRoom", ({ name, hostToken }) => {
     if (!name || !name.trim()) return err("Enter your name first.");
     if (room) { room.players.delete(socket.id); room.tvs.delete(socket.id); socket.leave(room.code); }
@@ -983,6 +993,7 @@ io.on("connection", (socket) => {
     if (socket.id !== room.hostId) return err("Only the host can do that. If you are the host, refresh the page to rejoin as host.");
     fn(...args);
   };
+  socket.on("setPublic", hostOnly(({ isPublic }) => { room.isPublic = !!isPublic; broadcast(room); }));
   socket.on("setMode", hostOnly(({ mode }) => { if (MODES[mode]) { room.mode = mode; broadcast(room); } }));
   socket.on("setOptions", hostOnly((opts) => { Object.assign(room.options, opts || {}); broadcast(room); }));
   socket.on("startGame", hostOnly((data) => {
