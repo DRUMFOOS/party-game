@@ -62,7 +62,7 @@ const MODES = {
   restaurant: { name: "HUNGRY 4", desc: "Three familiar places. Pick the best and the worst." },
   brand: { name: "Brand Battle", desc: "Three brands, same food. Pick the best and the worst." },
   wyr: { name: "Would You Rather", desc: "Two awful options. Pick one. Majority scores." },
-  story: { name: "Story Survival", desc: "Survive the story. Choices wound, curse, or kill." },
+  story: { name: "Story Survival", desc: "Hear the intro, survive the story. 3 drumsticks — wrong choices break them." },
   redflags: { name: "Red Flags", desc: "Red or green — or pick the red flag you would rather deal with." },
   knowme: { name: "Know Me?", desc: "Prove you know each other. 10 questions per person, 4 hearts. Wrong guesses cost a heart." },
 };
@@ -275,10 +275,13 @@ function publicGame(room, forId) {
       fillAnswers: room.phase === "judge" ? Object.entries(g.guesses).map(([id, w]) => ({ id, name: nameOf(room, id), word: String(w) })) : [],
       friendRanks: room.phase === "final" ? g.friendRanks : null,
       roundPts: g.roundPts };
-    case "story": return { ...base, title: g.adventure.title, intro: g.round === 0 ? g.adventure.intro : null,
-      scenario: g.scenario ? g.scenario.text : null,
-      options: g.scenario ? g.scenario.options.map((o, i) => ({ text: o.text, locked: isLocked(room, me, o), requires: o.requires || null })) : [],
-      storyMode: g.storyMode, votedCount: Object.keys(g.picks).length,
+    case "story": return { ...base, title: g.adventure.title,
+      intro: room.phase === "intro" ? g.adventure.intro : null,
+      scenario: room.phase === "intro" ? null : (g.scenario ? g.scenario.text : null),
+      options: room.phase === "intro" ? [] : (g.presented || []).map(o => ({ text: o.text, locked: isLocked(room, me, o), requires: o.requires || null })),
+      storyMode: g.storyMode, votedCount: Object.keys(g.picks || {}).length,
+      myTeam: g.teamOf && me ? (g.teamOf[me] || null) : null,
+      teams: storyTeams(room),
       outcome: room.phase === "reveal" ? g.outcome : null,
       party: storyParty(room), winners: room.phase === "final" ? g.winners : null, roundPts: g.roundPts };
   }
@@ -287,18 +290,61 @@ function publicGame(room, forId) {
 function nameOf(room, id) { const p = room.players.get(id); return p ? p.name : "???"; }
 function designView(room, d) { return { img: d.img, caption: d.caption, drawer: nameOf(room, d.drawerId), captioner: nameOf(room, d.captionerId) }; }
 function matchupView(room, m) { return { left: designView(room, m.left), right: designView(room, m.right) }; }
+const STORY_STICKS = 3; // 3 drumsticks; a lost one is a broken drumstick
+const newStoryState = () => ({ sticks: STORY_STICKS, effects: [], correct: 0 });
 function isLocked(room, playerId, opt) {
-  if (!opt.requires) return false;
+  if (!opt.requires || !playerId) return false;
   const g = room.game;
-  const holder = g.storyMode === "team" ? g.partyState : g.playerState[playerId];
+  const holder = g.storyMode === "teams" ? g.teamState[g.teamOf[playerId]] : g.playerState[playerId];
   if (!holder) return false;
   return !holder.effects.some(e => e.label === opt.requires);
 }
+function storyTeams(room) {
+  const g = room.game;
+  if (!g || g.storyMode !== "teams") return [];
+  return [1, 2].map(t => {
+    const st = g.teamState[t] || newStoryState();
+    const members = [...room.players.values()].filter(p => g.teamOf[p.id] === t).map(p => p.name);
+    return { team: t, name: "Team " + t, members, sticks: Math.max(0, st.sticks), maxSticks: STORY_STICKS,
+      broken: STORY_STICKS - Math.max(0, st.sticks), dead: st.sticks <= 0, correct: st.correct,
+      effects: st.effects.map(e => e.label) };
+  });
+}
 function storyParty(room) {
   const g = room.game;
-  if (g.storyMode === "team") return [{ name: "The Party", health: g.partyState.health, dead: g.partyState.health <= 0, effects: g.partyState.effects.map(e => e.label) }];
-  return alivePlayers(room).map(p => { const s = g.playerState[p.id] || { health: 4, effects: [] };
-    return { name: p.name, health: Math.max(0, s.health), dead: s.health <= 0, effects: s.effects.map(e => e.label) }; });
+  if (g.storyMode === "teams") return storyTeams(room).map(t => ({ ...t,
+    name: t.name + (t.members.length ? " — " + t.members.join(", ") : "") }));
+  return alivePlayers(room).map(p => { const st = g.playerState[p.id] || newStoryState();
+    return { name: p.name, sticks: Math.max(0, st.sticks), maxSticks: STORY_STICKS,
+      broken: STORY_STICKS - Math.max(0, st.sticks), dead: st.sticks <= 0, effects: st.effects.map(e => e.label) }; });
+}
+// Present exactly 3 of the 4 written options: always the perfect (grade 3)
+// one — it may grant an item a later scenario requires — plus a grade-2
+// (breaks one drumstick) and a grade-0 (fatal) when available, so stakes
+// stay varied. Fill any gap from what's left. Order shuffled.
+function storyPresentedOptions(scenario) {
+  const opts = scenario.options;
+  const chosen = [];
+  const take = (pred) => { const o = opts.find(x => !chosen.includes(x) && pred(x)); if (o) chosen.push(o); };
+  take(o => o.grade === 3);
+  take(o => o.grade === 2);
+  take(o => o.grade === 0);
+  for (const o of shuffle(opts)) { if (chosen.length >= 3) break; if (!chosen.includes(o)) chosen.push(o); }
+  return shuffle(chosen.slice(0, 3));
+}
+function storyBegin(room) {
+  const g = room.game;
+  if (!g || room.mode !== "story" || room.phase !== "intro") return;
+  if (g.storyMode === "teams") {
+    // Anyone who never picked joins the smaller team (host included).
+    for (const p of room.players.values()) {
+      if (g.teamOf[p.id] === 1 || g.teamOf[p.id] === 2) continue;
+      const n1 = Object.values(g.teamOf).filter(t => t === 1).length;
+      const n2 = Object.values(g.teamOf).filter(t => t === 2).length;
+      g.teamOf[p.id] = n1 <= n2 ? 1 : 2;
+    }
+  }
+  nextRound(room);
 }
 
 function broadcast(room) {
@@ -345,10 +391,13 @@ function startGame(room) {
   if (room.mode === "story") {
     g.adventure = pick(story.adventures);
     g.totalRounds = g.adventure.scenarios.length;
-    g.storyMode = room.options.storyMode || "solo";
-    g.partyState = { health: 4, effects: [], correct: 0 };
+    // "team" (old one-big-team value) now means two teams.
+    g.storyMode = (room.options.storyMode === "teams" || room.options.storyMode === "team") ? "teams" : "solo";
+    g.teamState = { 1: newStoryState(), 2: newStoryState() };
+    g.teamOf = {};
     g.playerState = {};
-    for (const p of room.players.values()) g.playerState[p.id] = { health: 4, effects: [], correct: 0 };
+    g.picks = {}; g.outcome = null; g.scenario = null; g.presented = [];
+    for (const p of room.players.values()) g.playerState[p.id] = newStoryState();
   }
   if (room.mode === "house") { g.deck = shuffle(houses); g.tastePts = {}; }
   if (room.mode === "restaurant") { g.deck = shuffle(hungry4.length ? hungry4 : prompts.restaurants); g.tastePts = {}; }
@@ -377,6 +426,14 @@ function startGame(room) {
     g.mcDeck = shuffle(knowme.mc); g.fillDeck = shuffle(knowme.fill);
     g.hearts = {}; g.diedStage = {};
     for (const p of alivePlayers(room)) g.hearts[p.id] = 4;
+  }
+  if (room.mode === "story") {
+    // Intro first: title + story context (and team picking in teams mode).
+    // Host taps Begin; auto-begin after 60s so nobody is stuck.
+    room.phase = "intro";
+    setTimer(room, T(60), () => storyBegin(room));
+    broadcast(room);
+    return;
   }
   nextRound(room);
 }
@@ -513,7 +570,9 @@ function nextRound(room) {
       else { room.phase = "subject"; setTimer(room, T(30), () => knowmeGuessPhase(room)); }
       break; }
     case "story":
-      g.scenario = g.adventure.scenarios[g.round - 1]; g.picks = {}; g.outcome = null;
+      g.scenario = g.adventure.scenarios[g.round - 1];
+      g.presented = storyPresentedOptions(g.scenario);
+      g.picks = {}; g.outcome = null;
       room.phase = "choose"; setTimer(room, T(60), () => storyResolve(room)); break;
   }
   broadcast(room);
@@ -797,13 +856,15 @@ function wyrReveal(room) {
   revealThenNext(room);
 }
 function applyStoryOutcome(state, opt) {
+  // Drumsticks: perfect keeps all 3; grade 2 breaks 1; grade 1 breaks 2;
+  // grade 0 breaks them all (dead). Heal restores 1, max 3.
   if (opt.grade === 3) state.correct++;
-  else if (opt.grade === 2) state.health -= 1;
-  else if (opt.grade === 1) state.health -= 2;
-  else state.health = 0;
-  if (opt.effect && state.health > 0) {
+  else if (opt.grade === 2) state.sticks -= 1;
+  else if (opt.grade === 1) state.sticks -= 2;
+  else state.sticks = 0;
+  if (opt.effect && state.sticks > 0) {
     const e = opt.effect;
-    if (e.type === "heal") state.health = Math.min(4, state.health + 1);
+    if (e.type === "heal") state.sticks = Math.min(STORY_STICKS, state.sticks + 1);
     else if (!state.effects.some(x => x.label === e.label))
       state.effects.push({ label: e.label, type: e.type, remaining: e.duration == null ? null : e.duration });
   }
@@ -812,42 +873,90 @@ function applyStoryOutcome(state, opt) {
 }
 function storyResolve(room) {
   const g = room.game;
-  if (g.storyMode === "team") {
-    const tally = [0, 0, 0, 0];
-    for (const v of Object.values(g.picks)) tally[v]++;
-    const choice = tally.indexOf(Math.max(...tally));
-    const opt = g.scenario.options[choice];
-    const locked = opt.requires && !g.partyState.effects.some(e => e.label === opt.requires);
-    if (locked) { g.partyState.health = 0; g.outcome = { choice, grade: 0, result: "You tried without the " + opt.requires + ". It did not end well.", tally }; }
-    else { applyStoryOutcome(g.partyState, opt); g.outcome = { choice, grade: opt.grade, result: opt.result, tally }; }
-    for (const [id, v] of Object.entries(g.picks)) if (g.scenario.options[v].grade === 3) addScore(room, id, 100, g.roundPts);
+  const opts = g.presented && g.presented.length ? g.presented : g.scenario.options;
+  if (g.storyMode === "teams") {
+    g.outcome = { perTeam: [] };
+    for (const t of [1, 2]) {
+      const st = g.teamState[t];
+      const members = [...room.players.values()].filter(p => g.teamOf[p.id] === t);
+      const memberNames = members.map(p => p.name);
+      const tally = opts.map(() => 0);
+      for (const p of members) {
+        const v = g.picks[p.id];
+        if (v !== undefined && opts[v]) {
+          tally[v]++;
+          if (opts[v].grade === 3) addScore(room, p.id, st.sticks <= 0 ? 50 : 100, g.roundPts);
+        }
+      }
+      const base = { team: t, name: "Team " + t, members: memberNames, tally };
+      if (st.sticks <= 0) { // dead team: ghost bragging points only
+        g.outcome.perTeam.push({ ...base, ghost: true, grade: null, sticks: 0, dead: true,
+          result: "Team " + t + " is already dead — ghost votes only." });
+        continue;
+      }
+      if (!tally.some(n => n > 0)) {
+        st.sticks -= 1;
+        g.outcome.perTeam.push({ ...base, choice: null, grade: 2, sticks: Math.max(0, st.sticks), dead: st.sticks <= 0,
+          result: "Team " + t + " froze up and broke a drumstick." });
+        continue;
+      }
+      const choice = tally.indexOf(Math.max(...tally)); // team majority; tie = first max
+      const opt = opts[choice];
+      const locked = opt.requires && !st.effects.some(e => e.label === opt.requires);
+      if (locked) {
+        st.sticks = 0;
+        g.outcome.perTeam.push({ ...base, choice, choiceText: opt.text, grade: 0, sticks: 0, dead: true,
+          result: "Team " + t + " tried without the " + opt.requires + ". It did not end well." });
+      } else {
+        applyStoryOutcome(st, opt);
+        g.outcome.perTeam.push({ ...base, choice, choiceText: opt.text, grade: opt.grade,
+          sticks: Math.max(0, st.sticks), dead: st.sticks <= 0, result: opt.result });
+      }
+    }
   } else {
     g.outcome = { perPlayer: [] };
     for (const p of alivePlayers(room)) {
-      const st = g.playerState[p.id] || (g.playerState[p.id] = { health: 4, effects: [], correct: 0 });
+      const st = g.playerState[p.id] || (g.playerState[p.id] = newStoryState());
       const choice = g.picks[p.id];
-      if (st.health <= 0) { // ghost pick: bragging points only
-        if (choice !== undefined && g.scenario.options[choice].grade === 3) addScore(room, p.id, 50, g.roundPts);
-        g.outcome.perPlayer.push({ name: p.name, ghost: true, grade: choice !== undefined ? g.scenario.options[choice].grade : null });
+      if (st.sticks <= 0) { // ghost pick: bragging points only
+        if (choice !== undefined && opts[choice] && opts[choice].grade === 3) addScore(room, p.id, 50, g.roundPts);
+        g.outcome.perPlayer.push({ name: p.name, ghost: true, sticks: 0, grade: choice !== undefined && opts[choice] ? opts[choice].grade : null });
         continue;
       }
-      if (choice === undefined) { st.health -= 2; g.outcome.perPlayer.push({ name: p.name, grade: 1, result: "Froze up and got hurt." }); continue; }
-      const opt = g.scenario.options[choice];
+      if (choice === undefined || !opts[choice]) {
+        st.sticks -= 1;
+        g.outcome.perPlayer.push({ name: p.name, grade: 2, sticks: Math.max(0, st.sticks), result: "Froze up and broke a drumstick." });
+        continue;
+      }
+      const opt = opts[choice];
       const locked = opt.requires && !st.effects.some(e => e.label === opt.requires);
-      if (locked) { st.health = 0; g.outcome.perPlayer.push({ name: p.name, grade: 0, result: "Tried without the " + opt.requires + ". Fatal." }); continue; }
+      if (locked) { st.sticks = 0; g.outcome.perPlayer.push({ name: p.name, grade: 0, sticks: 0, result: "Tried without the " + opt.requires + ". Fatal." }); continue; }
       applyStoryOutcome(st, opt);
       if (opt.grade === 3) addScore(room, p.id, 100, g.roundPts);
-      g.outcome.perPlayer.push({ name: p.name, grade: opt.grade, result: opt.result, health: Math.max(0, st.health) });
+      g.outcome.perPlayer.push({ name: p.name, grade: opt.grade, result: opt.result, sticks: Math.max(0, st.sticks) });
     }
   }
   if (g.round >= g.totalRounds) {
-    // final: compute winners then reveal, then final screen
-    if (g.storyMode === "team") g.winners = g.partyState.health > 0 ? ["The whole party survived together!"] : ["The party did not make it."];
-    else {
-      const survivors = alivePlayers(room).filter(p => (g.playerState[p.id] || {}).health > 0)
-        .sort((a, b) => (g.playerState[b.id].health - g.playerState[a.id].health) || (g.playerState[b.id].correct - g.playerState[a.id].correct));
-      g.winners = survivors.length ? survivors.map(p => p.name + " (health " + g.playerState[p.id].health + ", " + g.playerState[p.id].correct + " perfect picks)")
-        : ["Nobody survived."];
+    if (g.storyMode === "teams") {
+      const teams = storyTeams(room);
+      const alive = teams.filter(t => !t.dead);
+      const line = (t, verb) => t.name + " " + verb + (t.members.length ? " — " + t.members.join(", ") : "") +
+        " (" + t.sticks + " drumstick" + (t.sticks === 1 ? "" : "s") + " left, " + t.correct + " perfect picks)";
+      if (!alive.length) g.winners = ["Neither team survived. Every drumstick is broken."];
+      else if (alive.length === 1) g.winners = [line(alive[0], "survived and wins!")];
+      else {
+        const [a, b] = alive;
+        const cmp = (a.sticks - b.sticks) || (a.correct - b.correct);
+        g.winners = cmp === 0
+          ? [line(a, "survived!"), line(b, "survived!"), "Dead even — both teams win."]
+          : [line(cmp > 0 ? a : b, "wins!"), line(cmp > 0 ? b : a, "also survived.")];
+      }
+    } else {
+      const survivors = alivePlayers(room).filter(p => (g.playerState[p.id] || {}).sticks > 0)
+        .sort((a, b) => (g.playerState[b.id].sticks - g.playerState[a.id].sticks) || (g.playerState[b.id].correct - g.playerState[a.id].correct));
+      g.winners = survivors.length ? survivors.map(p => p.name + " (" + g.playerState[p.id].sticks + " drumstick" +
+          (g.playerState[p.id].sticks === 1 ? "" : "s") + " left, " + g.playerState[p.id].correct + " perfect picks)")
+        : ["Nobody survived. Every drumstick is broken."];
     }
   }
   revealThenNext(room, 10000);
@@ -917,7 +1026,7 @@ io.on("connection", (socket) => {
       room.players.set(socket.id, { id: socket.id, name: (name || "Host").trim().slice(0, 20), score: 0, connected: true });
       if (reclaimHost) { room.hostId = socket.id; if (token) room.hostToken = token; }
       if (room.game && room.game.playerState && !room.game.playerState[socket.id])
-        room.game.playerState[socket.id] = { health: 4, effects: [], correct: 0 };
+        room.game.playerState[socket.id] = newStoryState();
     } else {
       room.players.get(socket.id).connected = true;
     }
@@ -1029,6 +1138,7 @@ io.on("connection", (socket) => {
     if (["house","restaurant","brand"].includes(room.mode) && phase === "rank") return rankingReveal(room);
     if (room.mode === "mostlikely") return mostLikelyReveal(room);
     if (room.mode === "wyr") return wyrReveal(room);
+    if (room.mode === "story" && phase === "intro") return storyBegin(room);
     if (room.mode === "story") return storyResolve(room);
     if (room.mode === "knowme" && phase === "subject") return knowmeGuessPhase(room);
     if (room.mode === "knowme" && phase === "guess") return room.game.isFill ? knowmeJudgePhase(room) : knowmeReveal(room);
@@ -1188,8 +1298,15 @@ io.on("connection", (socket) => {
           for (const x of Object.keys(g.guesses)) if (!valid.includes(x)) valid.push(x);
           clearTimer(room); return knowmeFillReveal(room, valid);
         } break;
+      case "storyTeam":
+        if (room.mode === "story" && room.phase === "intro" && g.storyMode === "teams" && (value === 1 || value === 2))
+          g.teamOf[id] = value;
+        break;
+      case "storyBegin":
+        if (room.mode === "story" && room.phase === "intro" && id === room.hostId) { clearTimer(room); return storyBegin(room); }
+        break;
       case "storyPick":
-        if (room.mode === "story" && room.phase === "choose") { g.picks[id] = value;
+        if (room.mode === "story" && room.phase === "choose" && Number.isInteger(value) && g.presented[value]) { g.picks[id] = value;
           if (allAnswered(room, g.picks)) { clearTimer(room); return storyResolve(room); } }
         break;
     }

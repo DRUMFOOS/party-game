@@ -90,7 +90,7 @@ const HOW = {
   wyr: "Would You Rather. Two options, both rough. Pick one. Majority scores, a lone wolf scores triple, unanimous gets a bonus.",
   redflags: "Red Flags. Two kinds of questions: judge a trait red flag or green flag, or pick which of two obvious red flags you would rather deal with. With three or more players, matching the group scores points, and whoever answered least like everyone else at the end is named the red flag. With two players, no score, just reveal your answers and argue about them as long as you want.",
   knowme: "Prove how well you know each other. One player answers a question about themselves first, in secret. Everyone else guesses what they picked. Right guesses score. Wrong guesses cost one of your four hearts. Lose all four and you are a ghost, still playing but dead. Ten questions per person: seven multiple choice, then three fill-in-the-blank questions where everyone else submits an answer and the subject judges: one on one, good or bad answer; in a group, the subject ranks them best to worst and points follow the ranking. Die early and you are a bad friend. Survive to the end and you are the best friend. One on one, the winner is simply the better friend and the loser is a bad friend.",
-  story: "Story Survival. Listen to the story and pick how to survive each scenario. The right answer is hidden in the clues. Wrong answers wound or kill you. More than one survivor means more than one winner.",
+  story: "Story Survival. First, hear the introduction — the clues you need are in the story. Then pick how to survive each scenario: three options, and the right answer is hidden in those clues. Everyone starts with three drumsticks. A wrong answer breaks a drumstick, a fatal answer breaks them all, and lose all three and you are dead. In teams mode, pick Team 1 or Team 2 during the introduction — each team votes together and shares its own three drumsticks. More than one survivor means more than one winner.",
 };
 function speak(text) {
   if (muted || !window.speechSynthesis) return;
@@ -99,6 +99,31 @@ function speak(text) {
 }
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const scrollTop = () => requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+// Custom drumstick icon (Kevin asked for a whole new emoji for it):
+// simple and instantly readable — tapered wood-tan stick, dark outline,
+// oval bead tip. Broken = same drumstick snapped in two at a jagged
+// break, pieces separated and dimmed. Emoji-sized, inline in text.
+const drumstickIcon = (broken) => {
+  const wood = broken ? "#b08a5e" : "#e0aa6e", edge = "#33200e";
+  const bead = `<ellipse cx="18.4" cy="5.6" rx="3.3" ry="2.1" fill="${wood}" stroke="${edge}" stroke-width="1.3" transform="rotate(-45 18.4 5.6)"/>`;
+  const body = broken
+    // two snapped pieces with a jagged break and a clear gap
+    ? `<polygon points="2.9,18.9 8.7,13.1 10.3,13.9 9.4,15.2 11,15.5 5.1,21.1" fill="${wood}" stroke="${edge}" stroke-width="1.3" stroke-linejoin="round"/>
+       <polygon points="12.2,11.6 13.7,12.1 12.9,10.7 14.4,10.9 16.9,7.9 16,7 13.5,9.6" fill="${wood}" stroke="${edge}" stroke-width="1.3" stroke-linejoin="round"/>${bead}`
+    // one tapered stick: thick butt, thin neck, bead tip
+    : `<polygon points="2.9,18.9 16,7 17,7.9 5.1,21.1" fill="${wood}" stroke="${edge}" stroke-width="1.3" stroke-linejoin="round"/>
+       <line x1="5.2" y1="19.2" x2="14.8" y2="8.8" stroke="#f6cf9a" stroke-width="1.1" stroke-linecap="round"/>${bead}`;
+  return `<svg width="1.25em" height="1.25em" viewBox="0 0 24 24" style="vertical-align:-0.28em${broken ? ";opacity:.5" : ""}" role="img" aria-label="${broken ? "broken drumstick" : "drumstick"}">${body}</svg>`;
+};
+// drumsticks(n): 3 icons — n whole drumsticks, the rest broken.
+const drumsticks = (n) => {
+  const whole = Math.max(0, Math.min(3, n || 0));
+  return `<span title="${whole} drumstick${whole === 1 ? "" : "s"} left, ${3 - whole} broken">${drumstickIcon(false).repeat(whole)}${drumstickIcon(true).repeat(3 - whole)}</span>`;
+};
+const sticksHtml = (sticks) => {
+  const whole = Math.max(0, Math.min(3, sticks || 0));
+  return `${drumsticks(whole)} <span class="muted">(${whole} drumstick${whole === 1 ? "" : "s"}${3 - whole ? ", " + (3 - whole) + " broken" : ""})</span>`;
+};
 const act = (type, value) => {
   if (!socket.connected) { connBanner("⚠️ Reconnecting… your tap will need a retry"); toast("Reconnecting… tap again in a second."); return; }
   socket.emit("action", { type, value });
@@ -462,20 +487,36 @@ function render() {
       if (S.phase === "reveal") h += `<div class="card"><p class="prompt">${g.isFill ? esc(g.subjectAnswer) : esc(g.subjectName) + " said: " + esc(g.subjectAnswer)}</p></div>`
         + answersHtml("Everyone's guesses", g.results.map(r => ({ name: r.name + (r.ghost ? " 👻" : " " + "❤️".repeat(r.hearts)), answer: r.guessText, good: r.correct ? 1 : 0, mark: r.correct ? "✅" : "❌💔" }))) + scoreboardHtml();
       break; }
-    case "story":
+    case "story": {
+      const partyLine = (p) => `<p class="muted">${p.dead ? "💀 " : ""}${sticksHtml(p.sticks)} <b>${esc(p.name)}</b>${p.effects && p.effects.length ? " · " + p.effects.map(esc).join(", ") : ""}</p>`;
+      if (S.phase === "intro") {
+        h += `<div class="card"><h2>📖 ${esc(g.title)}</h2>
+          <p style="font-size:1.15rem;line-height:1.5">${esc(g.intro || "")}</p>
+          <p class="muted">Everyone starts with 3 drumsticks. Wrong answers break them. Listen for clues — the right answers are hidden in this introduction.</p></div>`;
+        if (g.storyMode === "teams") {
+          h += `<div class="card"><h2>Pick your team</h2>` + (g.teams || []).map(t =>
+            tv ? `<p class="prompt">${esc(t.name)}: ${t.members.length ? t.members.map(esc).join(", ") : "nobody yet"}</p>`
+               : `<button class="choice ${g.myTeam === t.team ? "selected" : ""}" data-story-team="${t.team}">${g.myTeam === t.team ? "✓ SELECTED — " : ""}${esc(t.name)}${t.members.length ? " · " + t.members.map(esc).join(", ") : " · nobody yet"}</button>`).join("")
+            + `<p class="muted">Each team votes together and shares its own 3 drumsticks. No pick? You'll be put on the smaller team when the story begins.</p></div>`;
+        }
+        h += tv ? `<div class="card"><p class="muted">Waiting for the host to begin the story…</p></div>`
+          : S.isHost ? `<button class="primary" id="storyBegin">▶ Begin the story</button>`
+          : `<div class="card"><p class="muted">Waiting for the host to begin the story…</p></div>`;
+        break;
+      }
       h += `<div class="card"><h2>${esc(g.title)}</h2>
-        ${g.intro ? `<p>${esc(g.intro)}</p>` : ""}
         <p class="prompt" style="font-size:1.35rem">${esc(g.scenario || "")}</p>
-        ${g.party.map(p => `<p class="muted">${p.dead ? "💀" : "❤️".repeat(Math.max(0, p.health))} ${esc(p.name)}${p.effects.length ? " · " + p.effects.map(esc).join(", ") : ""}</p>`).join("")}</div>`;
+        ${g.party.map(partyLine).join("")}</div>`;
       if (S.phase === "choose") h += tv ? `<div class="card">${g.options.map(o => `<p class="prompt" style="font-size:1.4rem">${esc(o.text)}</p>`).join("")}<p class="muted">${g.votedCount} chose</p></div>` :
         local.submitted.story ? waiting("Choice locked in. Fate pending…") :
+        (g.storyMode === "teams" && g.myTeam ? `<div class="card"><p class="muted">You are on <b>Team ${g.myTeam}</b> — your team votes together.</p></div>` : "") +
         g.options.map((o, i) => `<button class="choice" data-story="${i}" ${o.locked ? "disabled" : ""}>${esc(o.text)}${o.locked ? ` 🔒 needs ${esc(o.requires)}` : ""}</button>`).join("");
       if (S.phase === "reveal" && g.outcome) {
-        if (g.outcome.perPlayer) h += g.outcome.perPlayer.map(o => `<div class="card"><p><b>${esc(o.name)}</b> ${o.ghost ? "👻" : o.grade === 3 ? "✅" : o.grade === 0 ? "💀" : "🩹"}</p><p>${esc(o.result || "")}</p></div>`).join("");
-        else h += `<div class="card"><p class="prompt">${g.outcome.grade === 3 ? "✅" : g.outcome.grade === 0 ? "💀" : "🩹"}</p><p>${esc(g.outcome.result)}</p></div>`;
+        if (g.outcome.perTeam) h += g.outcome.perTeam.map(o => `<div class="card"><p><b>${esc(o.name)}</b>${o.members && o.members.length ? " — " + o.members.map(esc).join(", ") : ""} ${o.ghost ? "👻" : o.grade === 3 ? "✅" : o.grade === 0 ? "💀" : "🩹"} ${sticksHtml(o.sticks)}</p>${o.choiceText ? `<p class="muted">Chose: ${esc(o.choiceText)}</p>` : ""}<p>${esc(o.result || "")}</p></div>`).join("");
+        else if (g.outcome.perPlayer) h += g.outcome.perPlayer.map(o => `<div class="card"><p><b>${esc(o.name)}</b> ${o.ghost ? "👻" : o.grade === 3 ? "✅" : o.grade === 0 ? "💀" : "🩹"} ${sticksHtml(o.sticks)}</p><p>${esc(o.result || "")}</p></div>`).join("");
         h += scoreboardHtml();
       }
-      break;
+      break; }
   }
   h += hostControls();
   app.innerHTML = h;
@@ -505,6 +546,8 @@ function bindGame() {
   const kms = document.getElementById("kmSubjectSubmit"); if (kms) kms.onclick = () => act("knowmeSubject", document.getElementById("kmAns").value);
   const kmg = document.getElementById("kmGuessSubmit"); if (kmg) kmg.onclick = () => act("knowmeGuess", document.getElementById("kmAns").value);
   on("[data-story]", el => { act("storyPick", Number(el.dataset.story)); local.submitted.story = 1; render(); });
+  on("[data-story-team]", el => act("storyTeam", Number(el.dataset.storyTeam)));
+  const stb = document.getElementById("storyBegin"); if (stb) stb.onclick = () => act("storyBegin");
   on("[data-rank]", el => {
     if (S.isTV || local.submitted.rank) return;
     const id = el.dataset.rank; const i = local.ranking.indexOf(id);
@@ -601,8 +644,8 @@ function renderLobby() {
       : `<label class="muted">Rounds</label>
       <select id="rounds">${[3, 5, 7, 10, 15, 20].map(n => `<option ${S.options.rounds === n ? "selected" : ""}>${n}</option>`).join("")}</select>`}
       ${S.mode === "story" ? `<label class="muted">Story mode</label>
-      <select id="storyMode"><option value="solo" ${S.options.storyMode === "solo" ? "selected" : ""}>Solo — everyone for themselves</option>
-      <option value="team" ${S.options.storyMode === "team" ? "selected" : ""}>Team — vote together, shared health</option></select>` : ""}
+      <select id="storyMode"><option value="solo" ${S.options.storyMode === "solo" ? "selected" : ""}>Solo — everyone for themselves, 3 drumsticks each</option>
+      <option value="teams" ${(S.options.storyMode === "teams" || S.options.storyMode === "team") ? "selected" : ""}>Teams — pick Team 1 or Team 2, shared drumsticks per team</option></select>` : ""}
       <button class="primary" id="start" ${allReady() ? "" : "disabled"}>▶ Start ${esc(S.modes[S.mode].name)}${allReady() ? "" : " (waiting for everyone to be ready)"}</button>
       ${allReady() ? "" : `<button id="forceStart">Force start anyway</button>`}` : ""}
     ${readyHtml()}
