@@ -1,7 +1,7 @@
-// No You're Shit — good-person trivia. Kevin 2027-01-01: NOT political. a[0] correct, shame shown to wrong answerers.
+// Know You're Shit — 500 questions, short plain wording. a[0] is correct. shame shown to wrong answerers.
 module.exports = [
  {
-  "q": "A good person would know roughly how long a plastic bottle takes to break down in a landfill. How long?",
+  "q": "How long does a plastic bottle take to break down?",
   "a": [
    "About 450 years",
    "About 4 to 5 years",
@@ -11,7 +11,7 @@ module.exports = [
   "shame": "450 years. That bottle will outlive your entire family tree, you absolute menace."
  },
  {
-  "q": "A decent human recycles aluminum cans because recycling one saves about how much energy versus making a new can from scratch?",
+  "q": "Recycling one can saves how much energy vs making new?",
   "a": [
    "About 95%",
    "About 5%",
@@ -21,7 +21,7 @@ module.exports = [
   "shame": "95%. You just threw a tiny energy bank in the trash, genius."
  },
  {
-  "q": "Someone who cares would know glass can be recycled how many times without losing quality?",
+  "q": "How many times can glass be recycled without losing quality?",
   "a": [
    "Endlessly",
    "Once, then it gets tired",
@@ -31,7 +31,7 @@ module.exports = [
   "shame": "Endlessly. Even glass has more follow-through than you."
  },
  {
-  "q": "A good person composting knows a healthy compost pile needs a mix of what?",
+  "q": "A healthy compost pile needs what mix?",
   "a": [
    "Greens (nitrogen-rich) and browns (carbon-rich)",
    "Only banana peels and hope",
@@ -41,7 +41,7 @@ module.exports = [
   "shame": "Greens and browns. Your compost is just a trash pile with a dream."
  },
  {
-  "q": "What do recycling workers call tossing random junk in the bin hoping it gets recycled?",
+  "q": "What is tossing junk in recycling hoping it works called?",
   "a": [
    "Wishcycling",
    "Manifesting",
@@ -51,7 +51,7 @@ module.exports = [
   "shame": "Wishcycling. Your hopes and dreams are jamming the sorting machine."
  },
  {
-  "q": "A person who gives a damn knows plastic grocery bags usually should NOT go in curbside recycling because they do what?",
+  "q": "Why shouldn't plastic grocery bags go in curbside recycling?",
   "a": [
    "Tangle up the sorting machinery",
    "Scare the other recyclables",
@@ -61,7 +61,7 @@ module.exports = [
   "shame": "They tangle the machines. Congrats, you recycled a breakdown."
  },
  {
-  "q": "Where should a good person take dead batteries and old electronics instead of the regular trash?",
+  "q": "Where should dead batteries and old electronics go?",
   "a": [
    "A household hazardous waste or e-waste drop-off",
    "The nearest storm drain",
@@ -71,7 +71,7 @@ module.exports = [
   "shame": "E-waste drop-off. The trash can is not a battery graveyard, goblin."
  },
  {
-  "q": "A caring human knows the greasy, cheese-soaked part of a pizza box usually belongs where?",
+  "q": "Where does greasy pizza box cardboard belong?",
   "a": [
    "Compost or trash, not recycling",
    "Recycling, grease is a bonus",
@@ -81,7 +81,7 @@ module.exports = [
   "shame": "Grease ruins paper recycling. That box is a biohazard, not a donation."
  },
  {
-  "q": "How clean does a recyclable jar actually need to be before a good person bins it?",
+  "q": "How clean must a jar be before recycling it?",
   "a": [
    "Lightly rinsed, not spotless",
    "Sterilized like surgery equipment",
@@ -91,7 +91,7 @@ module.exports = [
   "shame": "A quick rinse. Nobody asked you to baptize the peanut butter jar."
  },
  {
-  "q": "A good person knows the correct order of the classic three Rs. What is it?",
+  "q": "What is the correct order of the three Rs?",
   "a": [
    "Reduce, reuse, recycle",
    "Recycle, regret, repeat",
@@ -101,7 +101,7 @@ module.exports = [
   "shame": "Reduce first. Recycling your way out of overbuying is not the flex you think it is."
  },
  {
-  "q": "What are microplastics, which a caring person would be worried about?",
+  "q": "What are microplastics?",
   "a": [
    "Tiny plastic particles that pollute water and food chains",
    "Very small, very polite plastics",
@@ -111,7 +111,7 @@ module.exports = [
   "shame": "Tiny plastic everywhere. Yes, even in places you'd rather not think about."
  },
  {
-  "q": "When food and yard waste rot in a landfill without oxygen, they release a lot of which potent greenhouse gas?",
+  "q": "Rotting landfill waste releases which greenhouse gas?",
   "a": [
    "Methane",
    "Helium, hence the squeaky raccoons",
@@ -121,7 +121,7 @@ module.exports = [
   "shame": "Methane. Your landfill leftovers are burping at the planet."
  },
  {
-  "q": "Recycling one ton of paper saves roughly how many trees, by the commonly cited estimate?",
+  "q": "Recycling one ton of paper saves about how many trees?",
   "a": [
    "About 17 trees",
    "About 2 twigs",
@@ -131,7 +131,7 @@ module.exports = [
   "shame": "About 17. That's a small forest you just shrugged at."
  },
  {
-  "q": "A good person knows steel and tin cans are easy to sort at recycling plants because they are what?",
+  "q": "Why are steel cans easy to sort for recycling?",
   "a": [
    "Magnetic",
    "Loud and proud",
@@ -141,7 +141,7 @@ module.exports = [
   "shame": "Magnetic. Even the cans are more attracted to doing the right thing than you."
  },
  {
-  "q": "Those little numbered triangles on plastic containers actually tell you what?",
+  "q": "What do numbered triangles on plastic containers mean?",
   "a": [
    "The type of plastic resin, not a guarantee it is recyclable locally",
    "That it is definitely recyclable everywhere",
@@ -151,7 +151,7 @@ module.exports = [
   "shame": "Resin type only. The triangle is not a permission slip, champ."
  },
  {
-  "q": "A decent person knows foam takeout containers are a recycling problem mainly because they are what?",
+  "q": "Why are foam takeout containers hard to recycle?",
   "a": [
    "Rarely accepted curbside and break into messy bits",
    "Too delicious to process",
@@ -161,7 +161,7 @@ module.exports = [
   "shame": "Rarely accepted and crumbly as hell. That foam will haunt a ditch forever."
  },
  {
-  "q": "What is the difference a good person knows between compostable and just biodegradable?",
+  "q": "What's the difference between compostable and biodegradable?",
   "a": [
    "Compostable breaks down into useful soil material under composting conditions",
    "They are identical, marketing wins",
@@ -171,7 +171,7 @@ module.exports = [
   "shame": "Compostable has actual conditions. 'Biodegradable' on a label fooled you again."
  },
  {
-  "q": "Cigarette butts are a litter nightmare because the filters are made of what?",
+  "q": "Cigarette filters are made of what?",
   "a": [
    "Plastic fibers that do not quickly break down",
    "Compressed cotton candy",
@@ -181,7 +181,7 @@ module.exports = [
   "shame": "Plastic fibers. Flicking that butt is littering with extra steps."
  },
  {
-  "q": "What are the huge swirling patches of ocean plastic, like the one in the Pacific, called?",
+  "q": "What are huge swirling ocean plastic patches called?",
   "a": [
    "Garbage patches (gyres)",
    "Plastic continents with gift shops",
@@ -191,7 +191,7 @@ module.exports = [
   "shame": "Garbage patches. The ocean did not ask for your bottle cap collection."
  },
  {
-  "q": "A good person would know a carbon footprint is what?",
+  "q": "What is a carbon footprint?",
   "a": [
    "The total greenhouse gas emissions caused by a person, product, or activity",
    "A shoe print made of charcoal",
@@ -201,7 +201,7 @@ module.exports = [
   "shame": "Total emissions. Yours just got bigger from missing that."
  },
  {
-  "q": "Deforestation is a double gut-punch for the climate because trees do what?",
+  "q": "Why is cutting trees doubly bad for climate?",
   "a": [
    "Store carbon and release it when cut or burned",
    "Emit Wi-Fi that cools the planet",
@@ -211,7 +211,7 @@ module.exports = [
   "shame": "They store carbon. Cutting them is releasing the vault, genius."
  },
  {
-  "q": "Why do caring cafés ditch single-use plastic straws?",
+  "q": "Why ditch single-use plastic straws?",
   "a": [
    "They are used for minutes but persist in the environment for ages",
    "Straws are too powerful",
@@ -221,7 +221,7 @@ module.exports = [
   "shame": "Minutes of use, ages of trash. Even a straw has a longer legacy than your answer."
  },
  {
-  "q": "In recycling, what does contamination mean, and why does a good person avoid it?",
+  "q": "In recycling, what does contamination mean?",
   "a": [
    "Wrong or dirty items that can ruin whole batches of recyclables",
    "Recyclables catching a cold",
@@ -231,7 +231,7 @@ module.exports = [
   "shame": "One greasy mess can trash a whole batch. You are the contamination."
  },
  {
-  "q": "A good person knows fallen leaves and grass clippings are best handled how?",
+  "q": "How should you handle fallen leaves and grass clippings?",
   "a": [
    "Composted or mulched, not bagged for landfill",
    "Burned in a dramatic pile",
@@ -241,7 +241,7 @@ module.exports = [
   "shame": "Compost or mulch them. Bagging leaves for a landfill is peak clown behavior."
  },
  {
-  "q": "Which habit actually cuts waste most, if you care even a little?",
+  "q": "Which habit cuts waste the most?",
   "a": [
    "Using a reusable bag and bottle over and over",
    "Buying a new 'eco' tote every week",
@@ -251,7 +251,7 @@ module.exports = [
   "shame": "Reuse, repeatedly. Your drawer of forgotten tote bags is judging you."
  },
  {
-  "q": "A good person knows 'best by' on a food package usually means what?",
+  "q": "What does 'best by' on food usually mean?",
   "a": [
    "Peak quality date, not an automatic safety deadline",
    "Instant poison after midnight",
@@ -261,7 +261,7 @@ module.exports = [
   "shame": "Quality, not instant poison. You threw out perfectly good food, drama queen."
  },
  {
-  "q": "What does freezing leftovers actually do, for someone who hates waste?",
+  "q": "What does freezing leftovers do?",
   "a": [
    "Pauses spoilage and buys you weeks or months",
    "Makes food immortal and magical",
@@ -271,7 +271,7 @@ module.exports = [
   "shame": "It pauses spoilage. Your freezer is not just an ice cream vault."
  },
  {
-  "q": "A caring cook stores potatoes where to keep them from going weird?",
+  "q": "Where should you store potatoes?",
   "a": [
    "A cool, dark, dry place, not the fridge",
    "The fridge, to make them sweet and sad",
@@ -281,7 +281,7 @@ module.exports = [
   "shame": "Cool and dark. Fridge potatoes turn sugary, like your excuses."
  },
  {
-  "q": "Why does a good person keep bananas away from other fruit if they do not want it ripening fast?",
+  "q": "Why keep bananas away from other fruit?",
   "a": [
    "Bananas release ethylene gas that speeds ripening",
    "Bananas bully other fruit",
@@ -291,7 +291,7 @@ module.exports = [
   "shame": "Ethylene gas. The banana is a ripening grenade and you pulled the pin."
  },
  {
-  "q": "How soon should a responsible person refrigerate cooked leftovers?",
+  "q": "How soon should you refrigerate cooked leftovers?",
   "a": [
    "Within about 2 hours",
    "Tomorrow, probably",
@@ -301,7 +301,7 @@ module.exports = [
   "shame": "Two hours. Bacteria threw a party on your counter while you waited."
  },
  {
-  "q": "A good person keeps their fridge at or below what temperature to slow spoilage?",
+  "q": "Keep your fridge at or below what temperature?",
   "a": [
    "40°F (4°C)",
    "60°F (16°C), nice and cozy",
@@ -311,7 +311,7 @@ module.exports = [
   "shame": "40°F or below. Your fridge is a lukewarm swamp, apparently."
  },
  {
-  "q": "And the freezer, for someone who actually preserves food, should sit at about what?",
+  "q": "Your freezer should be set to about what?",
   "a": [
    "0°F (-18°C)",
    "32°F (0°C), barely trying",
@@ -321,7 +321,7 @@ module.exports = [
   "shame": "Zero degrees Fahrenheit. 'Cold-ish' is how ice cream soup happens."
  },
  {
-  "q": "What does FIFO mean in a waste-hating kitchen?",
+  "q": "In a kitchen, what does FIFO mean?",
   "a": [
    "First in, first out: use older food first",
    "Food is for owls",
@@ -331,7 +331,7 @@ module.exports = [
   "shame": "First in, first out. The yogurt from last month sends its regards."
  },
  {
-  "q": "Which boring habit prevents the most food waste before you even shop?",
+  "q": "What habit prevents food waste before shopping?",
   "a": [
    "Planning meals and shopping from a list",
    "Buying whatever looks shiny",
@@ -341,7 +341,7 @@ module.exports = [
   "shame": "A list. Revolutionary. Your impulse snacks are rotting as we speak."
  },
  {
-  "q": "A good person knows ugly, misshapen produce is usually what?",
+  "q": "Ugly, misshapen produce is usually what?",
   "a": [
    "Just as nutritious as the pretty stuff",
    "Poisonous to look at",
@@ -351,7 +351,7 @@ module.exports = [
   "shame": "Just as nutritious. You judged a carrot by its face, shallow."
  },
  {
-  "q": "Why compost food scraps instead of landfilling them, if you care?",
+  "q": "Why compost food scraps instead of landfilling them?",
   "a": [
    "Landfilled scraps make methane; compost makes soil",
    "Compost smells like victory only",
@@ -361,7 +361,7 @@ module.exports = [
   "shame": "Methane versus soil. You chose the burping landfill, nice."
  },
  {
-  "q": "At a buffet, what does a decent human do to avoid waste?",
+  "q": "At a buffet, how do you avoid waste?",
   "a": [
    "Take what they will actually eat, then go back if still hungry",
    "Build a food mountain as a personality",
@@ -371,7 +371,7 @@ module.exports = [
   "shame": "Take what you'll eat. That abandoned plate is your monument."
  },
  {
-  "q": "Where does bread actually stale fastest, which a waste-hater knows?",
+  "q": "Where does bread stale fastest?",
   "a": [
    "In the fridge",
    "In the freezer",
@@ -381,7 +381,7 @@ module.exports = [
   "shame": "The fridge stales bread faster. Freeze it or counter it, sandwich criminal."
  },
  {
-  "q": "Why is the fridge door the worst spot for milk?",
+  "q": "Why is the fridge door worst spot for milk?",
   "a": [
    "It is the warmest part and temperature swings every opening",
    "Milk gets dizzy there",
@@ -391,7 +391,7 @@ module.exports = [
   "shame": "Warmest spot in the fridge. Your milk has been slow-cooking."
  },
  {
-  "q": "Leftover rice needs quick cooling and refrigeration mainly because of what risk?",
+  "q": "Why cool and refrigerate leftover rice quickly?",
   "a": [
    "Bacteria that can survive cooking and multiply at room temperature",
    "Rice turning into tiny rocks",
@@ -401,7 +401,7 @@ module.exports = [
   "shame": "Bacteria love warm rice. That countertop bowl is a science experiment."
  },
  {
-  "q": "A good person keeps apples away from leafy greens because apples release what?",
+  "q": "Why keep apples away from leafy greens?",
   "a": [
    "Ethylene gas that speeds spoilage",
    "Apple-scented dominance",
@@ -411,7 +411,7 @@ module.exports = [
   "shame": "Ethylene again. Your salad died so an apple could ripen."
  },
  {
-  "q": "Limp carrots can often be revived how, by someone who does not just bin food?",
+  "q": "How can you revive limp carrots?",
   "a": [
    "Soaking them in cold water in the fridge",
    "Yelling encouragement",
@@ -421,7 +421,7 @@ module.exports = [
   "shame": "Cold water soak. The carrots were thirsty, not dead, you quitter."
  },
  {
-  "q": "Wilted lettuce and greens often perk back up after what?",
+  "q": "How can you revive wilted lettuce?",
   "a": [
    "A soak in ice water",
    "A stern talking-to",
@@ -431,7 +431,7 @@ module.exports = [
   "shame": "Ice water. You threw out a salad that just needed a cold bath."
  },
  {
-  "q": "Coffee grounds are great in compost because they add what?",
+  "q": "Coffee grounds add what to compost?",
   "a": [
    "Nitrogen (they count as a 'green')",
    "Caffeine for hyper worms",
@@ -441,7 +441,7 @@ module.exports = [
   "shame": "Nitrogen. Even your coffee habit could have done some good."
  },
  {
-  "q": "What should a good person generally keep OUT of a home compost pile?",
+  "q": "What should stay out of home compost?",
   "a": [
    "Meat, bones, and dairy, which attract pests and smell awful",
    "Vegetable peels",
@@ -451,7 +451,7 @@ module.exports = [
   "shame": "Meat and dairy bring pests. Your compost is now a raccoon buffet."
  },
  {
-  "q": "The best home for unopened, shelf-stable food you will not eat is what?",
+  "q": "Where should unopened food you won't eat go?",
   "a": [
    "A food bank or donation bin, before it expires",
    "The back of a cabinet until 2031",
@@ -461,7 +461,7 @@ module.exports = [
   "shame": "Donate it before it expires. Hoarding cans is not a personality."
  },
  {
-  "q": "Roughly how much of all food produced globally is lost or wasted?",
+  "q": "How much food worldwide is lost or wasted?",
   "a": [
    "About one-third",
    "About 1%",
@@ -471,7 +471,7 @@ module.exports = [
   "shame": "A third. A THIRD. And you just added to it, presumably."
  },
  {
-  "q": "A waste-hating cook turns stale bread into what instead of binning it?",
+  "q": "Stale bread can become what instead of trash?",
   "a": [
    "Croutons, breadcrumbs, or French toast",
    "A doorstop",
@@ -481,7 +481,7 @@ module.exports = [
   "shame": "Croutons exist. Stale bread had a second act and you cancelled it."
  },
  {
-  "q": "Why do good people label and date leftovers in the fridge?",
+  "q": "Why label and date fridge leftovers?",
   "a": [
    "So food gets eaten before it becomes a mystery science project",
    "For fridge aesthetics",
@@ -491,7 +491,7 @@ module.exports = [
   "shame": "So you eat it in time. That unlabeled tub is now a biohazard with lore."
  },
  {
-  "q": "What is the kindest fate for vegetable peels and ends, if you make stock?",
+  "q": "What should you do with vegetable peels for stock?",
   "a": [
    "Simmer them into stock, then compost the remains",
    "Bin them instantly",
@@ -501,7 +501,7 @@ module.exports = [
   "shame": "Stock, then compost. Those peels had flavor and you wasted it."
  },
  {
-  "q": "A good person turns the tap off while brushing their teeth because a running tap wastes roughly how much?",
+  "q": "Leaving tap running while brushing wastes how much?",
   "a": [
    "Several gallons per brushing session",
    "Exactly one heroic drop",
@@ -511,7 +511,7 @@ module.exports = [
   "shame": "Gallons, down the drain, for toothpaste foam. Stunning work."
  },
  {
-  "q": "LED bulbs use about how much less energy than old incandescent bulbs?",
+  "q": "LEDs use how much less energy than old bulbs?",
   "a": [
    "About 75% to 90% less",
    "About 2% less",
@@ -521,7 +521,7 @@ module.exports = [
   "shame": "Up to 90% less. That glowing space heater you call a bulb is the problem."
  },
  {
-  "q": "What is phantom or vampire load, which a caring person unplugs?",
+  "q": "What is phantom or vampire power load?",
   "a": [
    "Power devices draw even when switched off or idle",
    "Ghosts charging their phones",
@@ -531,7 +531,7 @@ module.exports = [
   "shame": "Idle devices still sip power. Your chargers are leeching in the dark."
  },
  {
-  "q": "Washing laundry in cold water instead of hot mainly saves what?",
+  "q": "Washing laundry cold mainly saves what?",
   "a": [
    "The energy used to heat the water, which is most of the cost",
    "Nothing, hot water is free",
@@ -541,7 +541,7 @@ module.exports = [
   "shame": "Heating water is the expensive part. Your socks did not need a hot tub."
  },
  {
-  "q": "A good person runs the dishwasher when?",
+  "q": "When should you run the dishwasher?",
   "a": [
    "Only with a full load",
    "For one heroic fork",
@@ -551,7 +551,7 @@ module.exports = [
   "shame": "Full loads. One fork got a private spa day on your water bill."
  },
  {
-  "q": "A low-flow showerhead helps a caring household by doing what?",
+  "q": "How does a low-flow showerhead help?",
   "a": [
    "Cutting water use while keeping decent pressure",
    "Making showers colder as punishment",
@@ -561,7 +561,7 @@ module.exports = [
   "shame": "Less water, same shower. There was no downside and you still said no."
  },
  {
-  "q": "A faucet dripping once per second can waste roughly how much water a year?",
+  "q": "A faucet dripping once a second wastes how much yearly?",
   "a": [
    "Thousands of gallons",
    "About a cup",
@@ -571,7 +571,7 @@ module.exports = [
   "shame": "Thousands of gallons. Drip. Drip. That's your money and the planet."
  },
  {
-  "q": "Cutting a shower by a few minutes mainly saves what?",
+  "q": "Cutting showers shorter mainly saves what?",
   "a": [
    "Both water and the energy to heat it",
    "Only your dignity",
@@ -581,7 +581,7 @@ module.exports = [
   "shame": "Water AND heating energy. Your 20-minute shower concert is expensive."
  },
  {
-  "q": "In winter, a good person saves energy by setting the thermostat how?",
+  "q": "In winter, how should you set thermostat to save energy?",
   "a": [
    "A bit lower and wearing a sweater",
    "Cranked to tropical, windows open",
@@ -591,7 +591,7 @@ module.exports = [
   "shame": "Lower plus a sweater. Heating the whole house to beach weather is unhinged."
  },
  {
-  "q": "Ceiling fans in summer should spin which way to push air down and cool you?",
+  "q": "In summer, ceiling fans should spin which way?",
   "a": [
    "Counterclockwise (as viewed from below)",
    "Clockwise, for chaos",
@@ -601,7 +601,7 @@ module.exports = [
   "shame": "Counterclockwise pushes air down. Your fan has been doing cardio for nothing."
  },
  {
-  "q": "Why unplug phone chargers when not in use, if you care even slightly?",
+  "q": "Why unplug chargers when not in use?",
   "a": [
    "They still draw a small amount of power",
    "Chargers get lonely",
@@ -611,7 +611,7 @@ module.exports = [
   "shame": "They still draw power. Tiny leeches, all over your house."
  },
  {
-  "q": "Air-drying clothes instead of using the dryer saves what?",
+  "q": "Air-drying clothes instead of dryer saves what?",
   "a": [
    "A big chunk of energy, since dryers are power-hungry",
    "Nothing, dryers run on wishes",
@@ -621,7 +621,7 @@ module.exports = [
   "shame": "Dryers are energy hogs. A clothesline outsmarted you."
  },
  {
-  "q": "Water heaters are commonly recommended to be set around what temperature for safety and savings?",
+  "q": "Water heaters should be set around what temperature?",
   "a": [
    "120°F (about 49°C)",
    "180°F, lava mode",
@@ -631,7 +631,7 @@ module.exports = [
   "shame": "120°F. You were heating water to soup temperature for no reason."
  },
  {
-  "q": "A rain barrel helps a good gardener by doing what?",
+  "q": "How does a rain barrel help gardeners?",
   "a": [
    "Collecting roof runoff to water plants later",
    "Storing rain for a rainy day, literally as decor",
@@ -641,7 +641,7 @@ module.exports = [
   "shame": "Free water from the roof. You paid the tap instead, genius."
  },
  {
-  "q": "Watering the garden early morning or evening beats midday because what?",
+  "q": "Why water gardens morning or evening, not midday?",
   "a": [
    "Less water evaporates before soaking in",
    "Plants prefer drama lighting",
@@ -651,7 +651,7 @@ module.exports = [
   "shame": "Less evaporation. Midday watering is just making steam for fun."
  },
  {
-  "q": "Mulch around plants is a caring gardener's friend because it does what?",
+  "q": "Why put mulch around plants?",
   "a": [
    "Retains soil moisture and suppresses weeds",
    "Looks fancy only",
@@ -661,7 +661,7 @@ module.exports = [
   "shame": "Holds moisture, blocks weeds. Bare soil is just thirsty dirt."
  },
  {
-  "q": "A dual-flush toilet saves water how?",
+  "q": "How does dual-flush toilet save water?",
   "a": [
    "A smaller flush option for liquid waste",
    "Flushing twice as hard",
@@ -671,7 +671,7 @@ module.exports = [
   "shame": "Small flush for small jobs. Full blast every time is wasteful as hell."
  },
  {
-  "q": "A good person never pours cooking grease down the sink because it does what?",
+  "q": "Why never pour grease down the sink?",
   "a": [
    "Cools, solidifies, and clogs pipes and sewers",
    "Makes pipes slippery and happy",
@@ -681,7 +681,7 @@ module.exports = [
   "shame": "It solidifies into pipe concrete. Your sink is now a grease tomb."
  },
  {
-  "q": "Boiling only the water you need in a kettle saves what?",
+  "q": "Boiling only needed kettle water saves what?",
   "a": [
    "Energy wasted heating extra water",
    "Kettle feelings",
@@ -691,7 +691,7 @@ module.exports = [
   "shame": "Heating a full kettle for one cup is pure waste, tea criminal."
  },
  {
-  "q": "A fridge with a worn door seal wastes energy because what?",
+  "q": "Why does worn fridge door seal waste energy?",
   "a": [
    "Cold air leaks out and the motor works overtime",
    "The light stays on for parties",
@@ -701,7 +701,7 @@ module.exports = [
   "shame": "Cold air leaking, motor screaming. That seal has been begging for help."
  },
  {
-  "q": "Peeking in the oven repeatedly while baking does what?",
+  "q": "Repeatedly peeking in oven does what?",
   "a": [
    "Drops the temperature and wastes energy",
    "Makes food cook faster out of fear",
@@ -711,7 +711,7 @@ module.exports = [
   "shame": "Heat dumps out every peek. The cake is not going anywhere."
  },
  {
-  "q": "For reheating a single portion, which is usually more energy-efficient?",
+  "q": "Reheating one portion: microwave or oven, which saves energy?",
   "a": [
    "The microwave",
    "The full-size oven, preheated for an hour",
@@ -721,7 +721,7 @@ module.exports = [
   "shame": "Microwave. You preheated a giant box for one sad slice."
  },
  {
-  "q": "Which of these is a renewable energy source a good person would cheer for?",
+  "q": "Which of these is renewable energy?",
   "a": [
    "Solar and wind power",
    "Burning more coal, faster",
@@ -731,7 +731,7 @@ module.exports = [
   "shame": "Solar and wind. The sun has been offering free energy this whole time."
  },
  {
-  "q": "Sealing drafts around doors and windows helps because what?",
+  "q": "Why seal drafts around doors and windows?",
   "a": [
    "Heated or cooled air stops leaking out of the house",
    "Drafts are ghosts and fear caulk",
@@ -741,7 +741,7 @@ module.exports = [
   "shame": "Your conditioned air is escaping. You are heating the outdoors, philanthropist."
  },
  {
-  "q": "How does a good person test a toilet for a silent leak?",
+  "q": "How do you test a toilet for silent leak?",
   "a": [
    "Food coloring in the tank; color in the bowl without flushing means a leak",
    "Listening to it at 3 a.m.",
@@ -751,7 +751,7 @@ module.exports = [
   "shame": "Food coloring test. That silent leak has been flushing money for months."
  },
  {
-  "q": "Pollinators like bees matter to a good person's dinner because they help produce roughly what share of food crops?",
+  "q": "Pollinators help produce about what share of food?",
   "a": [
    "About one in three bites of food depends on pollinators",
    "None, food grows in stores",
@@ -761,7 +761,7 @@ module.exports = [
   "shame": "One in three bites. No bees, no feast, you ungrateful goblin."
  },
  {
-  "q": "Monarch butterfly caterpillars can only eat which plant, so caring people plant it?",
+  "q": "Monarch caterpillars can only eat which plant?",
   "a": [
    "Milkweed",
    "Roses",
@@ -771,7 +771,7 @@ module.exports = [
   "shame": "Milkweed only. Your perfect lawn is a butterfly desert."
  },
  {
-  "q": "Bats deserve a good person's respect mainly because they do what at night?",
+  "q": "Why are bats helpful at night?",
   "a": [
    "Eat huge numbers of insects, including crop pests",
    "Spy on behalf of owls",
@@ -781,7 +781,7 @@ module.exports = [
   "shame": "They eat tons of pests for free. You feared the unpaid pest control."
  },
  {
-  "q": "Wolves returning to Yellowstone famously helped the ecosystem by doing what?",
+  "q": "Wolves returning to Yellowstone helped how?",
   "a": [
    "Keeping elk moving, which let streamside plants and trees recover",
    "Teaching elk to share",
@@ -791,7 +791,7 @@ module.exports = [
   "shame": "Elk moved, plants recovered, rivers stabilized. Wolves fixed what you would have paved."
  },
  {
-  "q": "Elephants are called ecosystem engineers partly because they do what?",
+  "q": "Why are elephants called ecosystem engineers?",
   "a": [
    "Disperse seeds and create paths and water access other animals use",
    "Build tiny houses",
@@ -801,7 +801,7 @@ module.exports = [
   "shame": "Seed spreaders and path makers. The whole savanna runs on elephant labor."
  },
  {
-  "q": "Coral bleaching happens when corals get stressed mainly by what?",
+  "q": "Coral bleaching is mainly caused by what?",
   "a": [
    "Water that is too warm for too long",
    "Corals wanting a new look",
@@ -811,7 +811,7 @@ module.exports = [
   "shame": "Warm water stress. Bleached coral is starving, not redecorating."
  },
  {
-  "q": "Sea turtles mistake floating plastic bags for which favorite food?",
+  "q": "Sea turtles mistake plastic bags for what food?",
   "a": [
    "Jellyfish",
    "Seaweed salad",
@@ -821,7 +821,7 @@ module.exports = [
   "shame": "Jellyfish. Your grocery bag became a lethal snack."
  },
  {
-  "q": "Owls are a farmer's friend because they mainly hunt what?",
+  "q": "Owls mainly hunt what?",
   "a": [
    "Rodents like mice and rats",
    "Lost socks",
@@ -831,7 +831,7 @@ module.exports = [
   "shame": "Rodents, by the thousands. Free pest control with wings."
  },
  {
-  "q": "Planting native flowers helps local wildlife more than exotic ones because what?",
+  "q": "Why plant native flowers for wildlife?",
   "a": [
    "Local pollinators evolved with and depend on native plants",
    "Native flowers are patriotic",
@@ -841,7 +841,7 @@ module.exports = [
   "shame": "Locals evolved together. Your fancy imports feed almost nobody."
  },
  {
-  "q": "You find a feathered baby bird hopping on the ground, uninjured. A good person usually does what?",
+  "q": "Found unhurt baby bird hopping on ground. Do what?",
   "a": [
    "Leaves it be; it is likely a fledgling whose parents are nearby",
    "Takes it home as a pet immediately",
@@ -851,7 +851,7 @@ module.exports = [
   "shame": "Fledglings belong on the ground, parents nearby. You almost kidnapped a toddler."
  },
  {
-  "q": "Feeding ducks lots of bread is bad because what?",
+  "q": "Why is feeding ducks bread bad?",
   "a": [
    "It is junk food for them and pollutes the water",
    "Ducks are gluten-free influencers",
@@ -861,7 +861,7 @@ module.exports = [
   "shame": "Junk food plus polluted ponds. The ducks deserved better than your crusts."
  },
  {
-  "q": "Turning off unnecessary outdoor lights at night helps migrating birds how?",
+  "q": "Turning off outdoor lights helps migrating birds how?",
   "a": [
    "Bright lights disorient them and cause fatal collisions",
    "Birds need darkness to gossip",
@@ -871,7 +871,7 @@ module.exports = [
   "shame": "Lights disorient migrants into buildings. Your floodlight is a death trap."
  },
  {
-  "q": "Wetlands earn a good person's protection because they do what?",
+  "q": "Why protect wetlands?",
   "a": [
    "Filter water, buffer floods, and shelter wildlife",
    "Just sit there being swampy",
@@ -881,7 +881,7 @@ module.exports = [
   "shame": "Filter water, stop floods, house wildlife. Draining that was a crime against sense."
  },
  {
-  "q": "A single mature tree helps a neighborhood by doing what?",
+  "q": "How does one mature tree help a neighborhood?",
   "a": [
    "Absorbing carbon dioxide, releasing oxygen, and cooling with shade",
    "Providing free Wi-Fi",
@@ -891,7 +891,7 @@ module.exports = [
   "shame": "Carbon in, oxygen out, shade on top. Trees work harder than you."
  },
  {
-  "q": "Earthworms improve soil mainly by doing what?",
+  "q": "Earthworms improve soil mainly how?",
   "a": [
    "Aerating it and breaking down organic matter as they tunnel and feed",
    "Plowing with tiny tractors",
@@ -901,7 +901,7 @@ module.exports = [
   "shame": "They aerate and enrich soil for free. Step on fewer of them."
  },
  {
-  "q": "Beaver dams benefit whole ecosystems because they do what?",
+  "q": "Why do beaver dams help ecosystems?",
   "a": [
    "Create wetlands that store water and shelter many species",
    "Block rivers out of spite",
@@ -911,7 +911,7 @@ module.exports = [
   "shame": "Wetlands, stored water, wildlife housing. Beavers are better engineers than you."
  },
  {
-  "q": "Sharks keep oceans healthier mainly by being what?",
+  "q": "Sharks keep oceans healthy by being what?",
   "a": [
    "Apex predators that keep prey populations in balance",
    "Ocean hall monitors",
@@ -921,7 +921,7 @@ module.exports = [
   "shame": "Apex predators keep the system in balance. Finning them wrecks it."
  },
  {
-  "q": "An invasive species is a problem because it does what?",
+  "q": "Why are invasive species a problem?",
   "a": [
    "Outcompetes native species that have no defenses against it",
    "Looks foreign and scary",
@@ -931,7 +931,7 @@ module.exports = [
   "shame": "It outcompetes defenseless natives. Releasing your pet was an ecological crime."
  },
  {
-  "q": "Wildlife corridors between habitats matter because they let animals do what?",
+  "q": "Wildlife corridors let animals do what?",
   "a": [
    "Move safely to find food, mates, and new territory",
    "Commute to office jobs",
@@ -941,7 +941,7 @@ module.exports = [
   "shame": "Safe movement for food and mates. Your highway sliced their world in half."
  },
  {
-  "q": "Bears hibernate through winter mainly to do what?",
+  "q": "Bears hibernate mainly to do what?",
   "a": [
    "Conserve energy when food is scarce",
    "Avoid holiday small talk",
@@ -951,7 +951,7 @@ module.exports = [
   "shame": "Energy saving when food is scarce. Even bears budget better than you."
  },
  {
-  "q": "Camouflage helps animals survive by doing what?",
+  "q": "Camouflage helps animals survive how?",
   "a": [
    "Blending them into surroundings to hide from predators or prey",
    "Making them fashionable",
@@ -961,7 +961,7 @@ module.exports = [
   "shame": "Blending in to live. You would be spotted in seconds, neon goblin."
  },
  {
-  "q": "Birds help forests regrow after eating fruit by doing what?",
+  "q": "Birds help forests regrow after eating fruit how?",
   "a": [
    "Dispersing seeds in their droppings far from the parent tree",
    "Planting saplings with tiny shovels",
@@ -971,7 +971,7 @@ module.exports = [
   "shame": "Seed dispersal via poop. Forests literally grow from bird droppings."
  },
  {
-  "q": "Dead standing trees and fallen logs are worth leaving because they do what?",
+  "q": "Why leave dead trees and fallen logs?",
   "a": [
    "Provide homes and food for insects, birds, and fungi",
    "Look spooky for Halloween",
@@ -981,7 +981,7 @@ module.exports = [
   "shame": "Homes for countless critters. Your tidy yard is a wildlife eviction."
  },
  {
-  "q": "'Leave no trace' on a hike means a good person does what?",
+  "q": "'Leave no trace' hiking means do what?",
   "a": [
    "Packs out everything they brought in, including trash and food scraps",
    "Leaves only footprints and a nice review",
@@ -991,7 +991,7 @@ module.exports = [
   "shame": "Pack it all out. That trail is not your personal landfill."
  },
  {
-  "q": "Fireflies are disappearing in many places partly because of what human habits?",
+  "q": "Fireflies disappearing partly because of what human habits?",
   "a": [
    "Light pollution and pesticide use",
    "Fireflies getting lazy",
@@ -1001,7 +1001,7 @@ module.exports = [
   "shame": "Light pollution and pesticides. Your floodlit, sprayed yard killed the magic."
  },
  {
-  "q": "A good person would know: how fast do you push during adult CPR chest compressions?",
+  "q": "How fast do you push during CPR?",
   "a": [
    "100 to 120 pushes per minute",
    "About 40 pushes per minute, nice and chill",
@@ -1011,7 +1011,7 @@ module.exports = [
   "shame": "Congrats, your CPR tempo is legally a lullaby."
  },
  {
-  "q": "Anyone who gives a crap knows adult CPR compressions should be how deep?",
+  "q": "How deep should adult CPR pushes be?",
   "a": [
    "At least 2 inches deep",
    "Barely denting the shirt",
@@ -1021,7 +1021,7 @@ module.exports = [
   "shame": "That is not CPR, that is politely patting a corpse."
  },
  {
-  "q": "Only a monster would not know the first thing to do when an AED arrives is what?",
+  "q": "An AED arrives. What do you do first?",
   "a": [
    "Turn it on and follow its voice prompts",
    "Wait to see if it turns itself on out of pity",
@@ -1031,7 +1031,7 @@ module.exports = [
   "shame": "The AED is literally talking you through it and you still froze."
  },
  {
-  "q": "A decent human knows: a conscious adult is choking and cannot cough or speak. You do what?",
+  "q": "An adult is choking and can't speak. What do you do?",
   "a": [
    "Abdominal thrusts (the Heimlich maneuver)",
    "Offer them a big glass of water to wash it down",
@@ -1041,7 +1041,7 @@ module.exports = [
   "shame": "You watched a man choke and offered him a beverage. Stunning."
  },
  {
-  "q": "A good person would know a choking baby under 1 year old gets what instead of abdominal thrusts?",
+  "q": "What do you do for a choking baby under 1?",
   "a": [
    "Back blows and chest thrusts",
    "A tiny Heimlich, just gentler",
@@ -1051,7 +1051,7 @@ module.exports = [
   "shame": "Please never be left alone with a baby. Or a houseplant."
  },
  {
-  "q": "Anyone worth a damn knows the first move for severe bleeding is what?",
+  "q": "What's the first move for severe bleeding?",
   "a": [
    "Firm, direct pressure on the wound",
    "Elevate it and hope gravity files the paperwork",
@@ -1061,7 +1061,7 @@ module.exports = [
   "shame": "Blood is leaving the body and you chose to observe."
  },
  {
-  "q": "A good person would know a tourniquet for life-threatening limb bleeding goes where?",
+  "q": "Where does a tourniquet go on a bleeding limb?",
   "a": [
    "2 to 3 inches above the wound, not on a joint",
    "Directly on top of the wound like a hat",
@@ -1071,7 +1071,7 @@ module.exports = [
   "shame": "Your first aid knowledge is a crime scene."
  },
  {
-  "q": "Only a goblin would not know a minor burn should be cooled how?",
+  "q": "How do you cool a minor burn?",
   "a": [
    "Under cool running water for at least 10 minutes",
    "With butter, like a baked potato",
@@ -1081,7 +1081,7 @@ module.exports = [
   "shame": "Butter is for toast. The burn victim is not toast."
  },
  {
-  "q": "A good person would know: nosebleed. Which way do you lean?",
+  "q": "With a nosebleed, which way do you lean?",
   "a": [
    "Forward, pinching the soft part of the nose",
    "Backward, so the blood drains into your stomach",
@@ -1091,7 +1091,7 @@ module.exports = [
   "shame": "You chose to drink your own nosebleed. Bold. Gross. Wrong."
  },
  {
-  "q": "Anyone who cares knows the T in the FAST stroke check stands for what?",
+  "q": "In the FAST stroke check, what does T mean?",
   "a": [
    "Time to call emergency services immediately",
    "Take a nap and reassess",
@@ -1101,7 +1101,7 @@ module.exports = [
   "shame": "A stroke is eating a brain and you are checking the vibe."
  },
  {
-  "q": "A decent human knows the first step when someone may be having a heart attack is what?",
+  "q": "What's the first step for a possible heart attack?",
   "a": [
    "Call emergency services right away",
    "Drive yourself to the hospital, no rush",
@@ -1111,7 +1111,7 @@ module.exports = [
   "shame": "Chest pain plus your wait-and-see plan equals a funeral playlist."
  },
  {
-  "q": "A good person would know an epinephrine auto-injector for a severe allergic reaction goes where?",
+  "q": "Where does an EpiPen go for severe allergies?",
   "a": [
    "Into the outer thigh, through clothing if needed",
    "Into the butt cheek, cartoon style",
@@ -1121,7 +1121,7 @@ module.exports = [
   "shame": "You had one job and it was stabbing a thigh. A thigh."
  },
  {
-  "q": "Anyone who gives a crap knows low blood sugar gets treated with about how much fast sugar first?",
+  "q": "How much fast sugar treats low blood sugar first?",
   "a": [
    "About 15 grams, then recheck in 15 minutes",
    "A whole birthday cake, just in case",
@@ -1131,7 +1131,7 @@ module.exports = [
   "shame": "Your diabetes plan is vibes and a diet soda."
  },
  {
-  "q": "Only a trash human would not know: during a seizure, you should NEVER do what?",
+  "q": "During a seizure, what should you never do?",
   "a": [
    "Put anything in their mouth",
    "Protect their head from hitting things",
@@ -1141,7 +1141,7 @@ module.exports = [
   "shame": "They cannot swallow their tongue, but you can lose a finger."
  },
  {
-  "q": "A good person would know the U.S. Poison Control number is what?",
+  "q": "What's the U.S. Poison Control number?",
   "a": [
    "1-800-222-1222",
    "1-800-CALL-MOM",
@@ -1151,7 +1151,7 @@ module.exports = [
   "shame": "Someone drank bleach and you are Googling with your thumbs."
  },
  {
-  "q": "Anyone worth a damn knows after a snake bite you should do what?",
+  "q": "What should you do after a snake bite?",
   "a": [
    "Keep the person still and get medical help fast",
    "Suck the venom out like a movie hero",
@@ -1161,7 +1161,7 @@ module.exports = [
   "shame": "The movies lied to you and now you are sucking a snake wound."
  },
  {
-  "q": "A good person would know heat stroke — hot, confused, maybe not sweating — needs what?",
+  "q": "What does heat stroke need right away?",
   "a": [
    "Call emergency services and cool them rapidly",
    "A warm blanket to sweat it out",
@@ -1171,7 +1171,7 @@ module.exports = [
   "shame": "Their brain is cooking and you brought a blanket."
  },
  {
-  "q": "Only a monster would not know hypothermia first aid starts with what?",
+  "q": "What's the first step for hypothermia?",
   "a": [
    "Get them dry, out of the cold, and warm the core with blankets",
    "Rub their limbs vigorously with snow",
@@ -1181,7 +1181,7 @@ module.exports = [
   "shame": "Snow rubs. You invented snow rubs for a freezing person."
  },
  {
-  "q": "A decent human knows frostbitten skin should be rewarmed how?",
+  "q": "How should frostbitten skin be rewarmed?",
   "a": [
    "In lukewarm water, not hot",
    "Over an open flame, quick and toasty",
@@ -1191,7 +1191,7 @@ module.exports = [
   "shame": "You tried to defrost a human like a frozen burrito."
  },
  {
-  "q": "A good person would know the safest way to help a drowning person from shore is what?",
+  "q": "How do you safely help someone drowning from shore?",
   "a": [
    "Reach with an object or throw something that floats",
    "Dive in even if you cannot swim",
@@ -1201,7 +1201,7 @@ module.exports = [
   "shame": "Now there are two drowning people. Great teamwork."
  },
  {
-  "q": "Anyone who cares knows before touching someone being shocked by electricity, you must do what?",
+  "q": "Before touching someone being shocked, what must you do?",
   "a": [
    "Turn off the power source first",
    "Grab them fast before the electricity notices",
@@ -1211,7 +1211,7 @@ module.exports = [
   "shame": "Congratulations, you are now also being electrocuted."
  },
  {
-  "q": "A good person would know chemicals splashed in an eye get flushed for at least how long?",
+  "q": "How long do you flush chemicals from an eye?",
   "a": [
    "At least 15 minutes with lukewarm water",
    "A quick 10-second splash",
@@ -1221,7 +1221,7 @@ module.exports = [
   "shame": "Fifteen minutes. Your eyes are worth fifteen minutes."
  },
  {
-  "q": "Only a goblin would not know a bee stinger left in the skin should be what?",
+  "q": "What should you do with a bee stinger in skin?",
   "a": [
    "Removed as quickly as possible",
    "Left in as a souvenir",
@@ -1231,7 +1231,7 @@ module.exports = [
   "shame": "You kept the stinger. It is still pumping. Incredible."
  },
  {
-  "q": "A good person would know a suspected broken bone should be handled how?",
+  "q": "How should a suspected broken bone be handled?",
   "a": [
    "Immobilized with a splint, without straightening it",
    "Snapped back into place by a confident amateur",
@@ -1241,7 +1241,7 @@ module.exports = [
   "shame": "You are not a doctor, you are a liability with confidence."
  },
  {
-  "q": "Anyone who gives a crap knows a player with a suspected concussion should do what?",
+  "q": "What should a player with a concussion do?",
   "a": [
    "Stop playing and not return that day without medical clearance",
    "Shake it off and get back in there",
@@ -1251,7 +1251,7 @@ module.exports = [
   "shame": "Their brain just rattled and you sent them back for seconds."
  },
  {
-  "q": "A good person would know adults generally need at least how much sleep a night?",
+  "q": "How much sleep do adults need each night?",
   "a": [
    "At least 7 hours",
    "4 hours is plenty if you are built different",
@@ -1261,7 +1261,7 @@ module.exports = [
   "shame": "Your personality is just sleep deprivation in a trench coat."
  },
  {
-  "q": "Anyone worth a damn knows adults should get how much moderate aerobic exercise a week?",
+  "q": "How much moderate exercise do adults need weekly?",
   "a": [
    "At least 150 minutes",
    "One heroic walk per year",
@@ -1271,7 +1271,7 @@ module.exports = [
   "shame": "150 minutes a week and you are negotiating like it is a hostage deal."
  },
  {
-  "q": "A decent human knows muscle-strengthening exercise should happen at least how often?",
+  "q": "How often should you do muscle-strengthening exercise?",
   "a": [
    "At least 2 days a week",
    "Once a decade, to shock the muscles",
@@ -1281,7 +1281,7 @@ module.exports = [
   "shame": "Your muscles have filed a missing persons report."
  },
  {
-  "q": "A good person would know a normal blood pressure is below what?",
+  "q": "Normal blood pressure is below what?",
   "a": [
    "120/80",
    "200/120, big numbers mean strong",
@@ -1291,7 +1291,7 @@ module.exports = [
   "shame": "You think blood pressure is scored like bowling."
  },
  {
-  "q": "Only a monster would not know a fever is generally a temperature of what or higher?",
+  "q": "A fever is what temperature or higher?",
   "a": [
    "100.4 degrees Fahrenheit (38 Celsius)",
    "98.6 degrees, any warmth is fever",
@@ -1301,7 +1301,7 @@ module.exports = [
   "shame": "Your medical instrument is the back of your hand."
  },
  {
-  "q": "A good person would know antibiotics work on what?",
+  "q": "What do antibiotics work on?",
   "a": [
    "Bacteria, not viruses like the common cold",
    "Viruses, especially colds",
@@ -1311,7 +1311,7 @@ module.exports = [
   "shame": "You demanded antibiotics for a cold. The bacteria are laughing."
  },
  {
-  "q": "Anyone who cares knows insulin is made by which organ?",
+  "q": "Which organ makes insulin?",
   "a": [
    "The pancreas",
    "The spleen",
@@ -1321,7 +1321,7 @@ module.exports = [
   "shame": "The pancreas does one famous thing and you still missed it."
  },
  {
-  "q": "A good person would know red blood cells carry oxygen using what?",
+  "q": "What in red blood cells carries oxygen?",
   "a": [
    "Hemoglobin",
    "Cholesterol",
@@ -1331,7 +1331,7 @@ module.exports = [
   "shame": "Hemoglobin. It is in every textbook you never opened."
  },
  {
-  "q": "A decent human knows which blood type is the universal red cell donor?",
+  "q": "Which blood type is the universal donor?",
   "a": [
    "O negative",
    "AB positive",
@@ -1341,7 +1341,7 @@ module.exports = [
   "shame": "O negative saves lives while you guess letters."
  },
  {
-  "q": "Only a goblin would not know the largest organ of the human body is what?",
+  "q": "What's the largest organ in the body?",
   "a": [
    "The skin",
    "The liver",
@@ -1351,7 +1351,7 @@ module.exports = [
   "shame": "You are literally wearing the answer."
  },
  {
-  "q": "A good person would know an adult human has how many bones?",
+  "q": "How many bones does an adult have?",
   "a": [
    "206",
    "About 50, give or take",
@@ -1361,7 +1361,7 @@ module.exports = [
   "shame": "206. You were off by a whole skeleton."
  },
  {
-  "q": "Anyone who gives a crap knows your kidneys mainly do what?",
+  "q": "What do your kidneys mainly do?",
   "a": [
    "Filter blood and make urine",
    "Pump blood to the lungs",
@@ -1371,7 +1371,7 @@ module.exports = [
   "shame": "Your kidneys filter your blood daily and get zero respect."
  },
  {
-  "q": "A good person would know bile, which helps digest fats, is produced by what?",
+  "q": "Which organ makes bile?",
   "a": [
    "The liver",
    "The kidneys",
@@ -1381,7 +1381,7 @@ module.exports = [
   "shame": "The liver does 500 jobs and you credited the kneecaps."
  },
  {
-  "q": "A decent human knows vitamin D mainly helps your body absorb what for bones?",
+  "q": "Vitamin D helps absorb what for bones?",
   "a": [
    "Calcium",
    "Iron",
@@ -1391,7 +1391,7 @@ module.exports = [
   "shame": "Sunshine vitamin, calcium, bones. It is a whole chain you broke."
  },
  {
-  "q": "Only a trash human would not know low iron can lead to what?",
+  "q": "Low iron can lead to what?",
   "a": [
    "Anemia",
    "Super strength",
@@ -1401,7 +1401,7 @@ module.exports = [
   "shame": "Iron makes hemoglobin and you are running on empty."
  },
  {
-  "q": "A good person would know fiber in your diet mainly helps with what?",
+  "q": "What does fiber mainly help with?",
   "a": [
    "Digestion and keeping bowels regular",
    "Making your hair shiny",
@@ -1411,7 +1411,7 @@ module.exports = [
   "shame": "Your gut is begging and you called fiber filler."
  },
  {
-  "q": "Anyone worth a damn knows eating too much sodium can raise what?",
+  "q": "Too much sodium can raise what?",
   "a": [
    "Blood pressure",
    "Your IQ",
@@ -1421,7 +1421,7 @@ module.exports = [
   "shame": "Salt raises blood pressure, not the roof. Sit down."
  },
  {
-  "q": "A good person would know sunscreen outdoors should be reapplied about how often?",
+  "q": "How often should you reapply sunscreen outdoors?",
   "a": [
    "Every 2 hours, and after swimming or sweating",
    "Once in the morning covers the whole summer",
@@ -1431,7 +1431,7 @@ module.exports = [
   "shame": "You applied sunscreen in June and called it a season pass."
  },
  {
-  "q": "A decent human knows prolonged noise at or above what level can damage hearing?",
+  "q": "Noise at what level can damage hearing over time?",
   "a": [
    "85 decibels",
    "30 decibels, a whisper is dangerous",
@@ -1441,7 +1441,7 @@ module.exports = [
   "shame": "Your ears are ringing and you think that is normal."
  },
  {
-  "q": "A good person would know the 20-20-20 eye rule means what?",
+  "q": "What does the 20-20-20 eye rule mean?",
   "a": [
    "Every 20 minutes, look at something 20 feet away for 20 seconds",
    "Blink 20 times, then stare for 20 minutes",
@@ -1451,7 +1451,7 @@ module.exports = [
   "shame": "Your eyes are fried and the fix takes 20 seconds."
  },
  {
-  "q": "Anyone who cares knows well-hydrated urine is generally what color?",
+  "q": "Well-hydrated pee is usually what color?",
   "a": [
    "Pale yellow",
    "Dark orange like soda",
@@ -1461,7 +1461,7 @@ module.exports = [
   "shame": "You are a raisin with a drivers license."
  },
  {
-  "q": "A good person would know type 2 diabetes is mainly about what?",
+  "q": "Type 2 diabetes is mainly about what?",
   "a": [
    "The body not using insulin well",
    "Eating one candy bar, once",
@@ -1471,7 +1471,7 @@ module.exports = [
   "shame": "Insulin resistance. Not one candy bar. Grow up."
  },
  {
-  "q": "Only a monster would not know vaccines work by doing what?",
+  "q": "How do vaccines work?",
   "a": [
    "Training the immune system to recognize a germ",
    "Injecting tiny doctors into your arm",
@@ -1481,7 +1481,7 @@ module.exports = [
   "shame": "Tiny doctors. You really went with tiny doctors."
  },
  {
-  "q": "A good person would know platelets in your blood help with what?",
+  "q": "What do platelets help with?",
   "a": [
    "Clotting to stop bleeding",
    "Carrying oxygen",
@@ -1491,7 +1491,7 @@ module.exports = [
   "shame": "You would bleed forever without platelets. Show some gratitude."
  },
  {
-  "q": "A decent human knows white blood cells mainly do what?",
+  "q": "What do white blood cells mainly do?",
   "a": [
    "Fight infection",
    "Carry oxygen",
@@ -1501,7 +1501,7 @@ module.exports = [
   "shame": "Your immune system works overtime for an ungrateful host."
  },
  {
-  "q": "A good person would know you should scrub your hands with soap for how long?",
+  "q": "How long should you scrub hands with soap?",
   "a": [
    "20 seconds",
    "2 seconds, a quick splash",
@@ -1511,7 +1511,7 @@ module.exports = [
   "shame": "Twenty seconds. You cannot even hum Happy Birthday twice."
  },
  {
-  "q": "Anyone who gives a crap knows visibly dirty or greasy hands need what?",
+  "q": "Visibly dirty hands need what, not just sanitizer?",
   "a": [
    "Soap and water, not just sanitizer",
    "A quick wipe on your pants",
@@ -1521,7 +1521,7 @@ module.exports = [
   "shame": "You wiped poop-adjacent hands on your jeans. We all saw."
  },
  {
-  "q": "A good person would know you should brush your teeth for how long, twice a day?",
+  "q": "How long should you brush your teeth?",
   "a": [
    "2 minutes",
    "10 seconds of aggressive scrubbing",
@@ -1531,7 +1531,7 @@ module.exports = [
   "shame": "Two minutes. Your dentist knows. Your dentist always knows."
  },
  {
-  "q": "Only a goblin would not know fluoride in toothpaste helps do what?",
+  "q": "What does fluoride in toothpaste help do?",
   "a": [
    "Strengthen enamel and prevent cavities",
    "Make teeth glow in the dark",
@@ -1541,7 +1541,7 @@ module.exports = [
   "shame": "Fluoride fights cavities while you fight basic facts."
  },
  {
-  "q": "A decent human knows cleaning between your teeth should happen how often?",
+  "q": "How often should you clean between your teeth?",
   "a": [
    "Once a day",
    "Once a year at the dentist, their problem",
@@ -1551,7 +1551,7 @@ module.exports = [
   "shame": "Flossing once a year is just an annual crime scene."
  },
  {
-  "q": "A good person would know a toothbrush should be replaced about how often?",
+  "q": "How often should you replace your toothbrush?",
   "a": [
    "Every 3 to 4 months, or when bristles fray",
    "Every 5 years, it is a family heirloom",
@@ -1561,7 +1561,7 @@ module.exports = [
   "shame": "Your toothbrush is old enough to start school."
  },
  {
-  "q": "Anyone worth a damn knows you should cough or sneeze into what?",
+  "q": "Where should you cough or sneeze?",
   "a": [
    "Your elbow or a tissue",
    "Your bare hands, then touch everything",
@@ -1571,7 +1571,7 @@ module.exports = [
   "shame": "You sneezed into your hands and then shook hands. A villain origin story."
  },
  {
-  "q": "A good person would know chicken is safely cooked at what internal temperature?",
+  "q": "Chicken is safely cooked at what temperature?",
   "a": [
    "165 degrees Fahrenheit",
    "120 degrees, still pink and juicy",
@@ -1581,7 +1581,7 @@ module.exports = [
   "shame": "Salmonella is not a seasoning."
  },
  {
-  "q": "A decent human knows your fridge should be at or below what temperature?",
+  "q": "Your fridge should be at or below what temperature?",
   "a": [
    "40 degrees Fahrenheit",
    "60 degrees, nice and cozy",
@@ -1591,7 +1591,7 @@ module.exports = [
   "shame": "Your fridge is a bacteria spa with a light bulb."
  },
  {
-  "q": "Only a monster would not know leftovers should be refrigerated within how long?",
+  "q": "How soon should leftovers go in the fridge?",
   "a": [
    "2 hours (1 hour if it is over 90 degrees out)",
    "Next morning is fine",
@@ -1601,7 +1601,7 @@ module.exports = [
   "shame": "That potato salad has been out since the party started, Kevin."
  },
  {
-  "q": "A good person would know most leftovers are safe in the fridge for how long?",
+  "q": "How long are most leftovers safe in the fridge?",
   "a": [
    "3 to 4 days",
    "3 to 4 weeks",
@@ -1611,7 +1611,7 @@ module.exports = [
   "shame": "Day nine leftovers are not leftovers, they are a science project."
  },
  {
-  "q": "Anyone who cares knows raw meat and produce need separate cutting boards to prevent what?",
+  "q": "Separate boards for raw meat and produce prevent what?",
   "a": [
    "Cross-contamination",
    "The vegetables getting jealous",
@@ -1621,7 +1621,7 @@ module.exports = [
   "shame": "You seasoned the salad with raw chicken juice."
  },
  {
-  "q": "A good person would know fresh produce should be washed how before eating?",
+  "q": "How should you wash fresh produce before eating?",
   "a": [
    "Under running water",
    "With dish soap, extra clean",
@@ -1631,7 +1631,7 @@ module.exports = [
   "shame": "Soap on an apple. You are the reason labels exist."
  },
  {
-  "q": "A decent human knows which of these you should never share?",
+  "q": "Which of these should you never share?",
   "a": [
    "A toothbrush",
    "A couch",
@@ -1641,7 +1641,7 @@ module.exports = [
   "shame": "Sharing a toothbrush is just kissing with extra steps and germs."
  },
  {
-  "q": "Only a trash human would not know contact lenses should never be rinsed or stored in what?",
+  "q": "Contact lenses should never be stored in what?",
   "a": [
    "Tap water",
    "Proper contact lens solution",
@@ -1651,7 +1651,7 @@ module.exports = [
   "shame": "Tap water in your eyes can blind you. But sure, save a dollar."
  },
  {
-  "q": "A good person would know cotton swabs should never go where?",
+  "q": "Cotton swabs should never go where?",
   "a": [
    "Deep inside the ear canal",
    "On a makeup smudge",
@@ -1661,7 +1661,7 @@ module.exports = [
   "shame": "You are packing earwax in like you are loading a musket."
  },
  {
-  "q": "Anyone who gives a crap knows toenails should be cut how to prevent ingrown nails?",
+  "q": "How should toenails be cut to prevent ingrown nails?",
   "a": [
    "Straight across",
    "Into sharp little triangles",
@@ -1671,7 +1671,7 @@ module.exports = [
   "shame": "Your toenails are weapons and your feet are losing."
  },
  {
-  "q": "A good person would know drying between your toes helps prevent what?",
+  "q": "Drying between your toes helps prevent what?",
   "a": [
    "Athletes foot, a fungal infection",
    "Toe superpowers",
@@ -1681,7 +1681,7 @@ module.exports = [
   "shame": "Your feet are a swamp and the fungus has moved in."
  },
  {
-  "q": "A decent human knows brushing your tongue helps reduce what?",
+  "q": "Brushing your tongue helps reduce what?",
   "a": [
    "Bad breath from bacteria",
    "Your ability to taste",
@@ -1691,7 +1691,7 @@ module.exports = [
   "shame": "Your breath could knock a buzzard off a garbage truck."
  },
  {
-  "q": "Only a goblin would not know a reusable water bottle should be washed how often?",
+  "q": "How often should you wash a reusable water bottle?",
   "a": [
    "Daily with soap and water",
    "Monthly, if it starts tasting alive",
@@ -1701,7 +1701,7 @@ module.exports = [
   "shame": "That bottle has a biofilm with its own zip code."
  },
  {
-  "q": "A good person would know closing the toilet lid before flushing helps reduce what?",
+  "q": "Closing the toilet lid before flushing reduces what?",
   "a": [
    "Spray of germs into the air",
    "The water bill",
@@ -1711,7 +1711,7 @@ module.exports = [
   "shame": "You have been aerosolizing toilet water onto your toothbrush."
  },
  {
-  "q": "Anyone worth a damn knows mascara should be replaced about how often to avoid eye infections?",
+  "q": "How often should mascara be replaced?",
   "a": [
    "About every 3 months",
    "Every 3 years",
@@ -1721,7 +1721,7 @@ module.exports = [
   "shame": "That mascara predates some of the people in this room."
  },
  {
-  "q": "A good person would know a kitchen sponge needs frequent replacing or sanitizing because it does what?",
+  "q": "Why does a kitchen sponge need frequent replacing?",
   "a": [
    "Harbors bacteria in its damp pores",
    "Gets too powerful over time",
@@ -1731,7 +1731,7 @@ module.exports = [
   "shame": "Your sponge is the dirtiest thing in your kitchen and you wipe counters with it."
  },
  {
-  "q": "A decent human knows you should wash your hands after handling what?",
+  "q": "You should wash hands after handling what?",
   "a": [
    "Pet waste or animals",
    "A clean book",
@@ -1741,7 +1741,7 @@ module.exports = [
   "shame": "You scooped poop and went straight for the snack bowl."
  },
  {
-  "q": "Only a monster would not know bed sheets should generally be washed how often?",
+  "q": "How often should bed sheets be washed?",
   "a": [
    "About once a week",
    "Once a year, spring cleaning",
@@ -1751,7 +1751,7 @@ module.exports = [
   "shame": "Your sheets have seen things. Wash them."
  },
  {
-  "q": "A good person would know a basic emergency kit should cover your household for at least how long?",
+  "q": "An emergency kit should cover your home for how long?",
   "a": [
    "3 days",
    "3 hours",
@@ -1761,7 +1761,7 @@ module.exports = [
   "shame": "Three days. Your kit is a granola bar and hope."
  },
  {
-  "q": "Anyone who gives a crap knows emergency water storage is about how much per person per day?",
+  "q": "How much emergency water per person per day?",
   "a": [
    "1 gallon",
    "1 cup, sip wisely",
@@ -1771,7 +1771,7 @@ module.exports = [
   "shame": "One gallon a day and you packed a juice box."
  },
  {
-  "q": "A good person would know the safest spot in a tornado is where?",
+  "q": "What's the safest spot in a tornado?",
   "a": [
    "Lowest floor, interior room, away from windows",
    "By a big window to watch it",
@@ -1781,7 +1781,7 @@ module.exports = [
   "shame": "You wanted a front-row seat to a tornado. Darwin sends his regards."
  },
  {
-  "q": "A decent human knows a tornado WARNING means what?",
+  "q": "What does a tornado warning mean?",
   "a": [
    "A tornado is spotted or indicated — take shelter now",
    "Conditions might be right later, relax",
@@ -1791,7 +1791,7 @@ module.exports = [
   "shame": "Warning means now. You treated it like a suggestion."
  },
  {
-  "q": "Only a goblin would not know during an earthquake you should do what?",
+  "q": "During an earthquake, what should you do?",
   "a": [
    "Drop, cover, and hold on",
    "Stand in a doorway like it is 1950",
@@ -1801,7 +1801,7 @@ module.exports = [
   "shame": "Drop, cover, hold on. Three words and you picked elevator."
  },
  {
-  "q": "A good person would know just how much moving floodwater can knock an adult down?",
+  "q": "How much moving floodwater can knock an adult down?",
   "a": [
    "6 inches",
    "It takes at least 3 feet",
@@ -1811,7 +1811,7 @@ module.exports = [
   "shame": "Six inches of water and you would be swept away arguing."
  },
  {
-  "q": "Anyone worth a damn knows about how much floodwater can float a small car?",
+  "q": "How much floodwater can float a small car?",
   "a": [
    "12 inches",
    "5 feet, cars are heavy",
@@ -1821,7 +1821,7 @@ module.exports = [
   "shame": "Turn around, do not drown. Your car is a boat now."
  },
  {
-  "q": "A good person would know after the last thunder, you should wait how long before going back outside?",
+  "q": "After last thunder, how long before going outside?",
   "a": [
    "30 minutes",
    "30 seconds",
@@ -1831,7 +1831,7 @@ module.exports = [
   "shame": "Lightning can strike after the storm. You are a human lightning rod."
  },
  {
-  "q": "A decent human knows a generator should run where?",
+  "q": "Where should a generator run?",
   "a": [
    "Outdoors, at least 20 feet from the home, away from windows",
    "In the garage with the door cracked",
@@ -1841,7 +1841,7 @@ module.exports = [
   "shame": "Generators indoors kill families every single year. Outside. Far."
  },
  {
-  "q": "Only a monster would not know carbon monoxide is dangerous partly because it is what?",
+  "q": "Carbon monoxide is dangerous partly because it's what?",
   "a": [
    "Colorless and odorless",
    "Bright purple and smells like roses",
@@ -1851,7 +1851,7 @@ module.exports = [
   "shame": "You cannot smell it. That is the whole point of the alarm."
  },
  {
-  "q": "A good person would know smoke alarms should be tested how often?",
+  "q": "How often should smoke alarms be tested?",
   "a": [
    "Once a month",
    "Once a decade",
@@ -1861,7 +1861,7 @@ module.exports = [
   "shame": "That chirping alarm has been begging for a battery since spring."
  },
  {
-  "q": "Anyone who cares knows a smoke alarm should be replaced about every how many years?",
+  "q": "How often should a smoke alarm be replaced?",
   "a": [
    "10 years",
    "50 years, they are heirlooms",
@@ -1871,7 +1871,7 @@ module.exports = [
   "shame": "Your smoke alarm is older than your car and twice as useless."
  },
  {
-  "q": "A good person would know PASS for a fire extinguisher stands for what?",
+  "q": "What does PASS for a fire extinguisher mean?",
   "a": [
    "Pull, Aim, Squeeze, Sweep",
    "Panic, Abandon, Sprint, Scream",
@@ -1881,7 +1881,7 @@ module.exports = [
   "shame": "Panic and sprint is honest, but it is not PASS."
  },
  {
-  "q": "A decent human knows a grease fire in a pan should be handled how?",
+  "q": "How do you handle a grease fire in a pan?",
   "a": [
    "Slide a lid on to smother it and turn off the heat",
    "Throw water on it",
@@ -1891,7 +1891,7 @@ module.exports = [
   "shame": "Water on a grease fire makes a fireball. You made a fireball."
  },
  {
-  "q": "Only a trash human would not know every home fire escape plan needs what?",
+  "q": "Every home fire escape plan needs what?",
   "a": [
    "Two ways out of each room and an outside meeting spot",
    "One exit and a group chat",
@@ -1901,7 +1901,7 @@ module.exports = [
   "shame": "Two ways out and a meeting spot. Your plan is vibes and smoke."
  },
  {
-  "q": "A good person would know during a power outage, a closed fridge keeps food cold for about how long?",
+  "q": "In a power outage, how long does a closed fridge stay cold?",
   "a": [
    "About 4 hours",
    "About 4 days",
@@ -1911,7 +1911,7 @@ module.exports = [
   "shame": "Four hours. Stop opening it to check if it is still cold."
  },
  {
-  "q": "Anyone who gives a crap knows a full, unopened freezer keeps food frozen for about how long in an outage?",
+  "q": "How long does a full freezer stay frozen in an outage?",
   "a": [
    "About 48 hours",
    "About 48 minutes",
@@ -1921,7 +1921,7 @@ module.exports = [
   "shame": "48 hours if you leave it shut. You opened it six times."
  },
  {
-  "q": "A good person would know letting a faucet drip during a hard freeze helps prevent what?",
+  "q": "Letting a faucet drip in a freeze prevents what?",
   "a": [
    "Pipes bursting from freezing",
    "The water bill going down",
@@ -1931,7 +1931,7 @@ module.exports = [
   "shame": "A dripping faucet is cheaper than a flooded house, genius."
  },
  {
-  "q": "A decent human knows the deadliest hazard in most hurricanes is what?",
+  "q": "What's the deadliest hazard in most hurricanes?",
   "a": [
    "Storm surge and flooding water",
    "The wind blowing your hat off",
@@ -1941,7 +1941,7 @@ module.exports = [
   "shame": "Water kills in hurricanes. You were worried about your hat."
  },
  {
-  "q": "Only a goblin would not know: strong earthquake near the coast, shaking stops. You do what?",
+  "q": "Strong coastal earthquake stops. What do you do?",
   "a": [
    "Move immediately to high ground inland — a tsunami may follow",
    "Go to the beach to watch the water recede",
@@ -1951,7 +1951,7 @@ module.exports = [
   "shame": "The ocean pulling back is not a show, it is a warning."
  },
  {
-  "q": "A good person would know wildfire smoke protection calls for what kind of mask?",
+  "q": "What mask protects against wildfire smoke?",
   "a": [
    "A well-fitting N95 respirator",
    "A loose bandana, cowboy style",
@@ -1961,7 +1961,7 @@ module.exports = [
   "shame": "A bandana against wildfire smoke is a costume, not protection."
  },
  {
-  "q": "Anyone worth a damn knows copies of important documents in a go-bag should be kept how?",
+  "q": "How should document copies in a go-bag be kept?",
   "a": [
    "In a waterproof bag or container",
    "Loose at the bottom under snacks",
@@ -1971,7 +1971,7 @@ module.exports = [
   "shame": "Floodwater does not care about your birth certificate. Bag it."
  },
  {
-  "q": "A good person would know why emergency kits include cash in small bills?",
+  "q": "Why keep small cash bills in an emergency kit?",
   "a": [
    "Card readers and ATMs may not work without power",
    "Cash looks cool in a crisis",
@@ -1981,7 +1981,7 @@ module.exports = [
   "shame": "No power, no card reader. Your tap-to-pay is a paperweight."
  },
  {
-  "q": "A decent human knows everyone in a home should know the location of what?",
+  "q": "Everyone at home should know the location of what?",
   "a": [
    "Water, gas, and electric shutoffs",
    "The good snacks only",
@@ -1991,7 +1991,7 @@ module.exports = [
   "shame": "A pipe bursts and you are searching the house like it is a scavenger hunt."
  },
  {
-  "q": "Only a monster would not know: you smell gas in the house. You do what?",
+  "q": "You smell gas at home. What do you do?",
   "a": [
    "Leave immediately without flipping switches, then call for help from outside",
    "Flip lights on to find the leak",
@@ -2001,7 +2001,7 @@ module.exports = [
   "shame": "One spark and the house is confetti. Get out first."
  },
  {
-  "q": "A good person would know: when people are getting off an elevator, what do you do before barging in?",
+  "q": "What do you do before getting on an elevator?",
   "a": [
    "Let them get out first",
    "Squeeze past them sideways",
@@ -2011,7 +2011,7 @@ module.exports = [
   "shame": "Wow. Even the elevator doors are judging you."
  },
  {
-  "q": "A decent human would know RSVP basically means what?",
+  "q": "What does RSVP mean?",
   "a": [
    "Please respond and say if you are coming",
    "Really Super Valuable Person",
@@ -2021,7 +2021,7 @@ module.exports = [
   "shame": "The host is planning food for a ghost now. Nice work, Casper."
  },
  {
-  "q": "A good person would know the Golden Rule is to do what?",
+  "q": "What is the Golden Rule?",
   "a": [
    "Treat others how you want to be treated",
    "Always win, even at board games",
@@ -2031,7 +2031,7 @@ module.exports = [
   "shame": "Somewhere a kindergarten teacher just felt a disturbance."
  },
  {
-  "q": "A good person would know that if someone drops their groceries everywhere, the classy move is to...",
+  "q": "Someone drops their groceries. What's the classy move?",
   "a": [
    "Ask if they need help and help pick things up",
    "Film it for content",
@@ -2041,7 +2041,7 @@ module.exports = [
   "shame": "Those rolling oranges have more character than you right now."
  },
  {
-  "q": "A good person would know: at a dinner table, if you cannot reach the salt, you should...",
+  "q": "Can't reach the salt at dinner. What do you do?",
   "a": [
    "Ask someone to pass it",
    "Climb across the table",
@@ -2051,7 +2051,7 @@ module.exports = [
   "shame": "Table manners left the chat and took the salt with them."
  },
  {
-  "q": "A good person would know a real apology usually includes what?",
+  "q": "What does a real apology include?",
   "a": [
    "Owning what you did and saying sorry for it",
    "The words 'sorry you feel that way'",
@@ -2061,7 +2061,7 @@ module.exports = [
   "shame": "That was not an apology, that was a weather report about feelings."
  },
  {
-  "q": "A good person would know active listening means you...",
+  "q": "What does active listening mean?",
   "a": [
    "Pay attention and respond to what they actually said",
    "Wait for your turn to talk louder",
@@ -2071,7 +2071,7 @@ module.exports = [
   "shame": "You heard the words the way a wall hears a podcast."
  },
  {
-  "q": "A good person would know: when a friend is venting, a helpful first question is...",
+  "q": "A friend is venting. What should you ask first?",
   "a": [
    "Do you want advice or just someone to listen?",
    "Have you tried being less upset?",
@@ -2081,7 +2081,7 @@ module.exports = [
   "shame": "Emotional support has left your body. Please reboot."
  },
  {
-  "q": "A good person would know 'gesundheit' after a sneeze is German for roughly what?",
+  "q": "What does \"gesundheit\" mean in German?",
   "a": [
    "Health",
    "Bless your nose specifically",
@@ -2091,7 +2091,7 @@ module.exports = [
   "shame": "Even your sneezes are disappointed in you."
  },
  {
-  "q": "A good person would know how to say thank you in Spanish.",
+  "q": "How do you say thank you in Spanish?",
   "a": [
    "Gracias",
    "Por favor",
@@ -2101,7 +2101,7 @@ module.exports = [
   "shame": "Gracias is basic. Your Duolingo owl is sharpening something."
  },
  {
-  "q": "A good person would know how to say thank you in French.",
+  "q": "How do you say thank you in French?",
   "a": [
    "Merci",
    "Bonjour",
@@ -2111,7 +2111,7 @@ module.exports = [
   "shame": "The French are not even mad, just deeply unsurprised."
  },
  {
-  "q": "A good person would know: if you borrow something from a friend, you return it...",
+  "q": "How should you return something you borrowed?",
   "a": [
    "Clean, on time, and in the condition you got it",
    "Eventually, when they beg",
@@ -2121,7 +2121,7 @@ module.exports = [
   "shame": "Congratulations, you are now the reason people label their tools."
  },
  {
-  "q": "A good person would know cutting in line is only acceptable when...",
+  "q": "When is cutting in line okay?",
   "a": [
    "It basically is not, unless people invite you ahead",
    "You are very important",
@@ -2131,7 +2131,7 @@ module.exports = [
   "shame": "The whole line just united against you. Beautiful community moment."
  },
  {
-  "q": "A good person would know: if you are running late to meet someone, you should...",
+  "q": "You're running late to meet someone. What do you do?",
   "a": [
    "Tell them as soon as you know",
    "Arrive and act shocked by clocks",
@@ -2141,7 +2141,7 @@ module.exports = [
   "shame": "Your friend has aged three years waiting at that table."
  },
  {
-  "q": "A good person would know: when someone holds a door for you, the bare minimum is...",
+  "q": "Someone holds a door for you. What do you do?",
   "a": [
    "Say thanks and do not dawdle",
    "Walk through like royalty",
@@ -2151,7 +2151,7 @@ module.exports = [
   "shame": "A simple thanks. That was the whole boss fight."
  },
  {
-  "q": "A good person would know: at someone else's home for dinner, before eating you usually...",
+  "q": "At someone's home, when do you start eating?",
   "a": [
    "Wait until the host starts or says dig in",
    "Start with the serving spoon",
@@ -2161,7 +2161,7 @@ module.exports = [
   "shame": "The host cooked and you brought the energy of a raccoon."
  },
  {
-  "q": "A good person would know: if you do not like the food someone cooked you, you...",
+  "q": "You dislike food someone cooked. What do you do?",
   "a": [
    "Thank them and eat what you can politely",
    "Announce it tastes like sadness",
@@ -2171,7 +2171,7 @@ module.exports = [
   "shame": "Gordon Ramsay called, he said even he has manners sometimes."
  },
  {
-  "q": "A good person would know: when a cashier is having a rough day, being a decent human means...",
+  "q": "A cashier is having a rough day. How should you act?",
   "a": [
    "Be patient and polite, it is not their fault",
    "Take it out on them personally",
@@ -2181,7 +2181,7 @@ module.exports = [
   "shame": "That cashier deserves a raise just for surviving you."
  },
  {
-  "q": "A good person would know: if you bump into someone, you say...",
+  "q": "You bump into someone. What do you say?",
   "a": [
    "Sorry, are you okay?",
    "Watch where I am going",
@@ -2191,9 +2191,9 @@ module.exports = [
   "shame": "Basic collision etiquette and you still crashed."
  },
  {
-  "q": "A good person would know: texting someone at 3 a.m. about non-urgent stuff is...",
+  "q": "Is texting someone at 3 a.m. about nothing rude?",
   "a": [
-   "Rude, wait until a reasonable hour",
+   "Yes, wait until a reasonable hour",
    "Fine if you use all caps",
    "A great way to show passion",
    "Only rude on weekdays"
@@ -2201,7 +2201,7 @@ module.exports = [
   "shame": "You are the reason phones have Do Not Disturb."
  },
  {
-  "q": "A good person would know a white cane usually signals the person using it is...",
+  "q": "What does a white cane usually mean?",
   "a": [
    "Blind or has low vision",
    "Looking for buried treasure",
@@ -2211,7 +2211,7 @@ module.exports = [
   "shame": "That cane is doing more guiding than your conscience."
  },
  {
-  "q": "A good person would know Braille is read by...",
+  "q": "How do you read Braille?",
   "a": [
    "Feeling raised dots with your fingertips",
    "Listening to the bumps hum",
@@ -2221,7 +2221,7 @@ module.exports = [
   "shame": "Louis Braille invented this as a teenager. What is your excuse?"
  },
  {
-  "q": "A good person would know each Braille character is based on a cell of how many dot positions?",
+  "q": "How many dot spots are in a Braille cell?",
   "a": [
    "Six",
    "Two",
@@ -2231,17 +2231,17 @@ module.exports = [
   "shame": "Six dots. Even a dice could have helped you there."
  },
  {
-  "q": "A good person would know American Sign Language is...",
+  "q": "Is American Sign Language just signed English?",
   "a": [
-   "Its own language, not just signed English",
-   "The same sign language used everywhere on Earth",
-   "Only used underwater",
-   "Just spelling with your fingers"
+   "No, it's its own language",
+   "Yes, and it's the same everywhere on Earth",
+   "Yes, but only underwater",
+   "Yes, just spelling with your fingers"
   ],
   "shame": "ASL has grammar. Your answer barely did."
  },
  {
-  "q": "A good person would know: when you see a guide dog in a harness working, you should...",
+  "q": "What should you do around a working guide dog?",
   "a": [
    "Not pet or distract it without the handler's OK",
    "Pet it, it looks lonely",
@@ -2251,7 +2251,7 @@ module.exports = [
   "shame": "That dog has a job. Unlike your answer, it is doing it well."
  },
  {
-  "q": "A good person would know a service animal is trained to...",
+  "q": "What is a service animal trained to do?",
   "a": [
    "Perform specific tasks related to a person's disability",
    "Be cute in public",
@@ -2261,7 +2261,7 @@ module.exports = [
   "shame": "The dog is trained. You, apparently, are still in beta."
  },
  {
-  "q": "A good person would know: never grab or push someone's wheelchair because...",
+  "q": "Why shouldn't you grab someone's wheelchair?",
   "a": [
    "It is part of their personal space and they did not ask",
    "Wheelchairs are allergic to hands",
@@ -2271,7 +2271,7 @@ module.exports = [
   "shame": "Hands off. That chair is not a shopping cart."
  },
  {
-  "q": "A good person would know alt text on an image is there to...",
+  "q": "What is alt text on an image for?",
   "a": [
    "Describe the image for people using screen readers",
    "Hide secret messages for spies",
@@ -2281,7 +2281,7 @@ module.exports = [
   "shame": "Screen readers cannot read your mind. Shocking, I know."
  },
  {
-  "q": "A good person would know a screen reader does what?",
+  "q": "What does a screen reader do?",
   "a": [
    "Reads digital text aloud or sends it to a Braille display",
    "Cleans your monitor",
@@ -2291,7 +2291,7 @@ module.exports = [
   "shame": "The computer reads better than you answered."
  },
  {
-  "q": "A good person would know captions on a video mainly help people who...",
+  "q": "Who do video captions mainly help?",
   "a": [
    "Are deaf or hard of hearing, and anyone in a noisy room",
    "Hate the sound of voices",
@@ -2301,9 +2301,9 @@ module.exports = [
   "shame": "Captions: not just for watching TV at 2 a.m. anymore."
  },
  {
-  "q": "A good person would know: parking in an accessible space 'just for a minute' without a permit is...",
+  "q": "Can you park in an accessible spot without a permit?",
   "a": [
-   "Still wrong and can get you ticketed or towed",
+   "No, you can be ticketed or towed",
    "Fine if your hazards are on",
    "Fine if you run really fast",
    "A loophole for the bold"
@@ -2311,7 +2311,7 @@ module.exports = [
   "shame": "Hazard lights are not a permit, genius."
  },
  {
-  "q": "A good person would know curb cuts in sidewalks help wheelchair users and also...",
+  "q": "Who else do curb cuts help besides wheelchair users?",
   "a": [
    "People with strollers, carts, and luggage",
    "Only skateboarders",
@@ -2321,7 +2321,7 @@ module.exports = [
   "shame": "Turns out making life easier helps more people. Wild concept."
  },
  {
-  "q": "A good person would know: talking to a deaf person who lip-reads, you should...",
+  "q": "How should you talk to a deaf lip-reader?",
   "a": [
    "Face them, speak clearly, and not cover your mouth",
    "Shout like a foghorn",
@@ -2331,17 +2331,17 @@ module.exports = [
   "shame": "Shouting is not a volume knob for understanding."
  },
  {
-  "q": "A good person would know not all blind people...",
+  "q": "How much vision do many blind people have?",
   "a": [
-   "See complete darkness, many have some vision",
-   "Have superhuman hearing like a bat",
-   "Can identify everyone by smell alone",
-   "Prefer strangers grabbing their arm without asking"
+   "Some vision, not always total darkness",
+   "Superhuman hearing like a bat",
+   "They identify everyone by smell alone",
+   "They want strangers grabbing their arm"
   ],
   "shame": "Blindness is a spectrum, not a superhero origin story."
  },
  {
-  "q": "A good person would know: if you are not sure whether to offer help to a disabled person, you...",
+  "q": "Unsure if a disabled person wants help. What do you do?",
   "a": [
    "Ask politely and accept no for an answer",
    "Grab them and start helping anyway",
@@ -2351,7 +2351,7 @@ module.exports = [
   "shame": "Ask first. Revolutionary technology called consent."
  },
  {
-  "q": "A good person would know color blindness usually means...",
+  "q": "What does color blindness usually mean?",
   "a": [
    "Difficulty telling certain colors apart, not seeing only black and white",
    "Seeing the world like an old movie",
@@ -2361,7 +2361,7 @@ module.exports = [
   "shame": "The world is not a 1940s film for them, but your answer was."
  },
  {
-  "q": "A good person would know good color contrast on signs and websites helps...",
+  "q": "Who does good color contrast on signs help?",
   "a": [
    "People with low vision read them",
    "Only graphic designers feel fancy",
@@ -2371,7 +2371,7 @@ module.exports = [
   "shame": "Light gray text on white: a crime against eyeballs everywhere."
  },
  {
-  "q": "A good person would know a 'quiet hour' at a store usually means...",
+  "q": "What is a store \"quiet hour\"?",
   "a": [
    "Lower lights and sounds for people sensitive to sensory overload",
    "Nobody is allowed to buy anything",
@@ -2381,7 +2381,7 @@ module.exports = [
   "shame": "Less beeping, less suffering. You could learn from the store."
  },
  {
-  "q": "A good person would know: do not move a person's cane, walker, or mobility aid because...",
+  "q": "Why shouldn't you move someone's cane or walker?",
   "a": [
    "They may need it exactly where they left it to get around",
    "Mobility aids get homesick",
@@ -2391,7 +2391,7 @@ module.exports = [
   "shame": "You moved their legs, basically. Put it back."
  },
  {
-  "q": "A good person would know the Americans with Disabilities Act, the big U.S. accessibility law, passed in...",
+  "q": "When did the Americans with Disabilities Act pass?",
   "a": [
    "1990",
    "1776",
@@ -2401,7 +2401,7 @@ module.exports = [
   "shame": "1990. It is younger than some of your excuses."
  },
  {
-  "q": "A good person would know: during a heat wave, checking on an elderly neighbor should include asking about...",
+  "q": "During a heat wave, what should you ask an elderly neighbor?",
   "a": [
    "Water, cooling, and whether they feel okay",
    "Their opinion on your outfit",
@@ -2411,7 +2411,7 @@ module.exports = [
   "shame": "Heat kills quietly. Your answer did it loudly."
  },
  {
-  "q": "A good person would know a pile of uncollected mail at a neighbor's house can be a sign to...",
+  "q": "Mail piles up at a neighbor's. What should you do?",
   "a": [
    "Check in on them or contact someone who can",
    "Steal the coupons",
@@ -2421,7 +2421,7 @@ module.exports = [
   "shame": "That mailbox was waving a red flag and you waved back."
  },
  {
-  "q": "A good person would know: shoveling an elderly neighbor's walkway matters because...",
+  "q": "Why shovel an elderly neighbor's walkway?",
   "a": [
    "A fall on ice can cause serious injury",
    "Snow is scared of shovels",
@@ -2431,7 +2431,7 @@ module.exports = [
   "shame": "One icy step can break a hip. But sure, stay cozy."
  },
  {
-  "q": "A good person would know common fall hazards at home for older adults include...",
+  "q": "What are common fall hazards at home for older adults?",
   "a": [
    "Loose rugs, cords, and poor lighting",
    "Too many houseplants judging them",
@@ -2441,7 +2441,7 @@ module.exports = [
   "shame": "That throw rug is a tripwire with a floral pattern."
  },
  {
-  "q": "A good person would know grab bars in a bathroom are there to...",
+  "q": "What are bathroom grab bars for?",
   "a": [
    "Give someone something sturdy to hold to prevent falls",
    "Hang towels only, never touch them",
@@ -2451,7 +2451,7 @@ module.exports = [
   "shame": "Towel racks are not grab bars, and neither is your judgment."
  },
  {
-  "q": "A good person would know: if an older person gets a call claiming a grandchild is in trouble and needs gift cards, that is likely...",
+  "q": "A caller says your grandchild needs gift cards. What is it?",
   "a": [
    "A scam, verify by calling family directly",
    "A totally normal bank procedure",
@@ -2461,7 +2461,7 @@ module.exports = [
   "shame": "Gift cards are for birthdays, not bail money."
  },
  {
-  "q": "A good person would know nobody legitimate will ask you to pay a bill or fine with...",
+  "q": "What will no real bill collector ask you to pay with?",
   "a": [
    "Gift cards",
    "A normal payment method you can verify",
@@ -2471,17 +2471,17 @@ module.exports = [
   "shame": "If they want gift cards, they want your money, not your payment."
  },
  {
-  "q": "A good person would know: when talking with someone hard of hearing, shouting usually...",
+  "q": "Does shouting help someone hard of hearing?",
   "a": [
-   "Distorts your voice and does not help much",
-   "Makes words magically clearer",
-   "Is required by law",
-   "Works better in all caps"
+   "No, it distorts your voice",
+   "Yes, it makes words clearer",
+   "Yes, it's required by law",
+   "Yes, like typing in all caps"
   ],
   "shame": "Volume is not clarity. Ask any toddler."
  },
  {
-  "q": "A good person would know offering your seat on a bus makes sense when...",
+  "q": "When should you offer your bus seat to someone?",
   "a": [
    "Someone elderly, pregnant, injured, or disabled needs it more",
    "You want applause",
@@ -2491,7 +2491,7 @@ module.exports = [
   "shame": "Your bag does not have knees. Move it."
  },
  {
-  "q": "A good person would know: if a neighbor's package is sitting out in the rain and you know them, a kind move is...",
+  "q": "A neighbor's package sits in rain. What's a kind move?",
   "a": [
    "Move it somewhere dry or let them know",
    "Open it to check for snacks",
@@ -2501,7 +2501,7 @@ module.exports = [
   "shame": "Porch pirates start somewhere. Apparently here."
  },
  {
-  "q": "A good person would know smoke alarms should generally be tested...",
+  "q": "How often should you test smoke alarms?",
   "a": [
    "About once a month",
    "Once a decade",
@@ -2511,7 +2511,7 @@ module.exports = [
   "shame": "That chirp at 3 a.m. is the alarm begging for attention."
  },
  {
-  "q": "A good person would know carbon monoxide is dangerous partly because it is...",
+  "q": "Why is carbon monoxide so dangerous?",
   "a": [
    "Colorless and odorless",
    "Bright purple and loud",
@@ -2521,7 +2521,7 @@ module.exports = [
   "shame": "You cannot smell it. That is the whole terrifying point."
  },
  {
-  "q": "A good person would know: if you find a lost dog with a tag, you should...",
+  "q": "You find a lost dog with a tag. What do you do?",
   "a": [
    "Call the number on the tag if it is safe to approach",
    "Keep it, finders keepers",
@@ -2531,7 +2531,7 @@ module.exports = [
   "shame": "That dog has a family and a better moral compass."
  },
  {
-  "q": "A good person would know keeping a list of medications handy helps older adults because...",
+  "q": "Why should older adults keep a medication list handy?",
   "a": [
    "Doctors and emergency responders may need it fast",
    "Lists are collectible",
@@ -2541,17 +2541,17 @@ module.exports = [
   "shame": "In an emergency, memory is the first thing to clock out."
  },
  {
-  "q": "A good person would know older adults may not feel thirst as strongly, so they can...",
+  "q": "Why can older adults get dehydrated easily?",
   "a": [
-   "Get dehydrated without noticing as easily",
-   "Live on air and spite",
-   "Never need water in summer",
-   "Turn into raisins instantly"
+   "They may not feel thirst strongly",
+   "They live on air and spite",
+   "They never need water in summer",
+   "They turn into raisins instantly"
   ],
   "shame": "Drink water. Yes, you too, hypocrite."
  },
  {
-  "q": "A good person would know: bringing a neighbor's trash bins in from the curb is...",
+  "q": "Bringing in a neighbor's trash bins is what?",
   "a": [
    "A small kindness, especially if they struggle with mobility",
    "A declaration of war",
@@ -2561,7 +2561,7 @@ module.exports = [
   "shame": "It takes thirty seconds. Your excuses take longer."
  },
  {
-  "q": "A good person would know: if you hear a neighbor fall and calling for help, you should...",
+  "q": "You hear a neighbor fall and call for help. What do you do?",
   "a": [
    "Respond, and call emergency services if needed",
    "Turn the TV up",
@@ -2571,7 +2571,7 @@ module.exports = [
   "shame": "That was a human, not a sound effect."
  },
  {
-  "q": "A good person would know night-lights in hallways help prevent...",
+  "q": "What do hallway night-lights help prevent?",
   "a": [
    "Falls during nighttime trips to the bathroom",
    "Ghosts from getting lost",
@@ -2581,7 +2581,7 @@ module.exports = [
   "shame": "The cat is still plotting, but at least grandma can see."
  },
  {
-  "q": "A good person would know: returning a borrowed ladder, tool, or dish means...",
+  "q": "How should you return a borrowed tool or dish?",
   "a": [
    "Bring it back promptly and say thanks",
    "Keep it until they buy a new one",
@@ -2591,7 +2591,7 @@ module.exports = [
   "shame": "Borrowed forever is just theft with extra steps."
  },
  {
-  "q": "A good person would know: if your music is blasting late at night, your neighbors...",
+  "q": "Your music blasts late at night. How do neighbors feel?",
   "a": [
    "Probably hate it, turn it down",
    "Are secretly dancing along",
@@ -2601,7 +2601,7 @@ module.exports = [
   "shame": "Your playlist is not a public service."
  },
  {
-  "q": "A good person would know a food pantry mainly does what?",
+  "q": "What does a food pantry do?",
   "a": [
    "Gives food directly to people who need it",
    "Sells gourmet snacks",
@@ -2611,7 +2611,7 @@ module.exports = [
   "shame": "Pantry, not party. People are hungry out there."
  },
  {
-  "q": "A good person would know food banks often prefer cash donations because...",
+  "q": "Why do food banks often prefer cash donations?",
   "a": [
    "They can buy food in bulk at lower prices",
    "Cash tastes better",
@@ -2621,17 +2621,17 @@ module.exports = [
   "shame": "Your random can of water chestnuts was not the hero move."
  },
  {
-  "q": "A good person would know donating expired food to a food drive is...",
+  "q": "Is donating expired food helpful?",
   "a": [
-   "Not helpful, they usually have to throw it away",
+   "No, they usually throw it away",
    "Fine if the can looks brave",
-   "A vintage gift",
-   "Better than nothing in every case"
+   "Yes, it's a vintage gift",
+   "Always better than nothing"
   ],
   "shame": "Expired beans are not charity, they are trash with a bow."
  },
  {
-  "q": "A good person would know whole blood donation is usually allowed again after about...",
+  "q": "How long before you can donate whole blood again?",
   "a": [
    "56 days",
    "56 minutes",
@@ -2641,7 +2641,7 @@ module.exports = [
   "shame": "Your blood refills. Your excuses apparently do too."
  },
  {
-  "q": "A good person would know the universal red blood cell donor type is...",
+  "q": "What is the universal red blood cell donor type?",
   "a": [
    "O negative",
    "AB positive",
@@ -2651,7 +2651,7 @@ module.exports = [
   "shame": "O negative saves lives while you were guessing soda."
  },
  {
-  "q": "A good person would know before donating blood you generally should...",
+  "q": "What should you do before donating blood?",
   "a": [
    "Eat, hydrate, and bring ID",
    "Run a marathon first",
@@ -2661,7 +2661,7 @@ module.exports = [
   "shame": "Fainting on the snack table is not a donation strategy."
  },
  {
-  "q": "A good person would know CPR chest compressions for an adult should be about...",
+  "q": "CPR pushes per minute should be about how many?",
   "a": [
    "100 to 120 per minute",
    "10 per minute, nice and chill",
@@ -2671,7 +2671,7 @@ module.exports = [
   "shame": "Stayin' Alive tempo, not a funeral march."
  },
  {
-  "q": "A good person would know when an AED arrives, the first thing you do is...",
+  "q": "Someone brings an AED. First move?",
   "a": [
    "Turn it on and follow its voice prompts",
    "Shake it like a vending machine",
@@ -2681,7 +2681,7 @@ module.exports = [
   "shame": "The machine literally talks you through it. Listen to the box."
  },
  {
-  "q": "A good person would know the fire extinguisher steps PASS stand for...",
+  "q": "What does PASS stand for with a fire extinguisher?",
   "a": [
    "Pull, Aim, Squeeze, Sweep",
    "Panic, Argue, Scream, Sprint",
@@ -2691,7 +2691,7 @@ module.exports = [
   "shame": "PASS. Even the acronym was trying to help you pass."
  },
  {
-  "q": "A good person would know: if someone is choking and cannot speak or cough effectively, you should...",
+  "q": "Someone is choking and can't speak. What do you do?",
   "a": [
    "Call emergency services and give abdominal thrusts if trained",
    "Offer them a sandwich",
@@ -2701,7 +2701,7 @@ module.exports = [
   "shame": "Choking is not a chill-and-wait situation."
  },
  {
-  "q": "A good person would know plastic shopping bags usually should NOT go in curbside recycling bins because...",
+  "q": "Why keep plastic bags out of curbside recycling?",
   "a": [
    "They tangle up sorting machinery",
    "Recycling trucks fear bags",
@@ -2711,7 +2711,7 @@ module.exports = [
   "shame": "One bag can jam the whole line. Chaos goblin energy."
  },
  {
-  "q": "A good person would know used batteries should generally go to...",
+  "q": "Where should used batteries go?",
   "a": [
    "A hazardous waste or battery recycling drop-off",
    "The regular trash, always",
@@ -2721,7 +2721,7 @@ module.exports = [
   "shame": "Batteries in trash can start fires. Literal dumpster fire."
  },
  {
-  "q": "A good person would know compost needs a mix of 'greens' and 'browns,' like...",
+  "q": "What mix does compost need?",
   "a": [
    "Food scraps and dry leaves or cardboard",
    "Paint and glitter",
@@ -2731,7 +2731,7 @@ module.exports = [
   "shame": "Your compost pile is just a trash heap with dreams."
  },
  {
-  "q": "A good person would know 'leave no trace' at a park means...",
+  "q": "What does \"leave no trace\" at a park mean?",
   "a": [
    "Pack out your trash and leave it as you found it",
    "Hide trash really well",
@@ -2741,7 +2741,7 @@ module.exports = [
   "shame": "Nature is not your junk drawer."
  },
  {
-  "q": "A good person would know volunteering with kids often requires...",
+  "q": "What does volunteering with kids often require?",
   "a": [
    "A background check and training",
    "Just showing up with candy",
@@ -2751,7 +2751,7 @@ module.exports = [
   "shame": "Safeguarding kids is not red tape, it is the point."
  },
  {
-  "q": "A good person would know animal shelter volunteers often help by...",
+  "q": "How do animal shelter volunteers help?",
   "a": [
    "Walking, socializing, and cleaning up after animals",
    "Teaching dogs to drive",
@@ -2761,7 +2761,7 @@ module.exports = [
   "shame": "The cats have seen things. Mostly your answer."
  },
  {
-  "q": "A good person would know: after a disaster, showing up uninvited to help can...",
+  "q": "After a disaster, why not just show up to help?",
   "a": [
    "Get in the way, donate or volunteer through organized groups instead",
    "Always be the best move",
@@ -2771,7 +2771,7 @@ module.exports = [
   "shame": "Good intentions plus no plan equals extra traffic."
  },
  {
-  "q": "A good person would know a library card usually lets you borrow...",
+  "q": "What can you borrow free with a library card?",
   "a": [
    "Books, and often movies, ebooks, and more, for free",
    "The librarian's car",
@@ -2781,7 +2781,7 @@ module.exports = [
   "shame": "Free books and you still chose ignorance. Bold."
  },
  {
-  "q": "A good person would know: if you find a used needle during a litter cleanup, you should...",
+  "q": "You find a used needle cleaning litter. What do you do?",
   "a": [
    "Not touch it with bare hands, use proper tools or report it",
    "Pick it up barehanded like a hero",
@@ -2791,17 +2791,17 @@ module.exports = [
   "shame": "Bare hands and needles: a medical bill speedrun."
  },
  {
-  "q": "A good person would know planting a tree is only half the job because young trees also need...",
+  "q": "Why do young trees need more than planting?",
   "a": [
-   "Regular watering while they get established",
+   "They need regular watering while getting established",
    "Daily compliments only",
    "A tiny fence of excuses",
-   "To be left completely alone forever"
+   "Nothing, leave them alone forever"
   ],
   "shame": "You planted a stick and called it environmentalism."
  },
  {
-  "q": "A good person would know a 501(c)(3) is a type of...",
+  "q": "What is a 501(c)(3)?",
   "a": [
    "Tax-exempt nonprofit organization in the U.S.",
    "Secret spy club",
@@ -2811,7 +2811,7 @@ module.exports = [
   "shame": "It is on every charity website you never read."
  },
  {
-  "q": "A good person would know before donating to an unfamiliar charity, a smart check is...",
+  "q": "How do you check an unfamiliar charity first?",
   "a": [
    "Look it up on a charity database and verify its real name and tax ID",
    "Trust whoever called you",
@@ -2821,7 +2821,7 @@ module.exports = [
   "shame": "Scammers love people who donate on vibes."
  },
  {
-  "q": "A good person would know an employer's matching gift program means...",
+  "q": "What is an employer matching gift program?",
   "a": [
    "Your employer may donate extra to match your gift",
    "Your boss matches your outfit",
@@ -2831,7 +2831,7 @@ module.exports = [
   "shame": "Free money for charity and you left it on the table."
  },
  {
-  "q": "A good person would know an 'unrestricted' donation lets a charity...",
+  "q": "What can a charity do with an unrestricted donation?",
   "a": [
    "Use it where the need is greatest",
    "Buy a boat for the CEO",
@@ -2841,17 +2841,17 @@ module.exports = [
   "shame": "Trusting experts with money: a radical idea."
  },
  {
-  "q": "A good person would know donating junk you would throw away, like stained broken stuff, to a thrift charity is...",
+  "q": "Is donating broken, stained junk generous?",
   "a": [
-   "Not generous, it costs them time and disposal money",
-   "A tax strategy",
-   "How thrift stores get rich",
+   "No, it costs them disposal money",
+   "Yes, it's a tax strategy",
+   "Yes, that's how thrift stores get rich",
    "Fine if you feel good about it"
   ],
   "shame": "Your broken lamp is not a blessing, it is a chore."
  },
  {
-  "q": "A good person would know toy drives usually ask for toys that are...",
+  "q": "What kind of toys do toy drives usually want?",
   "a": [
    "New and unwrapped",
    "Used and mysterious",
@@ -2861,7 +2861,7 @@ module.exports = [
   "shame": "Some kid deserves better than your garage leftovers."
  },
  {
-  "q": "A good person would know a charity's Form 990 is...",
+  "q": "What is a charity's Form 990?",
   "a": [
    "A public annual filing showing finances and activities",
    "A secret password",
@@ -2871,7 +2871,7 @@ module.exports = [
   "shame": "The receipts are public. You just never looked."
  },
  {
-  "q": "A good person would know 'philanthropy' comes from Greek roots meaning roughly...",
+  "q": "What does \"philanthropy\" mean in Greek roots?",
   "a": [
    "Love of humanity",
    "Love of fancy galas",
@@ -2881,7 +2881,7 @@ module.exports = [
   "shame": "Love of humanity. You are currently failing the course."
  },
  {
-  "q": "A good person would know altruism means...",
+  "q": "What does altruism mean?",
   "a": [
    "Caring about others' well-being, even at cost to yourself",
    "Posting about helping without helping",
@@ -2891,7 +2891,7 @@ module.exports = [
   "shame": "Altruism is not a pasta, but your answer was half-baked."
  },
  {
-  "q": "A good person would know recurring monthly donations help charities because...",
+  "q": "Why do monthly donations help charities?",
   "a": [
    "Predictable income makes planning easier",
    "Charities love surprises only",
@@ -2901,7 +2901,7 @@ module.exports = [
   "shame": "Steady help beats one dramatic gesture. Usually."
  },
  {
-  "q": "A good person would know a donor-advised fund lets you...",
+  "q": "What does a donor-advised fund let you do?",
   "a": [
    "Donate now and recommend grants to charities over time",
    "Advise donors on outfits",
@@ -2911,7 +2911,7 @@ module.exports = [
   "shame": "Fancy name, simple idea, and still you missed it."
  },
  {
-  "q": "A good person would know registering as an organ donor generally means...",
+  "q": "What does registering as an organ donor mean?",
   "a": [
    "Your organs may be used to save lives after your death",
    "Doctors can take organs anytime",
@@ -2921,7 +2921,7 @@ module.exports = [
   "shame": "You cannot take them with you. Someone else could use them."
  },
  {
-  "q": "A good person would know joining a bone marrow registry usually starts with...",
+  "q": "How do you join a bone marrow registry?",
   "a": [
    "A cheek swab",
    "Surgery on day one",
@@ -2931,7 +2931,7 @@ module.exports = [
   "shame": "A cheek swab. That was the whole scary first step."
  },
  {
-  "q": "A good person would know a charity wishlist or registry is useful because...",
+  "q": "Why is a charity wishlist useful?",
   "a": [
    "You buy exactly what they actually need",
    "It is a surprise party list",
@@ -2941,7 +2941,7 @@ module.exports = [
   "shame": "They asked for diapers and you brought scented candles."
  },
  {
-  "q": "A good person would know judging a charity only by low overhead can mislead because...",
+  "q": "Why can low overhead mislead when judging charities?",
   "a": [
    "Spending on staff and systems can make programs work better",
    "Overhead is the only number that exists",
@@ -2951,7 +2951,7 @@ module.exports = [
   "shame": "Penny-wise, mission-foolish. Classic."
  },
  {
-  "q": "A good person would know a grant is money given to...",
+  "q": "What is a grant?",
   "a": [
    "Support a specific project or purpose, often with reporting required",
    "Anyone who asks nicely once",
@@ -2961,7 +2961,7 @@ module.exports = [
   "shame": "Grants come with homework. Unlike your answer."
  },
  {
-  "q": "A good person would know an endowment is money a nonprofit...",
+  "q": "What does a nonprofit do with an endowment?",
   "a": [
    "Invests so earnings can support it long-term",
    "Spends in one wild weekend",
@@ -2971,7 +2971,7 @@ module.exports = [
   "shame": "Long-term thinking: not your strong suit today."
  },
  {
-  "q": "A good person would know crowdfunding for a stranger is smartest when you...",
+  "q": "What's smart before crowdfunding for a stranger?",
   "a": [
    "Verify the story and understand platform fees first",
    "Share it before reading it",
@@ -2981,7 +2981,7 @@ module.exports = [
   "shame": "Emotional photos are not fact-checking."
  },
  {
-  "q": "A good person would know 'pay it forward' means...",
+  "q": "What does \"pay it forward\" mean?",
   "a": [
    "Passing a kindness on to someone else",
    "Paying your bills early",
@@ -2991,7 +2991,7 @@ module.exports = [
   "shame": "Kindness is not a chain email from 2007."
  },
  {
-  "q": "A good person would know: if a charity caller pressures you to donate right now and will not send information, you should...",
+  "q": "A charity caller pressures you to donate now. What do you do?",
   "a": [
    "Hang up and research or donate directly later",
    "Give your card number fast",
@@ -3001,7 +3001,7 @@ module.exports = [
   "shame": "Pressure plus secrecy equals scam. Every time."
  },
  {
-  "q": "A good person would know chocolate is dangerous for dogs mainly because of which ingredient?",
+  "q": "Chocolate hurts dogs because of which ingredient?",
   "a": [
    "Theobromine, which dogs break down very slowly",
    "Cocoa butter, which makes them too fancy",
@@ -3011,7 +3011,7 @@ module.exports = [
   "shame": "You'd hand a dog a candy bar and call it love. Wow."
  },
  {
-  "q": "A decent cat owner would know which common flower can cause fatal kidney failure in cats, even from pollen or vase water?",
+  "q": "Which flower can kill cats, even from pollen?",
   "a": [
    "Lilies",
    "Daisies",
@@ -3021,7 +3021,7 @@ module.exports = [
   "shame": "Your cat is filing a restraining order against your bouquet."
  },
  {
-  "q": "Someone who actually cares about their dog would know grapes and raisins can cause what?",
+  "q": "What can grapes and raisins cause in dogs?",
   "a": [
    "Sudden kidney failure",
    "Instant superpowers",
@@ -3031,7 +3031,7 @@ module.exports = [
   "shame": "One raisin for you, an emergency vet bill for the dog you supposedly love."
  },
  {
-  "q": "A good person would know onions and garlic are toxic to dogs and cats because they can damage what?",
+  "q": "Onions and garlic damage what in dogs and cats?",
   "a": [
    "Red blood cells",
    "Their sense of fashion",
@@ -3041,7 +3041,7 @@ module.exports = [
   "shame": "Seasoning your pet's food like a tiny steak. Bold and terrible."
  },
  {
-  "q": "A caring dog owner would check peanut butter for which sweetener that can kill dogs?",
+  "q": "Which peanut butter sweetener can kill dogs?",
   "a": [
    "Xylitol, also called birch sugar",
    "Stevia leaf extract",
@@ -3051,7 +3051,7 @@ module.exports = [
   "shame": "Reading labels is hard, but burying a dog is harder, genius."
  },
  {
-  "q": "A good person would never leave a dog in a parked car on a warm day because the inside temperature can do what?",
+  "q": "Why never leave a dog in a warm parked car?",
   "a": [
    "Rise dangerously fast, even with windows cracked",
    "Stay exactly the same if the dog believes hard enough",
@@ -3061,7 +3061,7 @@ module.exports = [
   "shame": "Cracked windows. That's your plan? The dog deserves better."
  },
  {
-  "q": "Before walking a dog on summer pavement, a decent human would do what test?",
+  "q": "What test checks if pavement is too hot for dogs?",
   "a": [
    "Press the back of their hand to the pavement for several seconds",
    "Ask the pavement nicely if it's hot",
@@ -3071,7 +3071,7 @@ module.exports = [
   "shame": "Your dog's feet are not barbecue, you absolute menace."
  },
  {
-  "q": "A good pet owner would know pets need what available at all times, refreshed daily?",
+  "q": "What must pets have at all times, refreshed daily?",
   "a": [
    "Clean drinking water",
    "A tiny espresso",
@@ -3081,7 +3081,7 @@ module.exports = [
   "shame": "Hydration is basic. Even houseplants are judging you."
  },
  {
-  "q": "Which vaccine is legally required for dogs in most places because the disease is almost always fatal once symptoms show?",
+  "q": "Which legally required dog vaccine prevents a fatal disease?",
   "a": [
    "Rabies",
    "Kennel cough",
@@ -3091,7 +3091,7 @@ module.exports = [
   "shame": "Skipping rabies shots is not a personality, it's a hazard."
  },
  {
-  "q": "A responsible pet owner knows spaying or neutering mainly prevents what?",
+  "q": "Spaying or neutering mainly prevents what?",
   "a": [
    "Unwanted litters and many shelter animals",
    "Your pet ever being happy again",
@@ -3101,7 +3101,7 @@ module.exports = [
   "shame": "One litter later and you're running an accidental puppy warehouse."
  },
  {
-  "q": "A good person would know a microchip only helps find a lost pet if you do what?",
+  "q": "A microchip only helps if you do what?",
   "a": [
    "Keep your contact info registered and up to date",
    "Charge it every night like a phone",
@@ -3111,7 +3111,7 @@ module.exports = [
   "shame": "A microchip with your old number is just expensive confetti under the skin."
  },
  {
-  "q": "A decent cat owner scoops the litter box how often, at minimum?",
+  "q": "How often should you scoop a litter box?",
   "a": [
    "Daily",
    "Once a month, as a treat",
@@ -3121,7 +3121,7 @@ module.exports = [
   "shame": "You wouldn't use a toilet that hadn't flushed in a week, you goblin."
  },
  {
-  "q": "A good person would know a wagging tail on a dog always means what?",
+  "q": "What does a wagging tail always mean?",
   "a": [
    "Nothing by itself — it can mean excitement, stress, or arousal, not just friendliness",
    "Pure joy, guaranteed, go hug its face",
@@ -3131,7 +3131,7 @@ module.exports = [
   "shame": "Reading one tail wag and diving in face-first. Darwin is taking notes."
  },
  {
-  "q": "Which dog body-language sign often means 'I'm stressed, give me space'?",
+  "q": "Which dog sign means the dog is stressed?",
   "a": [
    "Showing the whites of the eyes, called whale eye",
    "A loose, wiggly whole-body wag",
@@ -3141,7 +3141,7 @@ module.exports = [
   "shame": "The dog sent a memo. You framed it and ignored it."
  },
  {
-  "q": "A good rabbit owner would know what should make up most of a rabbit's diet?",
+  "q": "What should most of a rabbit's diet be?",
   "a": [
    "Grass hay, available all day",
    "Carrots, like in cartoons",
@@ -3151,7 +3151,7 @@ module.exports = [
   "shame": "Bugs Bunny lied to you and the rabbit is paying for it."
  },
  {
-  "q": "A caring guinea pig owner knows guinea pigs cannot make which vitamin and need it in their diet?",
+  "q": "Guinea pigs need which vitamin in their diet?",
   "a": [
    "Vitamin C",
    "Vitamin B12 from steak",
@@ -3161,7 +3161,7 @@ module.exports = [
   "shame": "Scurvy. For a guinea pig. Because you couldn't be bothered."
  },
  {
-  "q": "A good person would know a goldfish in a small unfiltered bowl is what?",
+  "q": "Is a small unfiltered bowl good for a goldfish?",
   "a": [
    "Bad care — goldfish grow large and need a filtered tank with room",
    "Perfect, because goldfish stay bowl-sized forever",
@@ -3171,7 +3171,7 @@ module.exports = [
   "shame": "That fish is living in its own toilet and you call it a pet."
  },
  {
-  "q": "A decent betta fish owner would know bettas need what, not a tiny cold cup?",
+  "q": "What does a betta fish need instead of a tiny cup?",
   "a": [
    "A heated, filtered tank with space to swim",
    "A mason jar and good vibes",
@@ -3181,7 +3181,7 @@ module.exports = [
   "shame": "A cup is a prison cell with a view of your countertop."
  },
  {
-  "q": "A good bird owner would know fumes from overheated nonstick pans can do what to pet birds?",
+  "q": "What can nonstick pan fumes do to pet birds?",
   "a": [
    "Kill them quickly — their lungs are extremely sensitive",
    "Make them sing in harmony",
@@ -3191,7 +3191,7 @@ module.exports = [
   "shame": "Your omelet pan just became a chemical weapon, chef."
  },
  {
-  "q": "A dog with a swollen belly, restlessness, and trying to vomit but bringing nothing up might have bloat. A good owner would do what?",
+  "q": "Dog bloated, restless, retching nothing up — do what?",
   "a": [
    "Get to an emergency vet immediately — it can kill within hours",
    "Wait until morning to see if it passes",
@@ -3201,7 +3201,7 @@ module.exports = [
   "shame": "'Let's wait and see' is how good dogs die, you clown."
  },
  {
-  "q": "A cat that stops eating for more than about 24 hours needs a vet because cats risk what?",
+  "q": "Why does a cat not eating for 24 hours need a vet?",
   "a": [
    "Dangerous liver disease called hepatic lipidosis",
    "Becoming too mysterious",
@@ -3211,7 +3211,7 @@ module.exports = [
   "shame": "Cats don't fast for wellness. That cat needs help, not admiration."
  },
  {
-  "q": "A good puppy owner knows early socialization means what?",
+  "q": "What does early puppy socialization mean?",
   "a": [
    "Calm, positive exposure to people, sounds, and places while young",
    "Throwing the puppy into a mosh pit of strangers",
@@ -3221,7 +3221,7 @@ module.exports = [
   "shame": "Isolating a puppy then blaming it for being scared. Classic shit behavior."
  },
  {
-  "q": "Vets commonly recommend senior pets see a vet how often, because they age faster than us?",
+  "q": "How often should senior pets see a vet?",
   "a": [
    "About twice a year",
    "Once a decade",
@@ -3231,7 +3231,7 @@ module.exports = [
   "shame": "Your senior dog aged seven years while you skipped one checkup."
  },
  {
-  "q": "A good pet owner knows heartworm disease in dogs is spread by what?",
+  "q": "What spreads heartworm disease to dogs?",
   "a": [
    "Mosquito bites",
    "Sharing a water bowl",
@@ -3241,7 +3241,7 @@ module.exports = [
   "shame": "One mosquito, one preventable disease, one very preventable owner."
  },
  {
-  "q": "Declawing a cat actually involves amputating what?",
+  "q": "Declawing a cat amputates what?",
   "a": [
    "The last bone of each toe",
    "Just the nail polish",
@@ -3251,7 +3251,7 @@ module.exports = [
   "shame": "Calling amputation a manicure doesn't make you less of a villain."
  },
  {
-  "q": "A good dog owner knows dogs need exercise plus what, or they invent their own fun by destroying your house?",
+  "q": "Besides exercise, what do dogs need to not destroy your house?",
   "a": [
    "Mental enrichment like sniffing, training, and puzzle toys",
    "A bigger TV",
@@ -3261,7 +3261,7 @@ module.exports = [
   "shame": "A bored dog chewed your couch. Honestly? Fair."
  },
  {
-  "q": "The 3-3-3 rule for a newly adopted pet roughly means what?",
+  "q": "What does the 3-3-3 rule for adopted pets mean?",
   "a": [
    "3 days to decompress, 3 weeks to learn routines, 3 months to feel at home",
    "3 treats, 3 naps, 3 belly rubs and it's fully adjusted",
@@ -3271,7 +3271,7 @@ module.exports = [
   "shame": "Expecting instant love from a terrified rescue. Therapy is available."
  },
  {
-  "q": "A good person who finds a baby bird on the ground with feathers, hopping around, should usually do what?",
+  "q": "Feathery baby bird hopping on ground — do what?",
   "a": [
    "Leave it — it's likely a fledgling whose parents are nearby",
    "Take it home and raise it on bread",
@@ -3281,7 +3281,7 @@ module.exports = [
   "shame": "You didn't rescue it, you kidnapped it from its parents."
  },
  {
-  "q": "A decent human who finds injured wildlife should do what instead of feeding it?",
+  "q": "You find injured wildlife. Do what instead of feeding it?",
   "a": [
    "Call a licensed wildlife rehabilitator",
    "Offer it a sandwich and a pep talk",
@@ -3291,7 +3291,7 @@ module.exports = [
   "shame": "Your sandwich is not medicine, Dr. Do-Little-Research."
  },
  {
-  "q": "Antifreeze is especially deadly to pets partly because it tastes what?",
+  "q": "Antifreeze tastes how, making it deadly to pets?",
   "a": [
    "Sweet",
    "Like bacon",
@@ -3301,7 +3301,7 @@ module.exports = [
   "shame": "Leaving sweet poison in an open pan. Outstanding work, genius."
  },
  {
-  "q": "A good dog owner knows dental disease in dogs can spread bacteria to which organs?",
+  "q": "Dog dental disease can spread bacteria to which organs?",
   "a": [
    "Heart, liver, and kidneys",
    "Only the tail",
@@ -3311,7 +3311,7 @@ module.exports = [
   "shame": "That breath could knock out a raccoon and you called it normal."
  },
  {
-  "q": "Flea and tick prevention matters even for indoor pets because pests can hitchhike in on what?",
+  "q": "How do fleas and ticks reach indoor pets?",
   "a": [
    "People, other pets, and clothing",
    "Only on tiny bicycles",
@@ -3321,7 +3321,7 @@ module.exports = [
   "shame": "'Indoor only' is not a flea force field, you walnut."
  },
  {
-  "q": "A good person would know a dog left tied outside for long periods is at risk of what?",
+  "q": "A dog tied outside for long risks what?",
   "a": [
    "Strangling, attacks, weather exposure, and severe stress",
    "Becoming a better guard dog through suffering",
@@ -3331,7 +3331,7 @@ module.exports = [
   "shame": "A chain in the yard is not a home. Even the fence knows that."
  },
  {
-  "q": "When introducing two dogs, a smart owner lets them meet how?",
+  "q": "How should two dogs first meet?",
   "a": [
    "On neutral ground, on loose leashes, with room to move away",
    "Face-to-face in a tight hallway, leashes pulled tight",
@@ -3341,7 +3341,7 @@ module.exports = [
   "shame": "You staged a tiny fight club and acted surprised."
  },
  {
-  "q": "A good parent would know babies should sleep in which position to lower the risk of SIDS?",
+  "q": "How should babies sleep to lower SIDS risk?",
   "a": [
    "On their back",
    "On their stomach, face down",
@@ -3351,7 +3351,7 @@ module.exports = [
   "shame": "Back to sleep. It's on every poster you walked past."
  },
  {
-  "q": "A caring parent keeps a child rear-facing in a car seat how long?",
+  "q": "How long should a child stay rear-facing?",
   "a": [
    "As long as possible until they outgrow the seat's rear-facing limits",
    "Until their first birthday, then flip it for fun",
@@ -3361,7 +3361,7 @@ module.exports = [
   "shame": "Legs bend. Necks don't. Do the math, champ."
  },
  {
-  "q": "A good person would know never to shake a baby because it can cause what?",
+  "q": "Shaking a baby can cause what?",
   "a": [
    "Severe brain injury or death",
    "Better sleep",
@@ -3371,7 +3371,7 @@ module.exports = [
   "shame": "If that needed explaining, step away from the baby."
  },
  {
-  "q": "A baby under 3 months old with a rectal temperature of 100.4°F (38°C) or higher needs what?",
+  "q": "Baby under 3 months, fever 100.4°F — needs what?",
   "a": [
    "Prompt medical attention — call the pediatrician or seek care right away",
    "A cold bath and a shrug",
@@ -3381,7 +3381,7 @@ module.exports = [
   "shame": "Tiny baby, real fever, zero time for your wait-and-see routine."
  },
  {
-  "q": "A good parent would never give honey to a baby under 12 months because of the risk of what?",
+  "q": "Why no honey for babies under 12 months?",
   "a": [
    "Infant botulism",
    "Becoming too sweet",
@@ -3391,7 +3391,7 @@ module.exports = [
   "shame": "Honey for a baby. Even the bees think that's a bad idea."
  },
  {
-  "q": "Grapes for a toddler should be prepared how to reduce choking risk?",
+  "q": "How should grapes be cut for a toddler?",
   "a": [
    "Cut lengthwise into quarters",
    "Served whole, as nature intended",
@@ -3401,7 +3401,7 @@ module.exports = [
   "shame": "A whole grape is the exact shape of a toddler airway, genius."
  },
  {
-  "q": "A car seat chest clip belongs at what height?",
+  "q": "Where does a car seat chest clip go?",
   "a": [
    "Armpit level",
    "Down on the belly",
@@ -3411,7 +3411,7 @@ module.exports = [
   "shame": "Armpits. Not belly, not chin. The baby deserves a competent adult."
  },
  {
-  "q": "Setting a home water heater to about 120°F (49°C) mainly prevents what?",
+  "q": "Water heater at 120°F prevents what?",
   "a": [
    "Scald burns, especially to kids",
    "Your showers being too enjoyable",
@@ -3421,7 +3421,7 @@ module.exports = [
   "shame": "Kids' skin burns faster than yours. Turn it down, lava lord."
  },
  {
-  "q": "A good parent supervising a toddler near water stays how close?",
+  "q": "How close should you stay to a toddler near water?",
   "a": [
    "Within arm's reach, eyes on them — drowning is fast and silent",
    "In the house, checking every so often",
@@ -3431,7 +3431,7 @@ module.exports = [
   "shame": "Drowning is silent. Your phone scrolling is not supervision."
  },
  {
-  "q": "Tummy time for an awake baby helps build what?",
+  "q": "Tummy time helps a baby build what?",
   "a": [
    "Neck, shoulder, and arm strength for rolling and crawling",
    "A six-pack by kindergarten",
@@ -3441,7 +3441,7 @@ module.exports = [
   "shame": "Skipping tummy time because the baby fussed once. Bold parenting."
  },
  {
-  "q": "Reading aloud to young kids is proven to help build what?",
+  "q": "Reading aloud to young kids builds what?",
   "a": [
    "Vocabulary and later reading skills",
    "A fear of books",
@@ -3451,7 +3451,7 @@ module.exports = [
   "shame": "Five minutes of a picture book beats another hour of cartoon noise."
  },
  {
-  "q": "The single best everyday way to stop kids spreading germs is what?",
+  "q": "Best everyday way to stop kids spreading germs?",
   "a": [
    "Washing hands with soap, especially before eating and after the bathroom",
    "Wiping hands on their pants",
@@ -3461,7 +3461,7 @@ module.exports = [
   "shame": "Soap exists. Water exists. Connect the dots, germ taxi."
  },
  {
-  "q": "For babies under 6 months, sun protection should mainly be what?",
+  "q": "How do you protect babies under 6 months from sun?",
   "a": [
    "Shade and protective clothing, keeping them out of direct sun",
    "A full-body tan to build tolerance",
@@ -3471,7 +3471,7 @@ module.exports = [
   "shame": "Roasting a newborn like a rotisserie chicken. Incredible."
  },
  {
-  "q": "A safe crib for a sleeping baby contains what?",
+  "q": "What belongs in a safe crib for sleeping?",
   "a": [
    "Just a firm mattress with a fitted sheet — no pillows, blankets, or bumpers",
    "A pillow fort and three stuffed animals",
@@ -3481,7 +3481,7 @@ module.exports = [
   "shame": "That Instagram crib is a hazard with good lighting."
  },
  {
-  "q": "Medications and cleaning products in a home with kids belong where?",
+  "q": "Where do meds and cleaners belong around kids?",
   "a": [
    "Locked up or up high, out of reach and sight",
    "In a candy dish for convenience",
@@ -3491,7 +3491,7 @@ module.exports = [
   "shame": "Childproof caps are not childproof. Neither is your optimism."
  },
  {
-  "q": "Which foods are classic choking hazards for kids under 4?",
+  "q": "Which foods can choke kids under 4?",
   "a": [
    "Whole nuts, popcorn, and whole grapes",
    "Mashed banana",
@@ -3501,7 +3501,7 @@ module.exports = [
   "shame": "Popcorn for a two-year-old. The airway sends its regards."
  },
  {
-  "q": "A bike helmet only protects a kid if it does what?",
+  "q": "A bike helmet only protects a kid if what?",
   "a": [
    "Fits snugly, sits level, and the strap is buckled",
    "Hangs off the back of the head like a cool hat",
@@ -3511,7 +3511,7 @@ module.exports = [
   "shame": "A helmet on the handlebars protects the handlebars."
  },
  {
-  "q": "A good adult teaches kids to greet a dog by doing what first?",
+  "q": "How should kids greet a dog first?",
   "a": [
    "Asking the owner, then letting the dog sniff a still hand",
    "Running up and hugging its face",
@@ -3521,7 +3521,7 @@ module.exports = [
   "shame": "Face-hugging a strange dog is how kids get bitten, genius."
  },
  {
-  "q": "Kids should never do what to a pet, even if the pet tolerates it?",
+  "q": "What should kids never do to a pet?",
   "a": [
    "Pull its tail or ears, ride it, or disturb it while eating or sleeping",
    "Pet it gently on the side",
@@ -3531,7 +3531,7 @@ module.exports = [
   "shame": "'He doesn't mind' — the dog minds. The dog minds a lot."
  },
  {
-  "q": "After handling pet waste or cleaning a litter box, a good person does what?",
+  "q": "After cleaning a litter box, do what?",
   "a": [
    "Washes their hands with soap",
    "Makes a sandwich immediately",
@@ -3541,7 +3541,7 @@ module.exports = [
   "shame": "Poop hands to sandwich. A journey nobody asked for."
  },
  {
-  "q": "Picking up your dog's poop matters because left-behind waste can do what?",
+  "q": "Leaving dog poop behind can do what?",
   "a": [
    "Spread parasites and pollute waterways",
    "Fertilize the whole neighborhood evenly",
@@ -3551,7 +3551,7 @@ module.exports = [
   "shame": "Your dog pooped, you walked off. Everyone saw. Everyone."
  },
  {
-  "q": "A car seat that has been in a moderate or severe crash should generally be what?",
+  "q": "A car seat in a bad crash should be what?",
   "a": [
    "Replaced, even if it looks fine",
    "Kept forever as a family heirloom",
@@ -3561,7 +3561,7 @@ module.exports = [
   "shame": "Hidden damage, real kid. Replace the seat, cheapskate."
  },
  {
-  "q": "A good person never leaves a baby, child, or pet alone in a car because what can happen in minutes?",
+  "q": "Why never leave a kid or pet alone in a car?",
   "a": [
    "The interior can overheat to deadly temperatures",
    "They might learn to drive",
@@ -3571,7 +3571,7 @@ module.exports = [
   "shame": "'Just five minutes' has killed kids. There is no excuse."
  },
  {
-  "q": "In the U.S., Poison Control's number — the one a prepared parent saves — is what?",
+  "q": "What is Poison Control's number in the U.S.?",
   "a": [
    "1-800-222-1222",
    "1-800-CALL-MOM",
@@ -3581,7 +3581,7 @@ module.exports = [
   "shame": "Saving one number is free. Not saving it is a choice."
  },
  {
-  "q": "A toddler swallowing a button battery is an emergency because it can do what?",
+  "q": "Why is a swallowed button battery an emergency?",
   "a": [
    "Burn through tissue in as little as two hours",
    "Just pass through harmlessly every time",
@@ -3591,7 +3591,7 @@ module.exports = [
   "shame": "Button batteries are tiny chemical burns. Hospital. Now."
  },
  {
-  "q": "Swallowing more than one small magnet is dangerous for a child because magnets can do what inside the body?",
+  "q": "Why is swallowing two magnets dangerous for kids?",
   "a": [
    "Pinch intestinal walls together and tear holes",
    "Form a fun internal necklace",
@@ -3601,7 +3601,7 @@ module.exports = [
   "shame": "Two magnets, one intestine, zero good outcomes."
  },
  {
-  "q": "A good parent knows a baby and a family dog should be together how?",
+  "q": "How should a baby and family dog be together?",
   "a": [
    "Always supervised — never left alone together, however sweet the dog is",
    "Alone, because the dog is basically a babysitter",
@@ -3611,7 +3611,7 @@ module.exports = [
   "shame": "'He'd never hurt the baby' is famous last words, not a plan."
  },
  {
-  "q": "When a toddler is melting down in public, a decent adult first does what?",
+  "q": "Toddler melting down in public — first do what?",
   "a": [
    "Stays calm and helps them settle — they're overwhelmed, not evil",
    "Yells louder to win",
@@ -3621,7 +3621,7 @@ module.exports = [
   "shame": "Screaming at a screaming toddler. Two toddlers, one is forty."
  },
  {
-  "q": "A good parent knows kids under 13 should ride where in a car?",
+  "q": "Kids under 13 should ride where in a car?",
   "a": [
    "In the back seat, away from front airbags",
    "In the front, because they called shotgun",
@@ -3641,7 +3641,7 @@ module.exports = [
   "shame": "Swim lessons plus no supervision is still a gamble with a kid."
  },
  {
-  "q": "A prepared parent keeps which basic supplies reachable in the car for kids and pets?",
+  "q": "What supplies for kids and pets belong in the car?",
   "a": [
    "Water, a spare leash or carrier plan, and basic first aid",
    "Only snacks for themselves",
@@ -3651,7 +3651,7 @@ module.exports = [
   "shame": "No water, no plan, full confidence. A classic combo."
  },
  {
-  "q": "A good driver at a lane closure uses the zipper merge, which means what?",
+  "q": "What does a zipper merge mean?",
   "a": [
    "Using both lanes until the merge point, then taking turns",
    "Merging a mile early and blocking anyone who doesn't",
@@ -3661,7 +3661,7 @@ module.exports = [
   "shame": "Blocking the zipper merge makes traffic worse for everyone, hero."
  },
  {
-  "q": "A decent human knows the left lane on a highway is mainly for what?",
+  "q": "The highway left lane is mainly for what?",
   "a": [
    "Passing slower traffic, then moving back right",
    "Cruising slowly while texting",
@@ -3671,7 +3671,7 @@ module.exports = [
   "shame": "Camp in the left lane and the whole highway hates you correctly."
  },
  {
-  "q": "A safe following distance in good conditions is at least how many seconds behind the car ahead?",
+  "q": "Safe following distance in good conditions is how many seconds?",
   "a": [
    "3 seconds",
    "Half a second, bumper to bumper",
@@ -3681,7 +3681,7 @@ module.exports = [
   "shame": "Tailgating at 70. Your brakes are not magic, genius."
  },
  {
-  "q": "A good driver uses a turn signal when?",
+  "q": "When should you use a turn signal?",
   "a": [
    "Before turning or changing lanes, every time — not during, not after",
    "Only when a cop is watching",
@@ -3691,7 +3691,7 @@ module.exports = [
   "shame": "Your signal stalk is not decorative. Use it, mystery driver."
  },
  {
-  "q": "Many states require headlights on when what else is on?",
+  "q": "Headlights must be on when what else is on?",
   "a": [
    "Windshield wipers, because rain means low visibility",
    "The radio",
@@ -3701,7 +3701,7 @@ module.exports = [
   "shame": "Invisible in the rain because lights were too much effort."
  },
  {
-  "q": "If your car starts hydroplaning, a good driver does what?",
+  "q": "Your car is hydroplaning. Do what?",
   "a": [
    "Eases off the gas and steers straight — no hard braking",
    "Slams the brakes and yanks the wheel",
@@ -3721,7 +3721,7 @@ module.exports = [
   "shame": "Bridge ices first. The sign told you. You ignored the sign."
  },
  {
-  "q": "When a school bus is stopped with red lights flashing, drivers should generally do what?",
+  "q": "School bus stopped, red lights flashing — do what?",
   "a": [
    "Stop and wait until the lights stop, unless separated by a divided median",
    "Pass slowly on the shoulder",
@@ -3731,7 +3731,7 @@ module.exports = [
   "shame": "Passing a stopped school bus. Kids crossing. Unbelievable."
  },
  {
-  "q": "A decent driver at a crosswalk does what for pedestrians?",
+  "q": "What do you do for pedestrians at a crosswalk?",
   "a": [
    "Yields and lets them cross, without creeping into the crosswalk",
    "Revves the engine to motivate them",
@@ -3741,7 +3741,7 @@ module.exports = [
   "shame": "Creeping at pedestrians is bullying with a two-ton vehicle."
  },
  {
-  "q": "When passing a cyclist, a good driver leaves at least how much space in most states?",
+  "q": "How much space when passing a cyclist?",
   "a": [
    "3 feet",
    "3 inches",
@@ -3751,7 +3751,7 @@ module.exports = [
   "shame": "Three inches from a cyclist at speed. You're the danger."
  },
  {
-  "q": "When an emergency vehicle approaches with lights and sirens, a good driver does what?",
+  "q": "Emergency vehicle behind you, lights and sirens — do what?",
   "a": [
    "Pulls to the right and stops, clearing the way",
    "Stops dead in the middle lane",
@@ -3761,7 +3761,7 @@ module.exports = [
   "shame": "Blocking an ambulance because moving right was hard. Wow."
  },
  {
-  "q": "In a U.S. roundabout, a good driver yields to whom and travels which way?",
+  "q": "In a roundabout, yield to whom and go which way?",
   "a": [
    "Yields to traffic already in the circle, traveling counterclockwise",
    "Yields to nobody, clockwise, with confidence",
@@ -3771,7 +3771,7 @@ module.exports = [
   "shame": "Stopping inside a roundabout. Traffic engineers are weeping."
  },
  {
-  "q": "Before changing lanes, mirrors aren't enough — a good driver also does what?",
+  "q": "Before changing lanes, besides mirrors, check what?",
   "a": [
    "Checks the blind spot with a quick glance over the shoulder",
    "Trusts the mirror and sends it",
@@ -3781,7 +3781,7 @@ module.exports = [
   "shame": "The blind spot is called that for a reason, lane-change Larry."
  },
  {
-  "q": "Reading a text at 55 mph for 5 seconds means driving blind for about how far?",
+  "q": "Texting 5 seconds at 55 mph: blind for how far?",
   "a": [
    "The length of a football field",
    "One car length",
@@ -3791,7 +3791,7 @@ module.exports = [
   "shame": "A football field, eyes closed, at speed. Put the phone down."
  },
  {
-  "q": "Seat belts reduce the risk of death for front-seat occupants by roughly how much?",
+  "q": "Seat belts cut front-seat death risk by how much?",
   "a": [
    "About 45–50%",
    "About 1%, basically decorative",
@@ -3801,7 +3801,7 @@ module.exports = [
   "shame": "'Seat belts are uncomfortable' — so is a windshield, genius."
  },
  {
-  "q": "Correct tire pressure for your car is found where?",
+  "q": "Where is your car's correct tire pressure listed?",
   "a": [
    "On the sticker inside the driver's door jamb",
    "On the tire sidewall — that's the maximum, not the target",
@@ -3811,7 +3811,7 @@ module.exports = [
   "shame": "Inflating to the sidewall max because reading is hard."
  },
  {
-  "q": "A good driver dims high beams when an oncoming car is within about how far?",
+  "q": "Dim high beams within how far of oncoming cars?",
   "a": [
    "500 feet",
    "5 feet",
@@ -3821,7 +3821,7 @@ module.exports = [
   "shame": "Blinding oncoming traffic and calling it visibility."
  },
  {
-  "q": "In fog, a good driver uses which lights?",
+  "q": "In fog, which headlights should you use?",
   "a": [
    "Low beams — high beams reflect back and worsen visibility",
    "High beams, maximum fog penetration",
@@ -3831,7 +3831,7 @@ module.exports = [
   "shame": "High beams in fog: now you can't see and neither can anyone else."
  },
  {
-  "q": "Parking downhill next to a curb, a good driver turns the front wheels which way?",
+  "q": "Parking downhill by a curb, turn wheels which way?",
   "a": [
    "Toward the curb, so the car rolls into it if brakes fail",
    "Away from the curb, toward traffic",
@@ -3841,7 +3841,7 @@ module.exports = [
   "shame": "Your runaway car thanks you for aiming it at traffic."
  },
  {
-  "q": "Parking uphill next to a curb, front wheels should point which way?",
+  "q": "Parking uphill by a curb, turn wheels which way?",
   "a": [
    "Away from the curb, so a roll-back catches the curb",
    "Toward the curb",
@@ -3851,7 +3851,7 @@ module.exports = [
   "shame": "Uphill, downhill — you got both wrong, didn't you?"
  },
  {
-  "q": "At a four-way stop, if two cars arrive at the same time, who goes first?",
+  "q": "Two cars reach a four-way stop together. Who goes first?",
   "a": [
    "The driver on the right",
    "Whoever honks first",
@@ -3861,7 +3861,7 @@ module.exports = [
   "shame": "Honk-based right-of-way is not a thing, road goblin."
  },
  {
-  "q": "A yellow light means what, to a driver who isn't a menace?",
+  "q": "What does a yellow light mean?",
   "a": [
    "Stop if you safely can — it's about to turn red",
    "Speed up, it's a challenge",
@@ -3871,7 +3871,7 @@ module.exports = [
   "shame": "Treating yellow as 'go faster' is how intersections get haunted."
  },
  {
-  "q": "Merging onto a highway, a good driver does what?",
+  "q": "How do you merge onto a highway?",
   "a": [
    "Matches highway speed on the ramp and merges into a gap",
    "Stops at the end of the ramp and waits for an invitation",
@@ -3881,7 +3881,7 @@ module.exports = [
   "shame": "Stopping on an on-ramp. The highway is not a parking lot."
  },
  {
-  "q": "A decent driver never blocks what while waiting in traffic?",
+  "q": "Never block what while waiting in traffic?",
   "a": [
    "Intersections, crosswalks, and driveways",
    "Only their own driveway",
@@ -3891,7 +3891,7 @@ module.exports = [
   "shame": "Blocking the intersection so nobody moves. Brilliant."
  },
  {
-  "q": "A drowsy driver who keeps drifting and yawning should do what?",
+  "q": "Drowsy, drifting, yawning while driving — do what?",
   "a": [
    "Pull over somewhere safe and rest — coffee and windows aren't a fix",
    "Turn the radio up and slap themselves awake",
@@ -3901,7 +3901,7 @@ module.exports = [
   "shame": "Falling asleep at the wheel kills other people too, champ."
  },
  {
-  "q": "If a deer jumps in front of your car, experts generally advise what?",
+  "q": "A deer jumps in front of your car. Do what?",
   "a": [
    "Brake firmly in your lane rather than swerving into worse danger",
    "Swerve hard into the opposite lane",
@@ -3911,7 +3911,7 @@ module.exports = [
   "shame": "Swerving into oncoming traffic to save a deer. Think."
  },
  {
-  "q": "If a tire blows out at highway speed, a good driver does what?",
+  "q": "Tire blows out at highway speed — do what?",
   "a": [
    "Grips the wheel, eases off the gas, and slows gradually",
    "Slams the brakes immediately",
@@ -3921,7 +3921,7 @@ module.exports = [
   "shame": "Panic-braking a blowout turns a bad day into a rollover."
  },
  {
-  "q": "With anti-lock brakes (ABS) in an emergency stop, a good driver does what?",
+  "q": "Emergency stop with anti-lock brakes — do what?",
   "a": [
    "Presses the brake firmly and holds it — no pumping",
    "Pumps the pedal like it's 1975",
@@ -3931,7 +3931,7 @@ module.exports = [
   "shame": "Pumping ABS brakes. The car is helping and you're stopping it."
  },
  {
-  "q": "'Move over' laws require drivers passing a stopped emergency or roadside vehicle to do what?",
+  "q": "Move-over laws say do what near stopped roadside vehicles?",
   "a": [
    "Move to the next lane if possible, or slow down significantly",
    "Speed up to get past quickly",
@@ -3941,7 +3941,7 @@ module.exports = [
   "shame": "Buzzing a trooper on the shoulder at full speed. Classy."
  },
  {
-  "q": "A good driver in a work zone or school zone does what, even with no workers or kids visible?",
+  "q": "Work zone or school zone, nobody visible — do what?",
   "a": [
    "Slows to the posted limit — fines are often doubled and people can appear fast",
    "Ignores it if the coast looks clear",
@@ -3951,7 +3951,7 @@ module.exports = [
   "shame": "Speeding through a school zone because you saw no kids. Yet."
  },
  {
-  "q": "After a minor crash with no injuries, a decent driver first does what?",
+  "q": "Minor crash, no injuries — first do what?",
   "a": [
    "Moves vehicles out of traffic if safely possible and exchanges information",
    "Drives off before anyone gets the plate",
@@ -3961,7 +3961,7 @@ module.exports = [
   "shame": "Blocking three lanes to argue about a dent. Everyone hates you."
  },
  {
-  "q": "A good pet owner puts what on a dog's collar, even if the dog is microchipped?",
+  "q": "Besides a microchip, what belongs on a dog's collar?",
   "a": [
    "A visible ID tag with a current phone number",
    "A tiny bell and nothing else",
@@ -3971,7 +3971,7 @@ module.exports = [
   "shame": "Lost dog, no tag, old microchip number. A triple failure."
  },
  {
-  "q": "Sunscreen on kids swimming or sweating needs reapplying about how often?",
+  "q": "How often reapply sunscreen on swimming, sweating kids?",
   "a": [
    "Every 2 hours, and after swimming or heavy sweating",
    "Once in the morning, good for the whole summer",
@@ -3981,7 +3981,7 @@ module.exports = [
   "shame": "One spray at 9 a.m. and a lobster by noon. Parent of the year."
  },
  {
-  "q": "Before backing out of a driveway where kids or pets could be, a good driver does what?",
+  "q": "Before backing out where kids might be, do what?",
   "a": [
    "Walks around the car or checks carefully behind it — small kids hide in blind spots",
    "Reverses fast before anything can get behind them",
@@ -3991,7 +3991,7 @@ module.exports = [
   "shame": "Kids are shorter than your tailgate, genius. Look first."
  },
  {
-  "q": "A decent driver turns headlights on around sunset and sunrise mainly so what happens?",
+  "q": "Why turn headlights on at sunrise and sunset?",
   "a": [
    "Other drivers can see you, not just so you can see",
    "Your car looks cooler in photos",
@@ -4001,7 +4001,7 @@ module.exports = [
   "shame": "Grey car, grey dusk, no lights. You're a ghost with insurance."
  },
  {
-  "q": "A good person would know: when an email was sent to 200 people, hitting Reply All to say 'thanks!' does what?",
+  "q": "Reply All \"thanks\" to 200 people does what?",
   "a": [
    "Spams 199 people who did not need it",
    "Makes you look efficient",
@@ -4011,7 +4011,7 @@ module.exports = [
   "shame": "199 inboxes just learned your name for the wrong reason."
  },
  {
-  "q": "A decent human knows typing in ALL CAPS online usually reads as what?",
+  "q": "Typing in ALL CAPS online reads as what?",
   "a": [
    "Shouting",
    "Whispering politely",
@@ -4021,7 +4021,7 @@ module.exports = [
   "shame": "Congrats, you just yelled at the whole internet in a library voice contest."
  },
  {
-  "q": "On a video call, a good person mutes their mic when they are what?",
+  "q": "When should you mute on a video call?",
   "a": [
    "Not talking, especially if coughing or typing loudly",
    "The most important person there",
@@ -4031,7 +4031,7 @@ module.exports = [
   "shame": "We all heard your keyboard, your dog, and your soul leaving your body."
  },
  {
-  "q": "A good person uses BCC on a mass email mainly to protect what?",
+  "q": "BCC on mass email protects what?",
   "a": [
    "Other people's email addresses",
    "Their own reputation",
@@ -4041,7 +4041,7 @@ module.exports = [
   "shame": "You just handed out everyone's address like free samples at the mall."
  },
  {
-  "q": "Forwarding a private email someone sent you in confidence, without asking, is called what?",
+  "q": "Forwarding someone's private email without asking is what?",
   "a": [
    "A betrayal of trust",
    "Good networking",
@@ -4051,7 +4051,7 @@ module.exports = [
   "shame": "Screenshot-and-forward is not a personality trait, champ."
  },
  {
-  "q": "A good person would know texting while driving is what?",
+  "q": "Texting while driving is what?",
   "a": [
    "Dangerous and illegal in most places",
    "Fine at red lights only in spirit",
@@ -4061,7 +4061,7 @@ module.exports = [
   "shame": "That 'lol' was not worth becoming a traffic report."
  },
  {
-  "q": "At dinner with actual humans, a good person mostly keeps their phone where?",
+  "q": "At dinner, where should your phone mostly be?",
   "a": [
    "Put away or face-down",
    "In front of their face like a shield",
@@ -4071,7 +4071,7 @@ module.exports = [
   "shame": "Your pasta got more eye contact than your friends did."
  },
  {
-  "q": "Before posting about a show finale the night it airs, a good person adds what?",
+  "q": "Before posting finale spoilers, add what?",
   "a": [
    "A spoiler warning",
    "More spoilers in the title",
@@ -4081,7 +4081,7 @@ module.exports = [
   "shame": "You spoiled the ending and somehow also the friendship."
  },
  {
-  "q": "A good person in a group chat at 3 a.m. remembers other people are probably what?",
+  "q": "Group chat at 3 a.m.: others are probably what?",
   "a": [
    "Asleep, with notifications on",
    "Waiting for memes",
@@ -4091,7 +4091,7 @@ module.exports = [
   "shame": "Your 3 a.m. meme dump woke up three households and one grudge."
  },
  {
-  "q": "Sharing your password with a coworker so they can 'just check something' is what?",
+  "q": "Sharing your password with a coworker is what?",
   "a": [
    "A security risk you should not take",
    "Teamwork at its finest",
@@ -4101,7 +4101,7 @@ module.exports = [
   "shame": "You did not share a password, you shared the blame for everything next."
  },
  {
-  "q": "An email screaming 'URGENT!!! Click here to verify your bank account!!!' from a weird address is probably what?",
+  "q": "\"URGENT! Verify your bank account!\" email is probably what?",
   "a": [
    "A phishing scam",
    "Your bank being dramatic",
@@ -4111,7 +4111,7 @@ module.exports = [
   "shame": "A prince, a bank, and a gift card walk into your inbox and you believed all three."
  },
  {
-  "q": "Posting a photo of someone else online without asking first is especially rude when they are what?",
+  "q": "When is posting someone's photo without asking especially rude?",
   "a": [
    "Clearly not expecting to be posted",
    "Smiling",
@@ -4121,7 +4121,7 @@ module.exports = [
   "shame": "They said 'delete that' with their eyes and you posted it anyway."
  },
  {
-  "q": "Announcing 'House empty for two weeks!' with your location tagged online mainly helps who?",
+  "q": "Posting \"House empty two weeks!\" mainly helps who?",
   "a": [
    "Burglars",
    "Your houseplants",
@@ -4131,7 +4131,7 @@ module.exports = [
   "shame": "You basically left a welcome mat and a schedule for criminals."
  },
  {
-  "q": "A good person writing an email includes a clear subject line so the reader can what?",
+  "q": "A clear email subject line helps readers do what?",
   "a": [
    "Know what it is about before opening it",
    "Guess like a game show",
@@ -4141,7 +4141,7 @@ module.exports = [
   "shame": "Subject: 'hey' — wow, mystery novel energy, zero usefulness."
  },
  {
-  "q": "Before hitting send on 'see attached,' a good person checks what?",
+  "q": "Before sending \"see attached,\" check what?",
   "a": [
    "That the attachment is actually attached",
    "That the moon is full",
@@ -4151,7 +4151,7 @@ module.exports = [
   "shame": "The attachment is missing and so is your credibility."
  },
  {
-  "q": "'Per my last email' in an office message usually translates to what?",
+  "q": "\"Per my last email\" usually means what?",
   "a": [
    "I already told you this and I am annoyed",
    "With love and patience",
@@ -4161,7 +4161,7 @@ module.exports = [
   "shame": "Everyone read the subtext, and the subtext was not kind."
  },
  {
-  "q": "Starting to type an important reply, showing the typing dots, then vanishing for two days is what?",
+  "q": "Showing typing dots, then vanishing two days is what?",
   "a": [
    "Anxiety in bubble form",
    "Building suspense like a pro",
@@ -4171,7 +4171,7 @@ module.exports = [
   "shame": "Those three dots haunted someone longer than most ghosts."
  },
  {
-  "q": "Sending a nine-minute voice note when a two-sentence text would do forces the other person to what?",
+  "q": "Sending a nine-minute voice note makes others do what?",
   "a": [
    "Sit through your podcast episode",
    "Feel honored",
@@ -4181,7 +4181,7 @@ module.exports = [
   "shame": "Nobody subscribed to your unedited monologue, bestie."
  },
  {
-  "q": "Talking on speakerphone in a quiet waiting room means everyone else has to what?",
+  "q": "Speakerphone in a quiet waiting room makes others do what?",
   "a": [
    "Hear both sides of your business",
    "Pretend it is a radio play",
@@ -4191,7 +4191,7 @@ module.exports = [
   "shame": "We now know your appointment, your cousin's drama, and your lunch order."
  },
  {
-  "q": "Double-checking autocorrect before sending matters most when it might change what?",
+  "q": "Check autocorrect so it doesn't change what?",
   "a": [
    "Someone's name into an insult",
    "The weather",
@@ -4201,7 +4201,7 @@ module.exports = [
   "shame": "Autocorrect called your boss a duck and you just let it happen."
  },
  {
-  "q": "Screenshotting a private conversation and sending it to a third person without permission is what?",
+  "q": "Screenshotting private chats for others without permission is what?",
   "a": [
    "Breaking trust",
    "Just being a reporter",
@@ -4211,7 +4211,7 @@ module.exports = [
   "shame": "That screenshot had a return address: your reputation."
  },
  {
-  "q": "Leaving a one-star review because it rained on your vacation punishes who unfairly?",
+  "q": "One-star review for rainy vacation unfairly punishes who?",
   "a": [
    "The business that does not control weather",
    "The clouds",
@@ -4221,7 +4221,7 @@ module.exports = [
   "shame": "The hotel did not schedule the rain, but sure, ruin their rating."
  },
  {
-  "q": "Before completing an online order, a good person double-checks what?",
+  "q": "Before ordering online, double-check what?",
   "a": [
    "The delivery address and total",
    "Their lucky number",
@@ -4231,7 +4231,7 @@ module.exports = [
   "shame": "Your package is going to your old apartment and your old life choices."
  },
  {
-  "q": "Flooding a work group chat with 40 memes during a busy morning is what?",
+  "q": "Flooding work chat with 40 memes is what?",
   "a": [
    "Annoying and distracting",
    "Morale, technically",
@@ -4241,7 +4241,7 @@ module.exports = [
   "shame": "The chat muted you so fast it should count as a reflex."
  },
  {
-  "q": "In a movie theater, a good person sets their phone to what?",
+  "q": "In a movie theater, set your phone to what?",
   "a": [
    "Silent, with the screen brightness down",
    "Loud, for emergencies only in theory",
@@ -4251,7 +4251,7 @@ module.exports = [
   "shame": "Your glowing rectangle just became the main character."
  },
  {
-  "q": "Borrowing someone's charging cable and returning it frayed, or not at all, makes you what?",
+  "q": "Returning a borrowed cable frayed makes you what?",
   "a": [
    "The reason people hide their cables",
    "A minimalist",
@@ -4261,7 +4261,7 @@ module.exports = [
   "shame": "That cable had a family and you sent it to the shadow realm."
  },
  {
-  "q": "Giving guests your Wi-Fi password is kind; giving them your main password that also unlocks everything else is what?",
+  "q": "Sharing your main password with guests is what?",
   "a": [
    "More trust than the situation needs",
    "Hospitality gold medal",
@@ -4271,7 +4271,7 @@ module.exports = [
   "shame": "You offered internet and accidentally offered your entire digital house."
  },
  {
-  "q": "Turning on two-factor authentication mainly protects you if what happens?",
+  "q": "Two-factor authentication protects you if what happens?",
   "a": [
    "Your password gets stolen",
    "You forget your birthday",
@@ -4281,7 +4281,7 @@ module.exports = [
   "shame": "Your password is 'password123' and you skipped the extra lock. Bold."
  },
  {
-  "q": "Deleting photos from a shared album that other people added is what?",
+  "q": "Deleting others' photos from a shared album is what?",
   "a": [
    "Deleting their memories too",
    "Tidying up",
@@ -4291,7 +4291,7 @@ module.exports = [
   "shame": "You did not clean the album, you committed memory theft."
  },
  {
-  "q": "A good person who realizes they sent a text to the wrong person does what?",
+  "q": "Texted the wrong person? You should do what?",
   "a": [
    "Apologizes and clarifies quickly",
    "Pretends it was a joke forever",
@@ -4301,7 +4301,7 @@ module.exports = [
   "shame": "Wrong-person texts age like milk left in a hot car."
  },
  {
-  "q": "Tagging 30 people in a post they have nothing to do with, just for reach, is what?",
+  "q": "Tagging 30 unrelated people for reach is what?",
   "a": [
    "Spam with extra steps",
    "Community building",
@@ -4311,7 +4311,7 @@ module.exports = [
   "shame": "You tagged the whole phone book for a candle sale."
  },
  {
-  "q": "Reading a message about something serious and replying only 'k' communicates what?",
+  "q": "Replying \"k\" to something serious says what?",
   "a": [
    "That you do not care much",
    "Efficiency",
@@ -4321,7 +4321,7 @@ module.exports = [
   "shame": "One letter. Zero effort. Maximum damage."
  },
  {
-  "q": "A good person does not argue with strangers online for three hours mainly because what?",
+  "q": "Arguing with strangers online for hours usually does what?",
   "a": [
    "It almost never changes anything and ruins your day",
    "Strangers are always right",
@@ -4331,7 +4331,7 @@ module.exports = [
   "shame": "You won the argument and lost an afternoon. Inspiring."
  },
  {
-  "q": "When someone says 'please do not post this,' a good person does what?",
+  "q": "Someone says \"don't post this.\" You do what?",
   "a": [
    "Does not post it",
    "Posts it with a filter",
@@ -4341,7 +4341,7 @@ module.exports = [
   "shame": "Consent was clear and you treated it like a suggestion box."
  },
  {
-  "q": "A good coworker would never microwave what in the shared office kitchen?",
+  "q": "Never microwave what in the office kitchen?",
   "a": [
    "Fish or other famously strong-smelling food",
    "Soup",
@@ -4351,7 +4351,7 @@ module.exports = [
   "shame": "The whole office now smells like a dock at low tide."
  },
  {
-  "q": "Eating food from the work fridge with someone else's name on it is called what?",
+  "q": "Eating a coworker's labeled fridge food is what?",
   "a": [
    "Stealing, even if it looked abandoned",
    "Foraging",
@@ -4361,7 +4361,7 @@ module.exports = [
   "shame": "That labeled sandwich had an owner and now it has a detective."
  },
  {
-  "q": "If you spill coffee in the break room, a decent coworker does what?",
+  "q": "Spilled coffee in the break room? Do what?",
   "a": [
    "Cleans it up right away",
    "Walks away whistling",
@@ -4371,7 +4371,7 @@ module.exports = [
   "shame": "You left a coffee crime scene for someone earning less than you."
  },
  {
-  "q": "Showing up to a meeting five minutes late every single time tells coworkers what?",
+  "q": "Always five minutes late tells coworkers what?",
   "a": [
    "Their time matters less than yours",
    "You are very busy and important",
@@ -4381,7 +4381,7 @@ module.exports = [
   "shame": "Your calendar is not a suggestion and neither is everyone else's patience."
  },
  {
-  "q": "Taking a loud phone call inside a bathroom stall means everyone else gets to what?",
+  "q": "Loud bathroom-stall phone calls make others do what?",
   "a": [
    "Hear it echo in surround sound",
    "Respect the acoustics",
@@ -4391,7 +4391,7 @@ module.exports = [
   "shame": "That stall was not a recording studio, and we are not your audience."
  },
  {
-  "q": "If you cannot meet a deadline, a good coworker tells their boss when?",
+  "q": "Can't meet a deadline? Tell your boss when?",
   "a": [
    "As early as possible, with a new plan",
    "After the deadline, dramatically",
@@ -4401,7 +4401,7 @@ module.exports = [
   "shame": "Surprise failure is still failure, just with confetti made of panic."
  },
  {
-  "q": "Presenting a coworker's idea as your own in a meeting is what?",
+  "q": "Presenting a coworker's idea as yours is what?",
   "a": [
    "Stealing credit",
    "Being a visionary",
@@ -4411,7 +4411,7 @@ module.exports = [
   "shame": "Everyone saw whose idea it was, including the person you robbed."
  },
  {
-  "q": "Coming to work visibly sick and coughing on everyone mainly spreads what?",
+  "q": "Coming to work sick and coughing spreads what?",
   "a": [
    "Your illness to the whole team",
    "Dedication",
@@ -4421,7 +4421,7 @@ module.exports = [
   "shame": "You shared more than workload today and nobody thanked you."
  },
  {
-  "q": "Wearing so much perfume or cologne that coworkers can taste it is what?",
+  "q": "Wearing perfume coworkers can taste is what?",
   "a": [
    "An assault on shared air",
    "A signature scent",
@@ -4431,7 +4431,7 @@ module.exports = [
   "shame": "Three people sneezed and one saw through time."
  },
  {
-  "q": "Borrowing a coworker's stapler, charger, or scissors means you should do what?",
+  "q": "Borrow a coworker's stapler? You should do what?",
   "a": [
    "Return it promptly to where you found it",
    "Keep it until they beg",
@@ -4441,7 +4441,7 @@ module.exports = [
   "shame": "The office supply you 'borrowed' has been missing since the dawn of time."
  },
  {
-  "q": "If you throw trash at a bin and miss, a good person does what?",
+  "q": "Miss the trash bin? You should do what?",
   "a": [
    "Picks it up and puts it in",
    "Leaves it as floor decor",
@@ -4451,7 +4451,7 @@ module.exports = [
   "shame": "The floor is not a trash can with better lighting."
  },
  {
-  "q": "After jamming the office printer, a decent person does what?",
+  "q": "You jammed the printer. Do what?",
   "a": [
    "Fixes it or reports it instead of walking away",
    "Leaves it for the next victim",
@@ -4461,7 +4461,7 @@ module.exports = [
   "shame": "You created a paper jam and a legacy of suffering."
  },
  {
-  "q": "Constantly interrupting coworkers in meetings mainly shows what?",
+  "q": "Constantly interrupting coworkers shows what?",
   "a": [
    "You value your voice over theirs",
    "Passion",
@@ -4471,7 +4471,7 @@ module.exports = [
   "shame": "You did not join a meeting, you hosted a solo podcast live."
  },
  {
-  "q": "Thanking the janitor, receptionist, or IT person by name when they help you is what?",
+  "q": "Thanking janitors and receptionists by name is what?",
   "a": [
    "Basic decency that costs nothing",
    "Beneath your pay grade",
@@ -4481,7 +4481,7 @@ module.exports = [
   "shame": "They keep the building running while you cannot work the printer."
  },
  {
-  "q": "Leaving a shared work bathroom messier than you found it is what?",
+  "q": "Leaving a shared bathroom messy is what?",
   "a": [
    "Disgusting and unfair to the next person",
    "Someone else's job by default",
@@ -4491,7 +4491,7 @@ module.exports = [
   "shame": "The next person knows. The cleaner knows. Karma knows."
  },
  {
-  "q": "Cranking the office thermostat to suit only yourself, in a shared space, starts what?",
+  "q": "Changing shared office thermostat for yourself starts what?",
   "a": [
    "A silent war nobody wins",
    "Productivity",
@@ -4501,7 +4501,7 @@ module.exports = [
   "shame": "Half the office is sweating and the other half is plotting."
  },
  {
-  "q": "Taking up two parking spots at work because your car is 'nice' makes you what?",
+  "q": "Taking two parking spots makes you what?",
   "a": [
    "The villain of the parking lot",
    "A careful driver",
@@ -4511,7 +4511,7 @@ module.exports = [
   "shame": "Your car is fine. Your parking is a cry for help."
  },
  {
-  "q": "When a new coworker asks a basic question, a good person does what?",
+  "q": "New coworker asks a basic question. Do what?",
   "a": [
    "Answers patiently or points them to help",
    "Sighs like it cost money",
@@ -4521,7 +4521,7 @@ module.exports = [
   "shame": "You were new once too, unless you were born knowing the copier code."
  },
  {
-  "q": "Spreading gossip about a coworker's private life at work is what?",
+  "q": "Gossiping about a coworker's private life is what?",
   "a": [
    "Cruel and unprofessional",
    "Team building",
@@ -4531,7 +4531,7 @@ module.exports = [
   "shame": "If it is not yours to tell, your mouth is not the newsletter."
  },
  {
-  "q": "Emailing your team at 11 p.m. and expecting instant replies ignores what?",
+  "q": "Expecting instant 11 p.m. email replies ignores what?",
   "a": [
    "That people have lives and sleep",
    "Your own importance",
@@ -4541,7 +4541,7 @@ module.exports = [
   "shame": "Your midnight 'quick question' was neither quick nor kind."
  },
  {
-  "q": "After using a whiteboard for sensitive work notes, a good coworker does what?",
+  "q": "After writing sensitive whiteboard notes, do what?",
   "a": [
    "Erases it before leaving",
    "Leaves it for inspiration",
@@ -4551,7 +4551,7 @@ module.exports = [
   "shame": "Confidential notes make terrible wall art."
  },
  {
-  "q": "Headphones on and head down at a desk usually signal what?",
+  "q": "Headphones on, head down usually means what?",
   "a": [
    "Please do not disturb unless it is important",
    "Talk louder to get through",
@@ -4561,7 +4561,7 @@ module.exports = [
   "shame": "The headphones were a door and you kicked it in."
  },
  {
-  "q": "If a coworker covered your lunch order, a good person pays them back when?",
+  "q": "Coworker covered lunch? Pay them back when?",
   "a": [
    "Promptly, without being chased",
    "Someday, spiritually",
@@ -4571,7 +4571,7 @@ module.exports = [
   "shame": "They bought your burrito, not a long-term investment in your forgetfulness."
  },
  {
-  "q": "Holding a loud speakerphone call in an open-plan office forces coworkers to what?",
+  "q": "Speakerphone in an open office forces coworkers to what?",
   "a": [
    "Work inside your conversation",
    "Feel included",
@@ -4581,7 +4581,7 @@ module.exports = [
   "shame": "Open-plan does not mean open-mic."
  },
  {
-  "q": "Taking the last cup of coffee from the shared pot means a good coworker does what?",
+  "q": "Take the last coffee? You should do what?",
   "a": [
    "Starts a fresh pot",
    "Leaves the empty pot as a monument",
@@ -4591,7 +4591,7 @@ module.exports = [
   "shame": "You drank the last cup and left an empty pot of betrayal."
  },
  {
-  "q": "Labeling and dating your food in the shared fridge helps prevent what?",
+  "q": "Labeling fridge food helps prevent what?",
   "a": [
    "Mystery leftovers becoming a science project",
    "Hunger",
@@ -4601,7 +4601,7 @@ module.exports = [
   "shame": "That unlabeled container has been evolving since last quarter."
  },
  {
-  "q": "Dumping a huge urgent task on a coworker at 4:55 p.m. on Friday, without warning, is what?",
+  "q": "Dumping urgent work Friday at 4:55 is what?",
   "a": [
    "A weekend-ruining ambush",
    "Delegation",
@@ -4611,7 +4611,7 @@ module.exports = [
   "shame": "You did not delegate, you detonated."
  },
  {
-  "q": "When you make a mistake at work, a good coworker does what first?",
+  "q": "Made a mistake at work? First do what?",
   "a": [
    "Owns it and helps fix it",
    "Finds someone to blame",
@@ -4621,7 +4621,7 @@ module.exports = [
   "shame": "Blame-shifting is just a mistake wearing a fake mustache."
  },
  {
-  "q": "Sharing clear meeting notes with people who could not attend helps them what?",
+  "q": "Sharing meeting notes helps absent people do what?",
   "a": [
    "Stay informed without guessing",
    "Feel excluded",
@@ -4631,7 +4631,7 @@ module.exports = [
   "shame": "Not everyone can attend, but everyone can read. Wild concept."
  },
  {
-  "q": "Basic hygiene before close-contact work, like deodorant and clean clothes, is mainly about what?",
+  "q": "Deodorant and clean clothes at work show what?",
   "a": [
    "Respect for people stuck near you",
    "Vanity",
@@ -4641,7 +4641,7 @@ module.exports = [
   "shame": "Your coworkers should not need a gas mask and a prayer."
  },
  {
-  "q": "Leaving work early without telling anyone who is covering for you creates what?",
+  "q": "Leaving early without arranging cover creates what?",
   "a": [
    "Chaos for whoever discovers the gap",
    "Mystery and intrigue",
@@ -4651,7 +4651,7 @@ module.exports = [
   "shame": "You vanished like a magician and left the mess as your trick."
  },
  {
-  "q": "A good person returns a shopping cart to where?",
+  "q": "Return shopping carts to where?",
   "a": [
    "The cart corral or the store",
    "The middle of a parking space",
@@ -4661,7 +4661,7 @@ module.exports = [
   "shame": "That loose cart is now rolling toward someone's paint job."
  },
  {
-  "q": "Holding a door for the person right behind you is what?",
+  "q": "Holding doors for people behind you is what?",
   "a": [
    "A tiny kindness that costs two seconds",
    "A sign of weakness",
@@ -4671,7 +4671,7 @@ module.exports = [
   "shame": "You let the door slam and made it everyone's problem."
  },
  {
-  "q": "At a sit-down restaurant in the US, a standard tip for decent service is roughly what?",
+  "q": "Standard US restaurant tip is about what?",
   "a": [
    "15 to 20 percent of the bill",
    "One dollar, always",
@@ -4681,7 +4681,7 @@ module.exports = [
   "shame": "Your server worked an hour for your table and got pocket lint."
  },
  {
-  "q": "When delivery arrives in terrible weather, a good person does what with the tip?",
+  "q": "Delivery in terrible weather? Tip how?",
   "a": [
    "Tips extra for the miserable trip",
    "Tips less because it was slow",
@@ -4691,7 +4691,7 @@ module.exports = [
   "shame": "They drove through a storm so you did not have to wear pants."
  },
  {
-  "q": "At a fast-food place, a good person clears their tray where?",
+  "q": "At fast food, clear your tray where?",
   "a": [
    "Into the trash, tray stacked neatly",
    "On the table for the next family",
@@ -4701,7 +4701,7 @@ module.exports = [
   "shame": "The next family did not order your leftover fries as decor."
  },
  {
-  "q": "Throwing litter out of a car window makes the road what?",
+  "q": "Throwing litter from cars makes roads what?",
   "a": [
    "Everyone else's trash can",
    "Cleaner, somehow",
@@ -4711,7 +4711,7 @@ module.exports = [
   "shame": "Your trash did not disappear, it just changed owners."
  },
  {
-  "q": "Walking a dog in public means a good owner always brings what?",
+  "q": "Walking your dog, always bring what?",
   "a": [
    "Bags to pick up after the dog",
    "A tiny flag to mark it",
@@ -4721,7 +4721,7 @@ module.exports = [
   "shame": "That sidewalk surprise is now on someone's shoe and conscience."
  },
  {
-  "q": "Blasting music at midnight in a neighborhood of sleeping people is what?",
+  "q": "Blasting music at midnight is what?",
   "a": [
    "Rude, no matter how good the song is",
    "A free concert",
@@ -4731,7 +4731,7 @@ module.exports = [
   "shame": "Your playlist kept a whole street awake and united in hatred."
  },
  {
-  "q": "Borrowing a neighbor's tool means returning it how?",
+  "q": "Return a neighbor's tool how?",
   "a": [
    "Clean, on time, and in the condition you got it",
    "Dirty, late, and 'basically fine'",
@@ -4741,7 +4741,7 @@ module.exports = [
   "shame": "That drill came back looking like it survived a war you started."
  },
  {
-  "q": "If you bump into someone and spill their drink, a good person does what?",
+  "q": "Spill someone's drink? You should do what?",
   "a": [
    "Apologizes and offers to replace it",
    "Speed-walks away",
@@ -4751,7 +4751,7 @@ module.exports = [
   "shame": "You caused the spill and then acted like the victim of gravity."
  },
  {
-  "q": "Saying thank you to a bus driver, cashier, or server is what?",
+  "q": "Thanking bus drivers and cashiers is what?",
   "a": [
    "Free and basic",
    "A waste of breath",
@@ -4761,7 +4761,7 @@ module.exports = [
   "shame": "Two words. Zero cost. You still could not afford them."
  },
  {
-  "q": "Cutting in front of people who have been waiting in line is what?",
+  "q": "Cutting in line is what?",
   "a": [
    "Stealing their time",
    "Being efficient",
@@ -4771,7 +4771,7 @@ module.exports = [
   "shame": "The line saw you, judged you, and remembers you."
  },
  {
-  "q": "Parking in an accessible space without a permit, 'just for a minute,' can block who?",
+  "q": "Parking in accessible spots without permits blocks who?",
   "a": [
    "Someone who actually needs that space",
    "Nobody, minutes do not count",
@@ -4781,7 +4781,7 @@ module.exports = [
   "shame": "Your minute was someone else's whole trip ruined."
  },
  {
-  "q": "When an ambulance with lights and sirens is behind you, a good driver does what?",
+  "q": "Ambulance behind you, lights on? Do what?",
   "a": [
    "Pulls over safely to let it pass",
    "Speeds up to race it",
@@ -4791,7 +4791,7 @@ module.exports = [
   "shame": "Someone's emergency is not your traffic inconvenience."
  },
  {
-  "q": "Finding a lost wallet with ID inside, a good person tries to do what?",
+  "q": "Found a lost wallet with ID? Do what?",
   "a": [
    "Return it to its owner or turn it in",
    "Keep the cash, ditch the rest",
@@ -4801,7 +4801,7 @@ module.exports = [
   "shame": "That wallet had a name in it and you chose to be the villain anyway."
  },
  {
-  "q": "If a cashier gives you too much change by mistake, a good person does what?",
+  "q": "Cashier gives too much change? Do what?",
   "a": [
    "Points it out and returns the extra",
    "Treats it as a jackpot",
@@ -4811,7 +4811,7 @@ module.exports = [
   "shame": "Free money from a till error is still someone else's money."
  },
  {
-  "q": "Leaving your grocery cart sideways blocking the whole aisle while you browse means other shoppers must what?",
+  "q": "Blocking grocery aisles with your cart makes others do what?",
   "a": [
    "Wait or squeeze around your roadblock",
    "Admire your choices",
@@ -4821,7 +4821,7 @@ module.exports = [
   "shame": "Aisle five is not your personal parking garage."
  },
  {
-  "q": "When elevator doors open, a good person lets people do what first?",
+  "q": "When elevator doors open, let people do what first?",
   "a": [
    "Get out before rushing in",
    "Fight for position",
@@ -4831,7 +4831,7 @@ module.exports = [
   "shame": "You charged in like the elevator was leaving for another planet."
  },
  {
-  "q": "On a plane, the middle seat passenger generally gets what small mercy?",
+  "q": "Middle plane seat gets what small mercy?",
   "a": [
    "Both armrests, since they got the worst seat",
    "No armrests and no sympathy",
@@ -4841,7 +4841,7 @@ module.exports = [
   "shame": "You took the window, the armrest, and the last shred of decency."
  },
  {
-  "q": "Talking loudly through a movie in a theater ruins what for everyone nearby?",
+  "q": "Talking through movies ruins what for others?",
   "a": [
    "The movie they paid to hear",
    "Only the quiet parts",
@@ -4851,7 +4851,7 @@ module.exports = [
   "shame": "Nobody bought a ticket to your director's commentary."
  },
  {
-  "q": "In a library, a good person keeps their voice and phone where?",
+  "q": "In libraries, keep voice and phone how?",
   "a": [
    "Low and silenced",
    "At concert volume",
@@ -4861,7 +4861,7 @@ module.exports = [
   "shame": "The librarian's glare has ended stronger people than you."
  },
  {
-  "q": "After using gym equipment, a good person wipes it down mainly to remove what?",
+  "q": "Wipe gym equipment to remove what?",
   "a": [
    "Their own sweat for the next person",
    "Evidence of effort",
@@ -4871,7 +4871,7 @@ module.exports = [
   "shame": "The next person sat in your sweat puddle. Congratulations."
  },
  {
-  "q": "Re-racking weights at the gym means the next person does not have to what?",
+  "q": "Re-racking weights saves the next person from what?",
   "a": [
    "Hunt for dumbbells or unload your bar",
    "Admire your strength",
@@ -4881,7 +4881,7 @@ module.exports = [
   "shame": "You lifted the weights and then lost to putting them back."
  },
  {
-  "q": "Flushing and leaving a public toilet clean for the next person is what?",
+  "q": "Leaving public toilets clean is what?",
   "a": [
    "The bare minimum of civilization",
    "Optional if you are in a rush",
@@ -4891,7 +4891,7 @@ module.exports = [
   "shame": "You left a horror scene and walked out like a tourist."
  },
  {
-  "q": "Washing hands after using the bathroom mainly stops you spreading what?",
+  "q": "Washing hands after bathrooms stops spreading what?",
   "a": [
    "Germs to everything you touch next",
    "Good luck",
@@ -4901,7 +4901,7 @@ module.exports = [
   "shame": "You touched the door handle after that. We all saw."
  },
  {
-  "q": "Coughing or sneezing into your elbow instead of your hands helps because hands then do what?",
+  "q": "Coughing into hands is bad because hands do what?",
   "a": [
    "Touch doors, food, and other people",
    "Stay fashionable",
@@ -4911,7 +4911,7 @@ module.exports = [
   "shame": "You sneezed into your palm and then shook the world."
  },
  {
-  "q": "On a crowded bus, offering your seat to an elderly, pregnant, or injured person is what?",
+  "q": "Giving your bus seat to elderly riders is what?",
   "a": [
    "Basic kindness",
    "Losing a competition",
@@ -4921,7 +4921,7 @@ module.exports = [
   "shame": "You sat comfortably while someone wobbled. Heroic."
  },
  {
-  "q": "Replying to a party or wedding invitation by the RSVP date helps the host do what?",
+  "q": "RSVPing on time helps hosts do what?",
   "a": [
    "Plan food, seats, and costs",
    "Feel powerful",
@@ -4931,7 +4931,7 @@ module.exports = [
   "shame": "The host is planning dinner, not running a missing-persons unit."
  },
  {
-  "q": "After someone hosts you for dinner, a good guest does what?",
+  "q": "After dinner at someone's home, do what?",
   "a": [
    "Thanks them sincerely, and offers to help clean up",
    "Leaves during dessert silently",
@@ -4941,7 +4941,7 @@ module.exports = [
   "shame": "Free meal, warm home, and you left like a dine-and-dash ghost."
  },
  {
-  "q": "Returning a library book on time matters because someone else might be what?",
+  "q": "Returning library books on time matters why?",
   "a": [
    "Waiting to read it",
    "Using it as a doorstop",
@@ -4951,7 +4951,7 @@ module.exports = [
   "shame": "Your overdue book is holding another reader hostage."
  },
  {
-  "q": "Promising to water a neighbor's plants while they are away, then forgetting, likely kills what?",
+  "q": "Forgetting to water neighbor's plants kills what?",
   "a": [
    "The plants and a little of the friendship",
    "Only your free time",
@@ -4961,7 +4961,7 @@ module.exports = [
   "shame": "Those plants trusted you and you chose drought."
  },
  {
-  "q": "Clearing snow and ice off your car roof before driving prevents what?",
+  "q": "Clearing snow off car roofs prevents what?",
   "a": [
    "Chunks flying into the car behind you",
    "Your car looking messy",
@@ -4971,7 +4971,7 @@ module.exports = [
   "shame": "That roof iceberg became someone else's windshield problem."
  },
  {
-  "q": "Checking in on a sick friend with a kind message or offer of help is what?",
+  "q": "Checking on sick friends is what?",
   "a": [
    "What friends are for",
    "An obligation to avoid",
@@ -4981,7 +4981,7 @@ module.exports = [
   "shame": "A thirty-second text was apparently a mountain you could not climb."
  },
  {
-  "q": "After receiving a gift, a good person does what?",
+  "q": "After receiving a gift, do what?",
   "a": [
    "Thanks the giver, even if it is not perfect",
    "Asks what it cost",
@@ -4991,7 +4991,7 @@ module.exports = [
   "shame": "Someone thought of you and you reviewed it like a product launch."
  },
  {
-  "q": "If you borrow money from a friend, a good person does what without being chased?",
+  "q": "Borrowed money from a friend? Do what?",
   "a": [
    "Pays it back on time, or honestly explains a delay",
    "Avoids them until they forget",

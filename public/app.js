@@ -85,8 +85,10 @@ const HOW = {
   drawguess: "Draw and Guess. The drawer secretly picks one of three things nobody else can see, then draws it. Everyone else watches, then gets a timed race to type what it is. You get blanks showing how many letters, with one letter revealed in its spot. Faster correct guesses score more, and the drawer scores for every person who gets it. Everyone draws once.",
   house: "House Vote. Three houses. Rank them first to third, best to worst, like you actually have to live there. Closest to the group consensus wins best taste.",
   mostlikely: "Most Likely. Read the prompt and vote for the player it fits best. Yes, you can vote for yourself. The majority pick scores.",
-  restaurant: "HUNGRY 4. Four rival restaurants. Rank them first to fourth, best to worst. Closest to the group consensus wins best taste.",
+  restaurant: "HUNGRY 4. Three familiar places. Tap the best one first, then the worst one. Closest to the group consensus wins best taste.",
+  brand: "Brand Battle. Three brands of the same food. Tap the best one first, then the worst one. Closest to the group consensus wins best taste.",
   wyr: "Would You Rather. Two options, both rough. Pick one. Majority scores, a lone wolf scores triple, unanimous gets a bonus.",
+  redflags: "Red Flags. Two kinds of questions: judge a trait red flag or green flag, or pick which of two obvious red flags you would rather deal with. With three or more players, matching the group scores points, and whoever answered least like everyone else at the end is named the red flag. With two players, no score, just reveal your answers and argue about them as long as you want.",
   knowme: "Prove how well you know each other. One player answers a question about themselves first, in secret. Everyone else guesses what they picked. Right guesses score. Wrong guesses cost one of your four hearts. Lose all four and you are a ghost, still playing but dead. Ten questions per person: seven multiple choice, then three one-word fill in the blanks. Die early and you are a bad friend. Survive to the end and you are the best friend.",
   story: "Story Survival. Listen to the story and pick how to survive each scenario. The right answer is hidden in the clues. Wrong answers wound or kill you. More than one survivor means more than one winner.",
 };
@@ -231,7 +233,7 @@ function header() {
     <div class="timer" id="timer"></div>
     <button id="mute" style="width:auto;padding:10px 16px">${muted ? "🔇" : "🔊"}</button>
     ${S.isTV ? "" : `<button id="leave" style="width:auto;padding:10px 16px">Leave</button>`}</div>
-    ${g ? `<p class="muted">${esc(S.modes[S.mode].name)} · Round ${g.round}/${g.totalRounds}</p>` : ""}`;
+    ${g ? `<p class="muted">${esc(S.modes[S.mode].name)} · ${g.twoPlayer ? "Round " + g.round : "Round " + g.round + "/" + g.totalRounds}</p>` : ""}`;
 }
 function bindHeader() {
   const m = document.getElementById("mute"), l = document.getElementById("leave");
@@ -359,9 +361,9 @@ function render() {
         if (S.phase === "reveal") h += scoreboardHtml();
       }
       break; }
-    case "house": case "restaurant":
-      h += `<div class="card"><p class="prompt">${S.mode === "house" ? "Rank these houses best to worst" : esc(g.category) + " — rank best to worst"}</p>
-        <p class="muted">${tv ? g.rankedCount + " ranked" : "Tap in order: 1st pick first"}</p></div>`;
+    case "house": case "restaurant": case "brand":
+      h += `<div class="card"><p class="prompt">${S.mode === "house" ? "Rank these houses best to worst" : esc(g.category)}</p>
+        <p class="muted">${tv ? g.rankedCount + " ranked" : S.mode === "house" ? "Tap in order: 1st pick first" : local.ranking.length === 0 ? "Tap the BEST one" : local.ranking.length === 1 ? "Now tap the WORST one" : "Best and worst picked"}</p></div>`;
       if (S.phase === "rank") {
         h += `<div class="house-grid">${g.items.map(it => {
           const rank = local.ranking.indexOf(it.id);
@@ -372,7 +374,7 @@ function render() {
               : `<div class="house-name" style="font-size:1.3rem">${esc(it.style)}</div><div>${esc(it.blurb)}</div>`}
             </div></button>`; }).join("")}</div>`;
         if (!tv) h += local.submitted.rank ? waiting("Ranking locked in!") :
-          `<div class="row"><button id="clearRank">Clear</button><button class="primary" id="submitRank" ${local.ranking.length < g.items.length ? "disabled" : ""}>Lock in ranking (${local.ranking.length}/${g.items.length})</button></div>`;
+          `<div class="row"><button id="clearRank">Clear</button><button class="primary" id="submitRank" ${local.ranking.length < (S.mode === "house" ? g.items.length : 2) ? "disabled" : ""}>Lock it in (${local.ranking.length}/${S.mode === "house" ? g.items.length : 2})</button></div>`;
       }
       if (S.phase === "reveal" && g.consensus) {
         h += g.consensus.map((c, i) => `<div class="card">
@@ -404,6 +406,14 @@ function render() {
         + answersHtml("Everyone's answers", [
             ...g.split.aNames.map(n => ({ name: n, answer: g.a, good: 1, mark: "🔵" })),
             ...g.split.bNames.map(n => ({ name: n, answer: g.b, good: 0, mark: "⚪" }))]) + scoreboardHtml();
+      break;
+    case "redflags":
+      h += `<div class="card"><p class="muted">${g.choices.length === 2 && g.question.includes("rather") ? "Pick your poison" : "Red or green?"}</p><p class="prompt">${esc(g.question)}</p></div>`;
+      if (S.phase === "answer") h += tv ? waiting(`${g.answeredCount} answered`) :
+        g.myAnswer !== null && g.myAnswer !== undefined ? waiting("Locked in!") :
+        g.choices.map((c, i) => `<button class="choice" data-redflag="${i}">${esc(c)}</button>`).join("");
+      if (S.phase === "reveal") h += answersHtml("Everyone's answers", g.results.map(r => ({ name: r.name, answer: r.answer, good: r.matched ? 1 : 0, mark: r.matched ? "✅" : "" })))
+        + (g.twoPlayer ? "" : scoreboardHtml());
       break;
     case "knowme": {
       const heartsLine = (g.hearts || []).map(x => `<p class="muted">${x.ghost ? "👻💀" : "❤️".repeat(x.hearts) + "🖤".repeat(4 - x.hearts)} ${esc(x.name)}</p>`).join("");
@@ -456,6 +466,7 @@ function bindGame() {
   on("[data-battle]", el => { act("battleVote", el.dataset.battle); local.submitted.battle = 1; render(); });
   on("[data-player]", el => { act("votePlayer", el.dataset.player); local.submitted.vote = 1; render(); });
   on("[data-wyr]", el => { act("wyr", el.dataset.wyr); local.submitted.wyr = 1; render(); });
+  on("[data-redflag]", el => act("redflagsAnswer", Number(el.dataset.redflag)));
   on("[data-km-subject]", el => act("knowmeSubject", Number(el.dataset.kmSubject)));
   on("[data-km-guess]", el => act("knowmeGuess", Number(el.dataset.kmGuess)));
   const kms = document.getElementById("kmSubjectSubmit"); if (kms) kms.onclick = () => act("knowmeSubject", document.getElementById("kmAns").value);
@@ -464,7 +475,7 @@ function bindGame() {
   on("[data-rank]", el => {
     if (S.isTV || local.submitted.rank) return;
     const id = el.dataset.rank; const i = local.ranking.indexOf(id);
-    if (i >= 0) local.ranking.splice(i, 1); else if (local.ranking.length < S.game.items.length) local.ranking.push(id);
+    if (i >= 0) local.ranking.splice(i, 1); else if (local.ranking.length < (S.mode === "house" ? S.game.items.length : 2)) local.ranking.push(id);
     render();
   });
   const cr = document.getElementById("clearRank"); if (cr) cr.onclick = () => { local.ranking = []; render(); };
@@ -588,6 +599,7 @@ function renderFinal() {
   let extra = "";
   if (g && g.taste) extra = `<div class="card"><h2>👅 Taste rankings</h2><table class="scores">
     ${g.taste.map((t, i) => `<tr><td>${i === 0 ? "👑 Best taste: " : i === g.taste.length - 1 ? "🤢 Worst taste: " : (i + 1) + ". "}${esc(t.name)}</td><td class="pts">${t.pts}</td></tr>`).join("")}</table></div>`;
+  if (g && g.redFlagPerson) extra = `<div class="card"><h2>🚩 The Red Flag</h2><p class="prompt">${esc(g.redFlagPerson)} answered least like everyone else. A walking red flag.</p></div>`;
   if (g && g.friendRanks) extra = `<div class="card"><h2>💛 Friend rankings</h2>${g.friendRanks.map(f => `<p class="prompt">${esc(f.name)} — ${esc(f.rank)} ${f.hearts ? "❤️".repeat(f.hearts) : "👻"}</p>`).join("")}</div>`;
   if (g && g.winners) extra = `<div class="card"><h2>🏆 Survivors</h2>${g.winners.map(w => `<p class="prompt">${esc(w)}</p>`).join("")}</div>`;
   app.innerHTML = `${header()}<h1>🏆 Final scores</h1>${extra}${scoreboardHtml("Final scoreboard")}

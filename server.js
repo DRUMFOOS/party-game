@@ -13,6 +13,7 @@ trivia.harryPotter = trivia.harryPotter.concat(require("./content/trivia-harrypo
 trivia.general = trivia.general.concat(require("./content/trivia-general-extra")); // 500 total
 hardTrivia.general = hardTrivia.general.concat(require("./content/hard-trivia-general-extra")); // 300 total
 const triviaShit = require("./content/trivia-shit"); // 500, no politics
+let hardShit = []; try { hardShit = require("./content/hard-trivia-shit"); } catch (e) {}
 const prompts = require("./content/prompts");
 prompts.mostLikely = prompts.mostLikely.concat(require("./content/prompts-mostlikely-extra")); // 500
 prompts.funniest = prompts.funniest.concat(require("./content/prompts-funniest-extra")); // 500
@@ -22,6 +23,10 @@ prompts.drawGuess = prompts.drawGuess.concat(require("./content/prompts-drawgues
 prompts.restaurants = prompts.restaurants.concat(require("./content/prompts-restaurants-extra")); // 500 sets
 const story = require("./content/story");
 let knowme = { mc: [], fill: [] }; try { knowme = require("./content/knowme"); } catch (e) {}
+let hungry4 = []; try { hungry4 = require("./content/hungry4"); } catch (e) {}
+let brands = []; try { brands = require("./content/brands"); } catch (e) {}
+let redflags = []; try { redflags = require("./content/redflags"); } catch (e) {}
+try { redflags = redflags.concat(require("./content/redflags-dilemmas")); } catch (e) {}
 const houses = require("./content/houses");
 
 const app = express();
@@ -52,9 +57,11 @@ const MODES = {
   drawguess: { name: "Draw & Guess", desc: "Pick 1 of 3 secret things, draw it, everyone races to type what it is." },
   house: { name: "House Vote", desc: "Rank three real houses best to worst. Best taste wins." },
   mostlikely: { name: "Most Likely", desc: "Vote for the player most likely to…" },
-  restaurant: { name: "HUNGRY 4", desc: "Rank four rival restaurants best to worst." },
+  restaurant: { name: "HUNGRY 4", desc: "Three familiar places. Pick the best and the worst." },
+  brand: { name: "Brand Battle", desc: "Three brands, same food. Pick the best and the worst." },
   wyr: { name: "Would You Rather", desc: "Two awful options. Pick one. Majority scores." },
   story: { name: "Story Survival", desc: "Survive the story. Choices wound, curse, or kill." },
+  redflags: { name: "Red Flags", desc: "Red or green — or pick the red flag you would rather deal with." },
   knowme: { name: "Know Me?", desc: "Prove you know each other. 10 questions per person, 4 hearts. Wrong guesses cost a heart." },
 };
 
@@ -232,7 +239,7 @@ function publicGame(room, forId) {
         correctList: reveal ? Object.entries(g.correct || {}).map(([id, c]) => ({ name: nameOf(room, id), pts: c.pts })).sort((a, b) => b.pts - a.pts) : null,
         roundPts: g.roundPts };
     }
-    case "house": case "restaurant": return { ...base, items: g.items,
+    case "house": case "restaurant": case "brand": return { ...base, items: g.items,
       category: g.category || null, rankedCount: Object.keys(g.rankings).length,
       consensus: room.phase === "reveal" ? g.consensus : null, roundPts: g.roundPts,
       nextVotes: Object.keys(g.nextVotes || {}).length,
@@ -245,6 +252,14 @@ function publicGame(room, forId) {
       roundPts: g.roundPts };
     case "wyr": return { ...base, a: g.item.a, b: g.item.b, votedCount: Object.keys(g.votes).length,
       split: room.phase === "reveal" ? g.split : null, roundPts: g.roundPts };
+    case "redflags": return { ...base,
+      question: g.q ? g.q.q : null, choices: g.q ? g.q.a : [],
+      myAnswer: g.answers[me] !== undefined ? g.answers[me] : null,
+      answeredCount: Object.keys(g.answers).length,
+      twoPlayer: g.twoPlayer,
+      results: room.phase === "reveal" ? g.results : [],
+      redFlagPerson: room.phase === "final" ? g.redFlagPerson : null,
+      roundPts: g.roundPts };
     case "knowme": return { ...base,
       subjectName: nameOf(room, g.subjectId), amSubject: me === g.subjectId,
       qNum: g.qNum, isFill: g.isFill, question: g.question,
@@ -320,7 +335,7 @@ function startGame(room) {
       if (Math.random() < rounds / 100) bank[Math.floor(Math.random() * rounds)] = pick(Math.random() < 0.5 ? trivia.starWars : trivia.harryPotter);
     }
     g.bank = bank;
-    const hard = room.mode === "trivia_sw" ? hardTrivia.starWars : room.mode === "trivia_hp" ? hardTrivia.harryPotter : hardTrivia.general;
+    const hard = room.mode === "trivia_sw" ? hardTrivia.starWars : room.mode === "trivia_hp" ? hardTrivia.harryPotter : room.mode === "trivia_shit" && hardShit.length ? hardShit : hardTrivia.general;
     g.hardBank = sample(hard, Math.min(rounds, hard.length));
     g.hardIdx = 0;
   }
@@ -333,7 +348,8 @@ function startGame(room) {
     for (const p of room.players.values()) g.playerState[p.id] = { health: 4, effects: [], correct: 0 };
   }
   if (room.mode === "house") { g.deck = shuffle(houses); g.tastePts = {}; }
-  if (room.mode === "restaurant") { g.deck = shuffle(prompts.restaurants); g.tastePts = {}; }
+  if (room.mode === "restaurant") { g.deck = shuffle(hungry4.length ? hungry4 : prompts.restaurants); g.tastePts = {}; }
+  if (room.mode === "brand") { g.deck = shuffle(brands); g.tastePts = {}; }
   if (room.mode === "funniest") g.deck = shuffle(prompts.funniest);
   if (room.mode === "mostlikely") g.deck = shuffle(prompts.mostLikely);
   if (room.mode === "wyr") g.deck = shuffle(prompts.wouldYouRather);
@@ -345,6 +361,12 @@ function startGame(room) {
     g.drawerOrder = shuffle(alivePlayers(room).map(p => p.id));
     g.totalRounds = Math.max(1, g.drawerOrder.length);
     g.guessTime = dgGuessTime(room);
+  }
+  if (room.mode === "redflags") {
+    g.deck = shuffle(redflags); g.deckIdx = 0;
+    g.twoPlayer = alivePlayers(room).length <= 2;
+    if (g.twoPlayer) g.totalRounds = 9999; // indefinite, host ends via Lobby
+    g.matchPts = {};
   }
   if (room.mode === "knowme") {
     g.subjectOrder = shuffle(alivePlayers(room).map(p => p.id));
@@ -361,6 +383,19 @@ function endGame(room) {
   for (const p of room.players.values()) p.ready = false;
   room.phase = "final";
   const g = room.game;
+  if (room.mode === "redflags") {
+    g.deck = shuffle(redflags); g.deckIdx = 0;
+    g.twoPlayer = alivePlayers(room).length <= 2;
+    if (g.twoPlayer) g.totalRounds = 9999; // indefinite, host ends via Lobby
+    g.matchPts = {};
+  }
+  if (room.mode === "redflags" && !g.twoPlayer) {
+    const entries = Object.entries(g.matchPts || {});
+    if (entries.length) {
+      const lowest = entries.sort((a, b) => a[1] - b[1])[0];
+      g.redFlagPerson = nameOf(room, lowest[0]);
+    }
+  }
   if (room.mode === "knowme") {
     const rankFor = (id) => {
       if (g.hearts[id] > 0) return "🏆 Best friend";
@@ -422,7 +457,8 @@ function nextRound(room) {
     case "house": {
       g.items = g.deck.splice(0, 3); if (g.items.length < 3) { g.deck = shuffle(houses); g.items = g.deck.splice(0, 3); }
       g.rankings = {}; room.phase = "rank"; setTimer(room, T(60), () => rankingReveal(room)); break; }
-    case "restaurant": {
+    case "restaurant": case "brand": {
+      if (!g.deck.length) g.deck = shuffle(room.mode === "brand" ? brands : hungry4);
       const set = g.deck[(g.round - 1) % g.deck.length];
       g.category = set.category; g.items = set.items.map((it, i) => ({ id: "r" + i, style: it.name, blurb: it.blurb }));
       g.rankings = {}; room.phase = "rank"; setTimer(room, T(60), () => rankingReveal(room)); break; }
@@ -432,6 +468,10 @@ function nextRound(room) {
     case "wyr":
       g.item = g.deck[(g.round - 1) % g.deck.length]; g.votes = {}; g.split = null;
       room.phase = "vote"; setTimer(room, T(30), () => wyrReveal(room)); break;
+    case "redflags":
+      if (g.deckIdx >= g.deck.length) { g.deck = shuffle(redflags); g.deckIdx = 0; }
+      g.q = g.deck[g.deckIdx++]; g.answers = {}; g.results = [];
+      room.phase = "answer"; setTimer(room, T(30), () => redflagsReveal(room)); break;
     case "knowme": {
       const subjIdx = Math.floor((g.round - 1) / 10);
       g.qNum = ((g.round - 1) % 10) + 1; // 1-7 MC, 8-10 fill
@@ -543,6 +583,19 @@ function knowmeReveal(room) {
     g.results.push({ name: p.name, correct, hearts: Math.max(0, g.hearts[p.id]), ghost: g.hearts[p.id] <= 0,
       guessText: guess === undefined ? "(no guess)" : g.isFill ? String(guess) : g.choices[guess] });
   }
+  revealThenNext(room, 9000);
+}
+function redflagsReveal(room) {
+  const g = room.game;
+  const tally = g.q.a.map(() => 0);
+  for (const v of Object.values(g.answers)) tally[v]++;
+  const top = Math.max(...tally);
+  g.results = Object.entries(g.answers).map(([id, v]) => {
+    const matched = !g.twoPlayer && tally[v] === top && top > 1;
+    if (matched) { addScore(room, id, 100, g.roundPts); g.matchPts[id] = (g.matchPts[id] || 0) + 100; }
+    else if (!g.twoPlayer && g.matchPts[id] === undefined) g.matchPts[id] = 0;
+    return { name: nameOf(room, id), answer: g.q.a[v], matched };
+  });
   revealThenNext(room, 9000);
 }
 function fakerResolve(room) {
@@ -911,12 +964,13 @@ io.on("connection", (socket) => {
     if (room.mode === "drawguess" && phase === "choose") return dgPick(room, 0);
     if (room.mode === "drawguess" && phase === "draw") return dgGuessPhase(room);
     if (room.mode === "drawguess" && phase === "guess") return dgReveal(room);
-    if ((room.mode === "house" || room.mode === "restaurant") && phase === "rank") return rankingReveal(room);
+    if (["house","restaurant","brand"].includes(room.mode) && phase === "rank") return rankingReveal(room);
     if (room.mode === "mostlikely") return mostLikelyReveal(room);
     if (room.mode === "wyr") return wyrReveal(room);
     if (room.mode === "story") return storyResolve(room);
     if (room.mode === "knowme" && phase === "subject") return knowmeGuessPhase(room);
     if (room.mode === "knowme" && phase === "guess") return knowmeReveal(room);
+    if (room.mode === "redflags" && phase === "answer") return redflagsReveal(room);
   }));
 
   // player actions
@@ -1016,8 +1070,15 @@ io.on("connection", (socket) => {
         return; // private feedback only; wrong guesses never broadcast
       }
       case "ranking":
-        if ((room.mode === "house" || room.mode === "restaurant") && room.phase === "rank" && Array.isArray(value) && value.length === g.items.length) {
-          g.rankings[id] = value; if (allAnswered(room, g.rankings)) { clearTimer(room); return rankingReveal(room); } }
+        if (["house","restaurant","brand"].includes(room.mode) && room.phase === "rank" && Array.isArray(value)) {
+          if (room.mode === "house" && value.length === g.items.length) g.rankings[id] = value;
+          else if (room.mode !== "house" && value.length === 2 && value[0] !== value[1]) {
+            // Best + worst only; middle is implied.
+            const mid = g.items.map(i => i.id).find(x => x !== value[0] && x !== value[1]);
+            g.rankings[id] = [value[0], mid, value[1]];
+          } else break;
+          if (allAnswered(room, g.rankings)) { clearTimer(room); return rankingReveal(room); }
+        }
         break;
       case "nextVote":
         if (room.mode === "house" && room.phase === "reveal") {
@@ -1036,6 +1097,11 @@ io.on("connection", (socket) => {
         if (room.mode === "wyr" && room.phase === "vote") { g.votes[id] = value;
           if (allAnswered(room, g.votes)) { clearTimer(room); return wyrReveal(room); } }
         break;
+      case "redflagsAnswer":
+        if (room.mode === "redflags" && room.phase === "answer" && g.answers[id] === undefined) {
+          g.answers[id] = Number(value);
+          if (allAnswered(room, g.answers)) { clearTimer(room); return redflagsReveal(room); }
+        } break;
       case "knowmeSubject":
         if (room.mode === "knowme" && room.phase === "subject" && id === g.subjectId) {
           g.subjectAnswer = g.isFill ? kmNorm(value) : Number(value);
