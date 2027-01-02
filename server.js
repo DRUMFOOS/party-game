@@ -773,9 +773,12 @@ io.on("connection", (socket) => {
   socket.on("leaveRoom", () => {
     if (!room) return;
     const wasHost = socket.id === room.hostId;
-    room.players.delete(socket.id); room.tvs.delete(socket.id);
+    // Keep the seat (score/game/host) reserved so leaving is never a
+    // one-way door: rejoining restores exactly where you were.
+    const p = room.players.get(socket.id); if (p) p.connected = false;
+    room.tvs.delete(socket.id);
     socket.leave(room.code); const r = room; room = null;
-    if (wasHost) pauseTimer(r); // guests/TV stay; host can reclaim with token
+    if (wasHost) pauseTimer(r);
     scheduleCleanup(r);
     socket.emit("leftRoom"); broadcast(r);
   });
@@ -787,10 +790,10 @@ io.on("connection", (socket) => {
   };
   socket.on("setMode", hostOnly(({ mode }) => { if (MODES[mode]) { room.mode = mode; broadcast(room); } }));
   socket.on("setOptions", hostOnly((opts) => { Object.assign(room.options, opts || {}); broadcast(room); }));
-  socket.on("startGame", hostOnly(() => {
+  socket.on("startGame", hostOnly((data) => {
     const ps = alivePlayers(room);
-    if (ps.length >= 1 && ps.every(p => p.ready)) startGame(room);
-    else socket.emit("errorMsg", "Everyone has to tap Ready first.");
+    if (ps.length >= 1 && (ps.every(p => p.ready) || (data && data.force))) startGame(room);
+    else socket.emit("errorMsg", "Everyone has to tap Ready first — or force start.");
   }));
   socket.on("ready", (data) => {
     const p = room.players.get(socket.id); if (!p) return;

@@ -103,7 +103,7 @@ socket.on("errorMsg", (msg) => {
   toast(msg);
   if (!S) { homeNotice = msg; renderHome(); } // re-enable buttons, keep the message visible
 });
-socket.on("leftRoom", () => { lsDel("pg_session"); S = null; document.body.classList.remove("tv"); connBanner(null); renderHome(); });
+socket.on("leftRoom", () => { S = null; document.body.classList.remove("tv"); connBanner(null); renderHome(); });
 socket.on("state", (state) => {
   const prevPhase = S && S.phase, prevRound = S && S.game && S.game.round;
   S = state;
@@ -229,7 +229,7 @@ function header() {
 function bindHeader() {
   const m = document.getElementById("mute"), l = document.getElementById("leave");
   if (m) m.onclick = () => { muted = !muted; lsSet("pg_muted", muted ? "1" : "0"); if (muted && window.speechSynthesis) speechSynthesis.cancel(); render(); };
-  if (l) l.onclick = () => { lsDel("pg_session"); socket.emit("leaveRoom"); S = null; document.body.classList.remove("tv"); renderHome(); };
+  if (l) l.onclick = () => { socket.emit("leaveRoom"); S = null; document.body.classList.remove("tv"); renderHome(); };
 }
 function waiting(text) { return `<div class="card"><p class="prompt">${esc(text)}</p><p class="muted">Waiting for everyone…</p></div>`; }
 
@@ -514,7 +514,8 @@ function renderLobby() {
       ${S.mode === "story" ? `<label class="muted">Story mode</label>
       <select id="storyMode"><option value="solo" ${S.options.storyMode === "solo" ? "selected" : ""}>Solo — everyone for themselves</option>
       <option value="team" ${S.options.storyMode === "team" ? "selected" : ""}>Team — vote together, shared health</option></select>` : ""}
-      <button class="primary" id="start" ${allReady() ? "" : "disabled"}>▶ Start ${esc(S.modes[S.mode].name)}${allReady() ? "" : " (waiting for everyone to be ready)"}</button>` : ""}
+      <button class="primary" id="start" ${allReady() ? "" : "disabled"}>▶ Start ${esc(S.modes[S.mode].name)}${allReady() ? "" : " (waiting for everyone to be ready)"}</button>
+      ${allReady() ? "" : `<button id="forceStart">Force start anyway</button>`}` : ""}
     ${readyHtml()}
     </div>${tv ? "" : ""}`;
   bindHeader(); bindReady();
@@ -525,16 +526,18 @@ function renderLobby() {
     socket.emit("setMode", { mode: el.dataset.mode });
   });
   document.getElementById("how").onclick = () => speak(HOW[S.mode]);
-  const start = document.getElementById("start");
-  if (start) start.onclick = () => {
+  const doStart = (force) => {
     if (!socket.connected) { toast("Reconnecting… tap Start again in a second."); return; }
-    start.textContent = "▶ Starting…"; start.disabled = true;
     const opts = { rounds: Number(document.getElementById("rounds").value) };
     const sm = document.getElementById("storyMode"); if (sm) opts.storyMode = sm.value;
     const gt = document.getElementById("guessTime"); if (gt) opts.guessTime = Number(gt.value);
     socket.emit("setOptions", opts);
-    setTimeout(() => socket.emit("startGame"), 60);
+    setTimeout(() => socket.emit("startGame", { force: !!force }), 60);
   };
+  const start = document.getElementById("start");
+  if (start) start.onclick = () => { start.textContent = "▶ Starting…"; start.disabled = true; doStart(false); };
+  const fs = document.getElementById("forceStart");
+  if (fs) fs.onclick = () => { fs.textContent = "▶ Force starting…"; fs.disabled = true; doStart(true); };
 }
 function renderFinal() {
   const g = S.game;
@@ -544,11 +547,13 @@ function renderFinal() {
   if (g && g.winners) extra = `<div class="card"><h2>🏆 Survivors</h2>${g.winners.map(w => `<p class="prompt">${esc(w)}</p>`).join("")}</div>`;
   app.innerHTML = `${header()}<h1>🏆 Final scores</h1>${extra}${scoreboardHtml("Final scoreboard")}
     ${playersHtml()}
-    ${S.isHost ? `<button class="primary" id="rematch" ${allReady() ? "" : "disabled"}>Rematch${allReady() ? "" : " (waiting for everyone to be ready)"}</button><button id="lobby2">Back to lobby / change game</button>` : `<p class="muted">Waiting for host…</p>`}
+    ${S.isHost ? `<button class="primary" id="rematch" ${allReady() ? "" : "disabled"}>Rematch${allReady() ? "" : " (waiting for everyone to be ready)"}</button>${allReady() ? "" : `<button id="forceRematch">Force rematch anyway</button>`}<button id="lobby2">Back to lobby / change game</button>` : `<p class="muted">Waiting for host…</p>`}
     ${readyHtml()}`;
   bindHeader(); bindReady();
   const r = document.getElementById("rematch"), l = document.getElementById("lobby2");
-  if (r) r.onclick = () => socket.emit("startGame");
+  if (r) r.onclick = () => socket.emit("startGame", { force: false });
+  const fr = document.getElementById("forceRematch");
+  if (fr) fr.onclick = () => socket.emit("startGame", { force: true });
   if (l) l.onclick = () => socket.emit("backToLobby");
 }
 renderHome();
