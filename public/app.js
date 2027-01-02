@@ -89,7 +89,7 @@ const HOW = {
   brand: "Brand Battle. Three brands of the same food. Tap the best one first, then the worst one. Closest to the group consensus wins best taste.",
   wyr: "Would You Rather. Two options, both rough. Pick one. Majority scores, a lone wolf scores triple, unanimous gets a bonus.",
   redflags: "Red Flags. Two kinds of questions: judge a trait red flag or green flag, or pick which of two obvious red flags you would rather deal with. With three or more players, matching the group scores points, and whoever answered least like everyone else at the end is named the red flag. With two players, no score, just reveal your answers and argue about them as long as you want.",
-  knowme: "Prove how well you know each other. One player answers a question about themselves first, in secret. Everyone else guesses what they picked. Right guesses score. Wrong guesses cost one of your four hearts. Lose all four and you are a ghost, still playing but dead. Ten questions per person: seven multiple choice, then three one-word fill in the blanks. Die early and you are a bad friend. Survive to the end and you are the best friend.",
+  knowme: "Prove how well you know each other. One player answers a question about themselves first, in secret. Everyone else guesses what they picked. Right guesses score. Wrong guesses cost one of your four hearts. Lose all four and you are a ghost, still playing but dead. Ten questions per person: seven multiple choice, then three one-word questions where everyone else submits a word and the subject judges: one on one, good or bad answer; in a group, the subject ranks them best to worst and points follow the ranking. Die early and you are a bad friend. Survive to the end and you are the best friend. One on one, the winner is simply the better friend and the loser is a bad friend.",
   story: "Story Survival. Listen to the story and pick how to survive each scenario. The right answer is hidden in the clues. Wrong answers wound or kill you. More than one survivor means more than one winner.",
 };
 function speak(text) {
@@ -427,12 +427,24 @@ function render() {
       }
       if (S.phase === "guess") {
         if (tv) h += `<div class="card">${g.isFill ? `<p class="prompt">✏️ One word — what did ${esc(g.subjectName)} say?</p>` : g.choices.map(c => `<p class="prompt">${esc(c)}</p>`).join("")}<p class="muted">${g.guessedCount} guessed</p></div>`;
-        else if (g.amSubject) h += waiting("Locked in. Watch them prove they know you…");
+        else if (g.amSubject) h += waiting(g.isFill ? "They're submitting one word each. You'll judge them." : "Locked in. Watch them prove they know you…");
         else if (g.myGuess !== null && g.myGuess !== undefined) h += waiting("Guess locked in!");
-        else if (g.isFill) h += `<div class="card"><p class="muted">What did ${esc(g.subjectName)} say? ONE word.</p><input type="text" id="kmAns" maxlength="30" placeholder="One word"><button class="primary" id="kmGuessSubmit">Guess</button></div>`;
+        else if (g.isFill) h += `<div class="card"><p class="muted">Answer for ${esc(g.subjectName)} — ONE word. ${esc(g.subjectName)} judges it.</p><input type="text" id="kmAns" maxlength="30" placeholder="One word"><button class="primary" id="kmGuessSubmit">Submit</button></div>`;
         else h += g.choices.map((c, i) => `<button class="choice" data-km-guess="${i}">${esc(c)}</button>`).join("");
       }
-      if (S.phase === "reveal") h += `<div class="card"><p class="prompt">${esc(g.subjectName)} said: ${esc(g.subjectAnswer)}</p></div>`
+      if (S.phase === "judge") {
+        const fa = g.fillAnswers || [];
+        if (tv || !g.amSubject) h += waiting(`${g.subjectName} is judging the answers…`) + answersHtml("The answers", fa.map(x => ({ name: x.name, answer: x.word, good: 0, mark: "" })));
+        else if (fa.length === 1) h += `<div class="card"><p class="prompt">${esc(fa[0].name)} said: ${esc(fa[0].word)}</p>
+          <p class="muted">Good answer or bad answer?</p></div>
+          <button class="choice" id="kmGood">👍 Good answer</button>
+          <button class="choice" id="kmBad">👎 Bad answer</button>`;
+        else h += `<div class="card"><p class="muted">Tap answers best to worst — best gets 500, worst loses a heart.</p></div>`
+          + fa.map(x => { const r = local.ranking.indexOf(x.id);
+              return `<button class="choice ${r >= 0 ? "selected" : ""}" data-km-rank="${x.id}">${r >= 0 ? "#" + (r + 1) + " " : ""}${esc(x.word)} <span class="muted">— ${esc(x.name)}</span></button>`; }).join("")
+          + `<div class="row"><button id="kmRankClear">Clear</button><button class="primary" id="kmRankSubmit" ${local.ranking.length < fa.length ? "disabled" : ""}>Lock in ranking (${local.ranking.length}/${fa.length})</button></div>`;
+      }
+      if (S.phase === "reveal") h += `<div class="card"><p class="prompt">${g.isFill ? esc(g.subjectAnswer) : esc(g.subjectName) + " said: " + esc(g.subjectAnswer)}</p></div>`
         + answersHtml("Everyone's guesses", g.results.map(r => ({ name: r.name + (r.ghost ? " 👻" : " " + "❤️".repeat(r.hearts)), answer: r.guessText, good: r.correct ? 1 : 0, mark: r.correct ? "✅" : "❌💔" }))) + scoreboardHtml();
       break; }
     case "story":
@@ -467,6 +479,12 @@ function bindGame() {
   on("[data-player]", el => { act("votePlayer", el.dataset.player); local.submitted.vote = 1; render(); });
   on("[data-wyr]", el => { act("wyr", el.dataset.wyr); local.submitted.wyr = 1; render(); });
   on("[data-redflag]", el => act("redflagsAnswer", Number(el.dataset.redflag)));
+  const kmGood = document.getElementById("kmGood"); if (kmGood) kmGood.onclick = () => act("knowmeJudge", true);
+  const kmBad = document.getElementById("kmBad"); if (kmBad) kmBad.onclick = () => act("knowmeJudge", false);
+  on("[data-km-rank]", el => { const id = el.dataset.kmRank; const i = local.ranking.indexOf(id);
+    if (i >= 0) local.ranking.splice(i, 1); else local.ranking.push(id); render(); });
+  const kmrc = document.getElementById("kmRankClear"); if (kmrc) kmrc.onclick = () => { local.ranking = []; render(); };
+  const kmrs = document.getElementById("kmRankSubmit"); if (kmrs) kmrs.onclick = () => act("knowmeRank", local.ranking);
   on("[data-km-subject]", el => act("knowmeSubject", Number(el.dataset.kmSubject)));
   on("[data-km-guess]", el => act("knowmeGuess", Number(el.dataset.kmGuess)));
   const kms = document.getElementById("kmSubjectSubmit"); if (kms) kms.onclick = () => act("knowmeSubject", document.getElementById("kmAns").value);

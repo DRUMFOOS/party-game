@@ -1,2003 +1,2004 @@
-// Red Flags — trait questions: red or green? Deliberately debatable, opinion-split traits.
+// Red Flags — 250 debatable red/green traits
+// Quality bar: meaningful character/compatibility signals only.
 module.exports = [
- {
-  "type": "trait",
-  "q": "Replies within a minute, even at 3 a.m.",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Waits an hour to reply so they don't look too eager",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Sends ten short texts instead of one paragraph",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Sends one giant paragraph and expects an essay back",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Communicates only in memes and GIFs for days at a time",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Reacts with a heart instead of actually replying",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Reacts 👍 to everything, even bad news",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Ends every text with a period. Like this. Always.",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Uses zero punctuation so they sound chill or furious",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Puts 'lol' at the end of serious messages",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Calls you instead of texting back",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Refuses all phone calls — text only, forever",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "FaceTimes you with zero warning",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants to stay on FaceTime while you both do chores",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Falls asleep on FaceTime and stays on all night",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Sends voice notes for anything over five words",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Listens to your voice notes at 2x speed",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Screenshots your chats to reread them later",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps a notes-app list of everything you like",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Never deletes a text thread, going back to 2016",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Deletes every text thread the second it ends",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has 2,000 unread emails but zero unread texts",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has notifications off for everything, including you",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Puts their phone on Do Not Disturb at 9 p.m. sharp",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Shares their live location with their whole friend group",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Shares location with you, but turns it off with friends",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Posts stories all day but takes hours to reply to you",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Watches your story within two minutes, every single time",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Never watches anyone's stories, on principle",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Posts gym progress pics every single week",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Only posts photos from their one good angle",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Posts unfiltered ugly selfies to close friends daily",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has 200 people on their 'close friends' list",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Still hasn't put you on close friends after six months",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Follows 3,000 people and knows maybe 40 of them",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Follows 30 people and treats a follow like a proposal",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Posts a cryptic sad lyric after an argument instead of talking",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Mutes people instead of unfollowing so nobody notices",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps their ex pinned at the top of their messages",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has you saved as just your first name — no emoji, nothing",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Saved you as 'The One ❤️' after the second date",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Sends their mom screenshots of your chats for advice",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has a group chat dedicated to their dating updates",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Asks ChatGPT how to reply to your texts",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Had AI write their entire dating profile",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Corrects your spelling in the middle of an argument",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Texts 'call me when you can' with zero context",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Sends 'never mind, it's dumb' and waits for you to beg",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has no social media at all",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants matching profile pictures with you",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has a joint bank account after 3 months together",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps a spreadsheet of every dollar they spend",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Splits every bill exactly in half, down to the cents",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Still lives with their parents at 28",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Would quit their job to travel for a year",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Venmo-requests you for a $4.50 coffee",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Insists on paying for every date and gets offended if you offer",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Won't pay for a first date on principle",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has six months of savings but refuses to take a vacation",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Spends their whole bonus the weekend it lands",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Works 60-hour weeks and brags about it",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Same job for 10 years, no promotion, totally content",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Job-hops every 8 months for a raise",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants to retire at 40 and lives like a monk now",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Never wants to retire because work is their whole identity",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Buys the cheapest version of everything, even shoes that fall apart",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Only buys name-brand — store brand is beneath them",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Treats coupon hunting like a competitive sport",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has a side hustle that makes $80 a month and eats every weekend",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Posts daily trying to become an influencer, stuck at 340 followers",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants a stay-at-home partner while they bring in the money",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Expects both partners to work full-time forever, no exceptions",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Asks your credit score before the second date",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Won't date anyone who earns less than them",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Won't date anyone who earns way more than them",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Lends friends money and never asks for it back",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Won't lend anyone a dollar, family included",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Drives an expensive car but lives in a tiny cramped apartment",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Drives a beat-up car while quietly sitting on big savings",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Rents forever on purpose — buying a house is a trap",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Desperate to buy a house ASAP, even if they're broke after closing",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps finances completely separate, even after 10 years married",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Merges every account on day one of marriage",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Gives their partner a monthly fun-money allowance",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Asks permission before any purchase over $50",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Pays for the premium version of every app they use",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Orders takeout five nights a week because cooking wastes time",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Puts their fun money in crypto and meme stocks",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps everything in checking because investing is gambling",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Insists on a prenup before marriage",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Says asking for a prenup means the marriage is already doomed",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Pays their parents' bills every month",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Their parents still pay their phone and insurance at 32",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Stays in a job they hate because the pay is amazing",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Took a huge pay cut for a job they love",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants to risk their savings starting their own business",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Tells you their salary on the first date",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Won't tell their partner how much they earn",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Splits rent 50/50 even though they earn double",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Splits rent by income percentage instead of 50/50",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Calls their mom every day on the drive home",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Lives five minutes from their parents on purpose",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has a family group chat that never shuts up — and loves it",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Tells their best friend everything about your relationship",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has only friends of the opposite sex",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has zero friends of the opposite sex, on purpose",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Brings their best friend on every vacation",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has never introduced a partner to their family",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Introduces you to Mom by date three",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Still goes to their ex's family cookouts",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Their best friend has a key to their place",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Their parents have a key and just walk in",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Goes out every Friday — no partners allowed",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Invites you to literally everything, even girls'/guys' night",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Cancels on friends the second you want to hang out",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has 20 'close' friends and a birthday like a wedding",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has exactly one friend and that's plenty",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has no close friends, just coworkers they're friendly with",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps their ex as emergency contact because 'they know my allergies'",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Shares custody of a dog with an ex, calendar and all",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Their mom still does their laundry at 29",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Does their parents' taxes, tech support, and yard every weekend",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Expects you at every family event, even a cousin's kid's recital",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants separate holidays: you do yours, they do theirs",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants both families merged for every single holiday",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Their sibling is their absolute best friend",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Fights with siblings like they're 12, normal by dinner",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Never fights with family about anything, ever",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Won't talk about family at all — total mystery",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Their friends roast you hard the first time you meet",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Same friend group since middle school, no new people getting in",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Makes a new best friend every six months",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Goes on solo trips with their best friend twice a year",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Plans friend trips first and tells you after it's booked",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Asks their mom's opinion before every big decision",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "If their dog doesn't like you, it's over",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Shares their location with their whole family 24/7",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Won't share their location with anyone, period",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Never posts you — online, you don't exist",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Posts couple photos every time you leave the house",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Follows 3,000 people but posts nothing themselves",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Lets friends crash on the couch for weeks at a time",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Always says yes to helping friends move, even in August",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Never helps anyone move — sends pizza money instead",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Their parents still pay their phone bill at 30",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Bought a house before ever renting an apartment",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants their parents to move in with you two someday",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has a 'work wife' / 'work husband' they text all day",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Their ex is invited to your wedding as a guest",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Says 'love you' to friends every time they hang up",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Sleeps with a stuffed animal at 30",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Lets their dog sleep in the bed, under the covers",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Eats the same dinner every single night",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Makes the bed every morning with hospital corners",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has 40 houseplants and names every one",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Cannot fall asleep without the TV on",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps the house at 62 degrees year-round",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Eats dinner in bed a few nights a week",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has a chair that exists only to hold clothes",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has full baby-voice conversations with their pet",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Puts ketchup on eggs, steak, and basically everything",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Refuses to eat leftovers, ever",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Eats leftovers cold at 2 a.m., standing in front of the fridge",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Sleeps with socks on every night",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Runs a fan on full blast all winter",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Insists on separate blankets in bed",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wakes up at 5 a.m. on weekends on purpose",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Stays up until 3 a.m. and sleeps until noon",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Takes 45-minute showers just to think",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has nine pillows on the bed and seven are decorative",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wears shoes inside the house all day",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Makes every guest take their shoes off at the door, no exceptions",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Happily eats cereal for dinner three nights a week",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Meal-preps identical chicken and rice and eats it all week",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Orders the exact same thing at every restaurant",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Puts hot sauce on literally everything",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Will not eat if different foods touch on the plate",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Dips fries in a milkshake",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Pineapple on pizza is their non-negotiable favorite",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Drinks coffee at 9 p.m. and sleeps just fine",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Skips breakfast and eats their first meal at 4 p.m.",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Leaves dishes to soak overnight every single time",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Reloads the dishwasher after you load it because you did it wrong",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Lives out of the clean laundry basket for a week",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Irons t-shirts and jeans",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Organizes the pantry with every label facing out",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps the Christmas tree up until February",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Lets the cat sit on the kitchen counter",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Kisses their dog right on the mouth",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Feeds the dog from their plate at the table",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Throws their pet a birthday party with a cake",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Runs a daily Instagram account for their pet",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants three dogs and a cat in a one-bedroom someday",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps every takeout sauce packet in a drawer for years",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Needs blackout curtains, an eye mask, and earplugs to sleep",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Takes a two-hour nap every afternoon",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Uses paper plates at home to avoid washing dishes",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Still keeps their childhood blanket on the couch",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Throws away pizza crusts uneaten every time",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Eats popcorn with chopsticks to keep their hands clean",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Says 'I love you' after two weeks",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Plans every date down to the minute",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Never wants to plan anything, ever",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Talks to strangers in every line",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Cries at commercials",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has a 5-year plan for the relationship",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Texts 'good morning' every day without fail",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants to share locations after one month",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has a pet name for you by date two",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps a spreadsheet of date ideas",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Judges every restaurant by its ranch dressing",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants matching outfits for photos",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Posts couple photos every single week",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Never posts you on social media",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Wants to meet your parents after three dates",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Won't introduce you to friends for six months",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Falls asleep during every movie",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Talks through movies asking questions",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Laughs at their own jokes before the punchline",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Corrects your grammar mid-story",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Always 15 minutes early to everything",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Always 15 minutes late, but brings snacks",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Changes the sheets every single day",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Folds underwear into perfect little squares",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Talks to their pets in a baby voice in public",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Named their car and talks to it",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Sings loudly in the car, windows down",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Needs the room freezing cold to sleep",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Orders dessert, then says 'just one bite'",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Kept an ex's hoodie because it's comfy",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Still follows all their exes online",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Only texts in lowercase, no punctuation ever",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Takes three hours to reply to every text",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Puts every call on speakerphone in public",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Video-calls from the toilet like it is normal",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Needs a full debrief of your entire day",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Needs alone time every single weekend",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Brings you to every friend hangout",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Has had the same three friends since kindergarten",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Skips small talk, goes deep on date one",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Splits the bill to the cent with a calculator",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Pays for everything, won't let you chip in",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Celebrates monthly anniversaries",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Only gives practical gifts, like socks",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Uses pet names in front of your parents",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Keeps score at board games for years",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Cheats at mini golf, calls it strategy",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Pauses shows to explain the lore",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "Picks a new hobby monthly, quits monthly",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- },
- {
-  "type": "trait",
-  "q": "One hobby eats every weekend",
-  "a": [
-   "🚩 Red flag",
-   "🟢 Green flag"
-  ]
- }
+  {
+    "type": "trait",
+    "q": "Brutally honest, even when a white lie would be way kinder",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Confesses tiny mistakes nobody would ever have caught",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Tells you straight up if they don't like your friends",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Gives you their full dating history without being asked",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Tells your secrets to anyone who asks, because 'honesty'",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Warns you about all their flaws by date two",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Keeps zero secrets from a partner, passwords included",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Keeps some parts of their life totally private, even from you",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Needs to talk through every little issue immediately",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Goes quiet for an hour to think before answering hard questions",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Says \"we need to talk\" with zero preview of what about",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Scripts your answers for you before family events",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Asks \"are you mad?\" every time you go quiet",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Needs to hear they're loved pretty much every day",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Rarely says it, shows love by doing stuff instead",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Says \"I love you\" within the first week",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Waits months to say \"I love you,\" even if they feel it",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Roasts you constantly as a love language",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Never laughs at anything, takes every joke as an attack",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Uses sarcasm for everything, even the serious stuff",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Walks away mid-argument to cool down",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Refuses to sleep until the fight is fully resolved",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Gets loud when passionate, but never insulting",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Gets super calm and formal when they're furious",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Cries during almost every serious argument",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Mocks you in front of friends and calls it teasing",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Needs a full day of space after a big fight",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Acts totally normal five minutes after a huge fight",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Apologizes first, even when they're not sure they were wrong",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Never says sorry, just quietly acts nicer afterward",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants couples therapy before there's even a big problem",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Thinks couples should fix it themselves, no therapist ever",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Forgives instantly and truly never brings it up again",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Forgives you, but will calmly mention it years later",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Jumps straight to solutions when you're just venting",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Only wants to vent and hates being given solutions",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Still best friends with an ex",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Cuts off every ex completely, no contact ever",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Tells their parents everything about your relationship",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Tells their family absolutely nothing about your relationship",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Asks friends for relationship advice before talking to you",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Quotes their therapist during arguments with you",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Gets a little jealous and openly admits it",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Never gets jealous, not even a tiny bit",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Shares their location 24/7 and expects yours too",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Refuses location sharing on principle",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Needs alone time every single day or gets cranky",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to do basically everything together",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Keeps friend groups separate and rarely mixes them",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Merges friend groups immediately and loves it",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They split a $12 lunch check down to the exact cent, including your extra ranch.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They have six months of bills saved but still panic-buy lottery tickets every Friday.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They quit a stable job with nothing lined up because their boss 'disrespected their energy.'",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They tip 30% even when the service was absolute dogshit.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They finance a brand-new truck while still owing $9,000 on credit cards.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They refuse to lend anyone money, ever — family included, no exceptions.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They've had the same low-paying job for 10 years and say ambition is a scam.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They check their bank account every morning before they check their texts.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They always insist on paying for dates, then complain about being broke all week.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They keep a secret savings account their partner doesn't know about 'just in case.'",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They turned down a big promotion because it meant managing people.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Counts every penny you spend but never their own",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They give money to homeless people every time, even when they're behind on rent.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They talk about their five-year plan on the first date, with a spreadsheet.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They buy everything used — clothes, furniture, gifts — and brag about it.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They work 70 hours a week by choice and call days off 'for people who settled.'",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They Venmo-request friends for $4 the same night they bought everyone shots.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They have student loans they'll probably die with and genuinely do not care.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They only date people who make at least as much as they do.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Refuses to eat anywhere that isn't the cheapest option in town",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They quit every job after about eight months because they 'get bored.'",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They spend $400 a month on their hobby but say a $60 dinner out is 'insane.'",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want to retire at 45 and live like a monk until then.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They borrow money from their parents at 32 and call it 'family investing.'",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They refuse to talk about salary, debt, or bills until you're married.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They'd rather work a job they hate for double pay than one they love.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Audits your receipts and questions every purchase",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They surprise friends with expensive gifts they absolutely cannot afford.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They think a prenup is romantic and bring it up before the second date.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They live with three roommates at 35 to save money, despite making good money.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They're always starting a new side hustle and never finishing any of them.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They won't split rent 50/50 if they make more — they insist on proportional.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They check your credit score before they'll get serious with you.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They spend like they're rich the week they get paid, then eat ramen for ten days.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They turned a hobby they loved into a business and now hate both.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Judges anyone who spends money on anything fun",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They'd move across the country for a $10,000 raise without asking you first.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They donate 10% of every paycheck before paying their own bills.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They say money doesn't matter, then judge everyone by what they drive.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They keep working a part-time job they don't need just to avoid sitting at home.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They put a vacation on a credit card and pay it off over the next year.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They won't date someone who wants to be a stay-at-home parent.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They negotiate every single bill, subscription, and price tag like it's a sport.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They plan to support their parents financially for the rest of their lives.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They think working for someone else is failure and everyone should be their own boss.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They have a fully funded emergency fund but won't replace their broken phone screen for a year.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They ask what you make for a living within ten minutes of meeting you.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They'd rather be broke and free than rich and answering to a boss.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They keep a joint account for bills but refuse to merge any other money, ever.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They spend their tax refund the same day it hits, every single year.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their mom is their best friend, and they tell her everything about your relationship.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want kids someday, but say they will never get married.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their ex is still the first person they call in a crisis",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They have no close friends. You would be their whole social life.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They still live with their parents at 32 and love it there.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want to live next door to their parents forever.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They won't introduce you to their family until you're engaged.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "All their friends are from childhood. They haven't made a new friend since they were 18.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They drop their friends completely whenever they're dating someone.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They expect you to drop your friends of the opposite sex.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They and their best friend since kindergarten do everything together, including vacations.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They tell their friends every detail of your fights.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want four or more kids and want to start in the next two years.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They never want their own kids, but would happily be a step-parent.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want kids only if you stay home to raise them.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They don't want kids, but want their parents to move in when they get old.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their family does every holiday together, no exceptions, and you'd be expected there.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They haven't spoken to their sibling in five years over money.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They lend money to friends all the time and never expect it back.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They would always side with their mom over you in an argument.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They would always side with you over their family, even if you're wrong.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They block every ex and act like they never existed.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They're friendly with all their exes and invite them to parties.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their ex still has a key to their place, just for emergencies.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Keeps photos of their ex all over their place",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to name your future kid after their ex",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They need a friends-only night out every weekend. Partners are never invited.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want you at every single hangout with their friends. No separate social life.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They'll cancel plans with friends last minute if you want a night in.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They never cancel plans with friends for a partner. Ever.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their parents still pay their phone and car insurance at 30.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They expect you to move to their hometown to be near their family. Yours isn't an option.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want separate holidays forever: you do yours, they do theirs.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their best friend doesn't like you, and they still tell that friend everything.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They'd lie to cover for a close friend, no questions asked.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They'd tell you a friend's secret if you asked, because partners shouldn't have secrets.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They keep their friends' secrets from you, no exceptions.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They plan to have their ex in their wedding party someday.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They co-parent a dog with their ex and see them every week.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They share their live location with all their friends, 24/7.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They never want to be posted on your social media. Ever.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They post every couple moment online and expect you to do the same.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "All their friends are couples, and they want double dates every weekend.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They only hang out one-on-one and hate group hangouts and parties.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want a house where friends and family drop by unannounced all the time.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Family can only visit by appointment. Nobody just drops by their house.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want kids, but can't stand being around other people's kids.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They only want to adopt or foster kids, never have biological ones.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They send their parents money every month, even when they're broke.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their ex's family still invites them for holidays, and they go.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They leave dishes 'soaking' in the sink for three days straight",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They only clean the bathroom when guests are coming over",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their pantry is labeled, sorted, and every jar faces front",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Expects you to do all the cleaning because they 'don't notice mess'",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their dog sleeps under the covers and you get the edge of the bed",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their dog is never allowed on the furniture, no exceptions",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They say if you and their dog don't get along, the dog stays",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They talk to their pet through a pet camera every hour at work",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want three big dogs someday, even in a small apartment",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They cook homemade meals for their pet and spend $300 a month on it",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They take in every stray animal they find, so there's always a new one in the house",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They never want pets in the house, and that's non-negotiable",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They're in bed by 9 and up at 5, weekends included",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They're a night owl who starts laundry and chores at midnight",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They snooze their alarm for a full hour while you're wide awake next to them",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Controls the thermostat and gets mad if you touch it",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They keep the house at 78 degrees in summer and say a fan builds character",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Has strict house rules for guests and enforces them loudly",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Expects home-cooked meals every night but never cooks",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "When they're stressed, they deep-clean the whole house at 2 a.m.",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Spends more time and money on plants than on people",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Refuses to take care of anything living, plants included",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They hoard every jar and takeout container just in case",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Throws out your food without asking if it looks old",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They happily eat week-old leftovers if they pass the smell test",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Never throws anything away, even spoiled food",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They hit the gym six days a week, including 6 a.m. workouts on vacation",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They proudly never exercise and say the couch is their hobby",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They weigh their food and track every macro, even at restaurants",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They meal-prep on Sunday and eat the exact same lunch five days straight",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They cook fresh every night because leftovers disgust them",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They need nine hours of sleep with earplugs, an eye mask, and white noise",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They can't fall asleep unless the TV is blaring all night",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They take a two-hour nap every single day after work",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Takes unproven supplements instead of seeing a doctor",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They only see a doctor after a week of home remedies failing",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They book every checkup and dentist visit on time and nag you to do the same",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They meditate for an hour at dawn and want the house silent until they're done",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Spends an hour getting ready and makes you late everywhere",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They plan the whole weekend hour by hour in a shared calendar",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They refuse to make weekend plans and decide everything Saturday at noon",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Plans every detail of trips and loses it when plans change",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Refuses to plan anything and expects you to handle it all",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Doesn't trust banks and keeps cash hidden around the house",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Everything is on autopay and they never check the balance unless an alert hits",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They want a minimalist home with empty walls because clutter stresses them out",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Every wall and shelf in their home is packed with souvenirs and stuff they love",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They host friends at their place three nights a week",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "They almost never let guests over because home is their sanctuary",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Their parents have a house key and drop by unannounced every week",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to define the relationship after date two",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to move in together after a month",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants three months of dating before meeting your friends",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Books a vacation six months out after one month together",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Needs constant texting all day or assumes you're mad",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to move in after six months because rent math makes sense",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Still calls you 'someone I'm talking to' after four months",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Needs a slow burn: one date a week, no sleepovers, for months",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants marriage someday but refuses to ever discuss a timeline",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Would happily date for five years and never get married",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants kids as soon as possible, the clock is LOUD",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Is a hard never on kids, zero wiggle room, don't ask again",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Would move across the country for your job after a year together",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Will never leave their hometown, not for love, not for money",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants separate bedrooms even if you get married",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants separate bank accounts forever, even married with kids",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Thinks exes should be cut off completely, no exceptions ever",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Texts their ex every day and hides the conversations",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Gets a little jealous and admits it instead of acting weird",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Says jealousy is proof you actually care about someone",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Is totally fine with you vacationing with mixed-gender friends",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to meet every coworker you mention more than twice",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Believes opposite-sex best friends never work in a relationship",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Doesn't want to hear any details about your past relationships, ever",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants shared phone passcodes as proof of trust",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Keeps their phone locked down and calls that basic privacy",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Tells their partner everything, even secrets friends trusted them with",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Keeps friends' secrets from their partner on principle",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Shares your location with their family without asking",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Refuses location sharing because being tracked feels gross",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Needs a full hour alone after work before talking to anyone",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Won't post you online until you're engaged or married",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Updates the relationship status and posts couple pics in week one",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Still follows their ex and likes their posts regularly",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Unfollows all exes when dating someone and expects the same",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Thinks friendly DMs with strangers are fine in a relationship",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Thinks liking hot strangers' photos is disrespectful to a partner",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to retire early and live cheap, fun can wait",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to spend now and enjoy life, retirement will figure itself out",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Dreams of a big house in the suburbs with a yard and a fence",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants a tiny city apartment forever, suburbs sound like death",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Career comes first: 60-hour weeks for the next decade, no apology",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to quit their job and travel for a year, savings be damned",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Dreams of building a business together as a couple",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Never wants to own a home, renting forever is freedom",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Same faith is non-negotiable, dating outside it is a waste of time",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Different faith is fine, but the kids get raised in theirs",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Spiritual as hell but thinks organized religion is a scam",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Doesn't believe, but will happily attend your services every week",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  },
+  {
+    "type": "trait",
+    "q": "Wants to live off-grid on a homestead someday, for real",
+    "a": [
+      "🚩 Red flag",
+      "🟢 Green flag"
+    ]
+  }
 ];

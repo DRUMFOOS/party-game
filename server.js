@@ -270,6 +270,7 @@ function publicGame(room, forId) {
       guessedCount: Object.keys(g.guesses).length,
       hearts: Object.entries(g.hearts).map(([id, h]) => ({ name: nameOf(room, id), hearts: h, ghost: h <= 0 })),
       results: room.phase === "reveal" ? g.results : [],
+      fillAnswers: room.phase === "judge" ? Object.entries(g.guesses).map(([id, w]) => ({ id, name: nameOf(room, id), word: String(w) })) : [],
       friendRanks: room.phase === "final" ? g.friendRanks : null,
       roundPts: g.roundPts };
     case "story": return { ...base, title: g.adventure.title, intro: g.round === 0 ? g.adventure.intro : null,
@@ -402,8 +403,21 @@ function endGame(room) {
       const st = g.diedStage[id];
       return st === 8 ? "😐 Decent friend" : st === 9 ? "🙂 Good friend" : st === 10 ? "😄 Great friend" : "💩 Bad friend";
     };
-    g.friendRanks = Object.keys(g.hearts).map(id => ({ name: nameOf(room, id), hearts: Math.max(0, g.hearts[id]), rank: rankFor(id) }))
-      .sort((a, b) => b.hearts - a.hearts);
+    const ids = Object.keys(g.hearts);
+    if (ids.length === 2) {
+      // 1v1: winner is the better friend, loser is a bad friend.
+      const [a, b] = ids;
+      const scoreOf = (id) => (room.players.get(id) ? room.players.get(id).score : 0);
+      const winner = scoreOf(a) === scoreOf(b) ? (g.hearts[a] >= g.hearts[b] ? a : b) : (scoreOf(a) > scoreOf(b) ? a : b);
+      const loser = winner === a ? b : a;
+      g.friendRanks = [
+        { name: nameOf(room, winner), hearts: Math.max(0, g.hearts[winner]), rank: "🏆 Better friend" },
+        { name: nameOf(room, loser), hearts: Math.max(0, g.hearts[loser]), rank: "💩 Bad friend" },
+      ];
+    } else {
+      g.friendRanks = ids.map(id => ({ name: nameOf(room, id), hearts: Math.max(0, g.hearts[id]), rank: rankFor(id) }))
+        .sort((a, b) => b.hearts - a.hearts);
+    }
   }
   if ((room.mode === "house" || room.mode === "restaurant") && g.tastePts) {
     g.taste = Object.entries(g.tastePts).map(([id, pts]) => ({ name: nameOf(room, id), pts })).sort((a, b) => b.pts - a.pts);
@@ -493,7 +507,9 @@ function nextRound(room) {
         g.choices = shuffle(item.a);
       }
       g.subjectAnswer = null; g.subjectAnswerText = null; g.guesses = {}; g.results = [];
-      room.phase = "subject"; setTimer(room, T(30), () => knowmeGuessPhase(room)); break; }
+      if (g.isFill) { room.phase = "guess"; setTimer(room, T(30), () => knowmeJudgePhase(room)); }
+      else { room.phase = "subject"; setTimer(room, T(30), () => knowmeGuessPhase(room)); }
+      break; }
     case "story":
       g.scenario = g.adventure.scenarios[g.round - 1]; g.picks = {}; g.outcome = null;
       room.phase = "choose"; setTimer(room, T(60), () => storyResolve(room)); break;
@@ -582,6 +598,41 @@ function knowmeReveal(room) {
     }
     g.results.push({ name: p.name, correct, hearts: Math.max(0, g.hearts[p.id]), ghost: g.hearts[p.id] <= 0,
       guessText: guess === undefined ? "(no guess)" : g.isFill ? String(guess) : g.choices[guess] });
+  }
+  revealThenNext(room, 9000);
+}
+function knowmeJudgePhase(room) {
+  const g = room.game;
+  if (!Object.keys(g.guesses).length) return knowmeFillReveal(room, []);
+  room.phase = "judge"; setTimer(room, T(60), () => knowmeFillReveal(room, Object.keys(g.guesses))); broadcast(room);
+}
+function knowmeFillReveal(room, rankedIds) {
+  // rankedIds: best -> worst as ranked by the subject (1v1: [id] + g.judgeGood)
+  const g = room.game; g.results = [];
+  const guessers = alivePlayers(room).filter(p => p.id !== g.subjectId);
+  const twoPlayer = alivePlayers(room).length <= 2;
+  g.subjectAnswerText = twoPlayer ? (g.judgeGood ? "👍 Good answer" : "👎 Bad answer") : "Ranked by " + nameOf(room, g.subjectId);
+  for (const p of guessers) {
+    if (g.hearts[p.id] === undefined) g.hearts[p.id] = 4;
+    const guess = g.guesses[p.id];
+    let correct = false, pts = 0, rank = null;
+    if (guess !== undefined) {
+      if (twoPlayer) { correct = !!g.judgeGood; pts = correct ? 500 : 0; }
+      else {
+        rank = rankedIds.indexOf(p.id) + 1;
+        if (rank === 1) { correct = true; pts = 500; }
+        else if (rank === rankedIds.length && rankedIds.length > 1) { pts = 0; }
+        else if (rank > 1) pts = Math.max(100, 500 - (rank - 1) * 100);
+      }
+    }
+    if (pts) addScore(room, p.id, pts, g.roundPts);
+    const losesHeart = guess === undefined || (twoPlayer ? !correct : rank === rankedIds.length && rankedIds.length > 1);
+    if (losesHeart && g.hearts[p.id] > 0) {
+      g.hearts[p.id]--;
+      if (g.hearts[p.id] <= 0 && g.diedStage[p.id] === undefined) g.diedStage[p.id] = g.qNum;
+    }
+    g.results.push({ name: p.name, correct, hearts: Math.max(0, g.hearts[p.id]), ghost: g.hearts[p.id] <= 0,
+      guessText: guess === undefined ? "(no answer)" : String(guess) + (rank ? " — #" + rank + " (+" + pts + ")" : pts ? " (+" + pts + ")" : "") });
   }
   revealThenNext(room, 9000);
 }
@@ -969,7 +1020,8 @@ io.on("connection", (socket) => {
     if (room.mode === "wyr") return wyrReveal(room);
     if (room.mode === "story") return storyResolve(room);
     if (room.mode === "knowme" && phase === "subject") return knowmeGuessPhase(room);
-    if (room.mode === "knowme" && phase === "guess") return knowmeReveal(room);
+    if (room.mode === "knowme" && phase === "guess") return room.game.isFill ? knowmeJudgePhase(room) : knowmeReveal(room);
+    if (room.mode === "knowme" && phase === "judge") return knowmeFillReveal(room, Object.keys(room.game.guesses));
     if (room.mode === "redflags" && phase === "answer") return redflagsReveal(room);
   }));
 
@@ -1113,7 +1165,17 @@ io.on("connection", (socket) => {
           g.guesses[id] = g.isFill ? kmNorm(value) : Number(value);
           if (g.isFill && !g.guesses[id]) { delete g.guesses[id]; break; }
           const guessers = alivePlayers(room).filter(p => p.id !== g.subjectId);
-          if (guessers.every(p => g.guesses[p.id] !== undefined)) { clearTimer(room); return knowmeReveal(room); }
+          if (guessers.every(p => g.guesses[p.id] !== undefined)) { clearTimer(room); return g.isFill ? knowmeJudgePhase(room) : knowmeReveal(room); }
+        } break;
+      case "knowmeJudge": // 1v1 fill: subject says good/bad
+        if (room.mode === "knowme" && room.phase === "judge" && id === g.subjectId) {
+          g.judgeGood = !!value; clearTimer(room); return knowmeFillReveal(room, Object.keys(g.guesses));
+        } break;
+      case "knowmeRank": // group fill: subject ranks best -> worst
+        if (room.mode === "knowme" && room.phase === "judge" && id === g.subjectId && Array.isArray(value)) {
+          const valid = value.filter(x => g.guesses[x] !== undefined);
+          for (const x of Object.keys(g.guesses)) if (!valid.includes(x)) valid.push(x);
+          clearTimer(room); return knowmeFillReveal(room, valid);
         } break;
       case "storyPick":
         if (room.mode === "story" && room.phase === "choose") { g.picks[id] = value;
