@@ -131,7 +131,7 @@ const drumsticks = (n) => {
 // Picker uses the drumstick image; in-game drumsticks stay SVG (broken state).
 const sticksHtml = (sticks) => {
   const whole = Math.max(0, Math.min(3, sticks || 0));
-  return `${drumsticks(whole)} <span class="muted">(${whole} drumstick${whole === 1 ? "" : "s"}${3 - whole ? ", " + (3 - whole) + " broken" : ""})</span>`;
+  return drumsticks(whole);
 };
 const act = (type, value) => {
   if (!socket.connected) { connBanner("⚠️ Reconnecting… your tap will need a retry"); toast("Reconnecting… tap again in a second."); return; }
