@@ -133,3 +133,17 @@ body.tv .mode-card .micon{font-size:2.4rem}
 .mode-card .micon svg{width:1em;height:1em;display:block;shape-rendering:geometricPrecision}
 .mode-desc svg{width:1.4em;height:1.4em;vertical-align:-0.35em}
 body.tv .mode-card .micon{font-size:3.4rem}
+
+/* Symmetrical game picker (Kevin 2027-01-02): identical tiles every row.
+   Causes fixed: wrapping names made some rows taller, selected border
+   5px vs 3px shifted content, icon widths varied, checkmark added width. */
+.mode-grid{grid-auto-rows:1fr;align-items:stretch}
+.mode-card{height:100%;min-height:84px;box-sizing:border-box;border-width:3px;padding:12px;position:relative;display:flex;align-items:center}
+.mode-card.selected{border-width:3px}
+.mode-card .mname{display:flex;align-items:center;gap:12px;width:100%;min-height:2.6em}
+.mode-card .micon{flex:0 0 2.4rem;width:2.4rem;height:2.4rem;display:inline-flex;align-items:center;justify-content:center}
+.mode-card .micon svg{width:2.4rem;height:2.4rem}
+.mode-card.selected .mname::after{content:"✓";position:absolute;top:6px;right:9px;font-weight:900}
+body.tv .mode-card{min-height:118px}
+body.tv .mode-card .micon{flex-basis:3.4rem;width:3.4rem;height:3.4rem}
+body.tv .mode-card .micon svg{width:3.4rem;height:3.4rem}
